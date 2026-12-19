@@ -17,6 +17,5 @@ SCENES=[
  ('j3_under', R7,  9.2, 1.2, dict(shake=1)),
  ('j4_tower', R7, 13.0, 1.2, dict(push=0.06)),
  ('j5_roar',  R7, 17.0, 0.6, dict(push=0.12)),
- ('j6_jaw',   R7, 19.6, 1.2, dict()),
- ('j7_face',  R7, 22.4, 1.2, dict(push=0.08)),
+ ('j7_face',  R7, 23.0, 0.6, dict(push=0.06)),   # the flyer clips through the dragon before 22.9 and in 19.6-20.8
 ]

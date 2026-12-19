@@ -16,4 +16,4 @@ for n,s,i,d,x in SCENES:
     mv=[l.split(': ')[1] for l in v.splitlines() if 'mean_volume' in l or 'max_volume' in l]
     print(f'{n:10s} {d:4.1f}s  audio={"yes" if has else "none"}  mean/max {mv}')
 open('alist.txt','w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','alist.txt','-af','apad=whole_dur=29.4','-c:a','pcm_s16le','native.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','alist.txt','-af','apad=whole_dur=27.6','-c:a','pcm_s16le','native.wav'],check=True)
