@@ -36,7 +36,7 @@ const PROJECTS = [
     type: "The Brandtech Group GenAI Film Competition",
     skills: ["AI Prompting", "Visual Storytelling", "Writing", "Graphic Design"],
     tagline: "An Afrofuturist mockumentary shortlisted from 400+ entries.",
-    description: `KALIMBA, a GenAI film I made, was shortlisted from 400+ entries in The Brandtech Group GenAI Film Competition and awarded $1,000.
+    description: `KALIMBA, a GenAI film I made, was shortlisted in The Brandtech Group’s $100,000 internal GenAI film competition.
 
 KALIMBA is an Afrofuturist mockumentary in which the ordinary collides with the mythic: a South African innovator discovers a way to measure and record consciousness. The story is told through a surreal chromatic journey, juxtaposing the biblical and the digital, where AI-generated environments morph as fluidly as the soul of the film's protagonist.
 
