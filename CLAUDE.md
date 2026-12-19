@@ -70,7 +70,12 @@ The page, top to bottom (Mike set this order in December 2026):
 6. `#code`, titled "Creative Tech" (Mike's blanket term for the vibe-coded
    apps, the games and the agents): the six artefacts, then the help centre
    agent as one wide card opening `projects/help-centre-agent/`.
-7. `#services`, exactly as Mike wrote them, then contact.
+7. `#services`, in Mike's wording, AI, creative production and training
+   first (the `order` on each group sets the phone order), then contact.
+
+House spellings: "The Brandtech Group" (never BTG or BrandTech), "Twintech",
+"startups". Mike left Pencil in December 2026: nothing may say he is
+currently there. The silent showreel must always loop.
 
 The link preview image is `assets/brand/og-portfolio.jpg` (name, the four
 descriptors from the page title, a showreel still), on every page.

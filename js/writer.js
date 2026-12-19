@@ -459,6 +459,13 @@
   const reel = $('#reel'), reelLoop = $('#reel-loop'), play = $('#reel-play');
   if (reelLoop) {
     reelLoop.addEventListener('playing', () => reel.classList.add('is-live'));
+    // the silent loop must keep turning: restart it if a browser lets it end or pauses it
+    const silent = () => !calm && reelLoop.isConnected && reelLoop.muted && !reel.classList.contains('is-playing');
+    const again = () => { if (silent() && reelLoop.paused) { const p = reelLoop.play(); if (p && p.catch) p.catch(() => {}); } };
+    reelLoop.addEventListener('ended', () => { if (silent()) { reelLoop.currentTime = 0; again(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
+    addEventListener('pageshow', again);
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { if (es[0].isIntersecting) again(); }).observe(reel);
     if (calm) reelLoop.removeAttribute('loop');
     ready.then(() => {
       if (calm || reel.classList.contains('is-playing')) return;

@@ -33,10 +33,10 @@ const PROJECTS = [
     index: "01",
     title: "Kalimba",
     category: "GenAI Filmmaking",
-    type: "BTG GenAI Film Competition",
+    type: "The Brandtech Group GenAI Film Competition",
     skills: ["AI Prompting", "Visual Storytelling", "Writing", "Graphic Design"],
     tagline: "An Afrofuturist mockumentary shortlisted from 400+ entries.",
-    description: `Proud to share that KALIMBA, a GenAI film I made, was shortlisted amongst 400+ entries in the BrandTech Group GenAI film competition and awarded $1,000.
+    description: `KALIMBA, a GenAI film I made, was shortlisted from 400+ entries in The Brandtech Group GenAI Film Competition and awarded $1,000.
 
 KALIMBA is an Afrofuturist mockumentary in which the ordinary collides with the mythic: a South African innovator discovers a way to measure and record consciousness. The story is told through a surreal chromatic journey, juxtaposing the biblical and the digital, where AI-generated environments morph as fluidly as the soul of the film's protagonist.
 
@@ -62,7 +62,7 @@ I tried to craft something symbolic and layered: a philosophical allegory that l
     type: "Runway 2026 Film Competition",
     skills: ["AI Prompting", "Visual Storytelling", "Writing", "Film Editing"],
     tagline: "A mythic Egyptian animated epic; my entry to the Runway 2026 film competition.",
-    description: `This was my entry to the Runway 2026 film competition. I didn't win, but I'm glad I made this, because now it exists!`,
+    description: `My entry to the Runway 2026 film competition. I'm glad I made this, because now it exists!`,
     heroVideo: "../../video/ramses-hero.mp4",
     heroFallback: "../../images/ramses/07-lion-money-shot.webp",
     gallery: [
@@ -140,7 +140,7 @@ I tried to craft something symbolic and layered: a philosophical allegory that l
   {
     id: "healthtech",
     index: "05",
-    title: "EduTalkz · TravelMedz · TwinTech",
+    title: "EduTalkz · TravelMedz · Twintech",
     category: "Graphic Design",
     type: "Client",
     skills: ["Brand Building", "Graphic Design", "Visual Storytelling", "Copywriting"],
@@ -167,7 +167,7 @@ I tried to craft something symbolic and layered: a philosophical allegory that l
     type: "Personal / Creative Concept",
     skills: ["AI Prompting", "Visual Storytelling", "Film Editing"],
     tagline: "A short visual study. Afrofuturism on film.",
-    description: `I've become low key obsessed with this like magical realism meets gritty Afrofuturist crime drama in a faux music video format vibe 😛 The kind of look brands used to need full production crews for. More incoming! 🙌`,
+    description: `I've become low-key obsessed with this vibe: magical realism meets gritty Afrofuturist crime drama, in a faux music video format. The kind of look brands used to need full production crews for.`,
     heroVideo: "../../video/ice-tea-hero.mp4",
     heroFallback: "../../images/ice-tea/frame_02.webp",
     gallery: [

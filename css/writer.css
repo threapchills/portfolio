@@ -417,7 +417,8 @@ section { position: relative; padding-block: clamp(4.5rem, 13vh, 9rem); }
   .d-rel { margin-inline: 0.35rem; font-size: 0.68rem; }
   .has-two .w-foot { grid-template-columns: minmax(0, 1fr); row-gap: 0.9rem; }
   .has-two .w-gos { grid-column: 1; grid-row: auto; justify-content: flex-start; }
-  .service-col + .service-col { border-top: 0; }
+  .service-grid { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+  .service-col { display: contents; }
   .t-cursor { right: 0.4rem; }
   .pubs-label { display: none; }
   .pubs { padding-left: 0; }
