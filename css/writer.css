@@ -106,6 +106,10 @@ section { position: relative; padding-block: clamp(4.5rem, 13vh, 9rem); }
 .cur-disc { position: absolute; left: 1.1rem; top: 1.1rem; width: 4.4rem; height: 4.4rem; transform-origin: 0 0; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper-hi); font: 500 0.82rem var(--ui); letter-spacing: 0.04em; opacity: 0; transform: scale(0.2); transition: opacity 0.25s ease, transform 0.45s var(--ease), background 0.3s ease, color 0.3s ease; }
 .cur.is-on .cur-disc { opacity: 1; transform: scale(1); }
 .cur.on-night .cur-disc { background: var(--moon); color: var(--night); }
+/* over the showreel the pointer itself is the play button */
+.cur.is-play .cur-disc { left: -3.5rem; top: -3.5rem; width: 7rem; height: 7rem; transform-origin: 50% 50%; background: rgba(23, 24, 26, 0.45); border: 1px solid rgba(239, 228, 205, 0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.cur.is-play .cur-disc span { display: none; }
+.cur.is-play .cur-disc::after { content: ''; margin-left: 0.35rem; border-left: 1.25rem solid var(--moon); border-block: 0.8rem solid transparent; }
 @media (hover: none), (pointer: coarse) { .cur { display: none; } }
 
 /* ---- the hero: one line, and the noise it cuts through ---- */
@@ -293,9 +297,9 @@ section { position: relative; padding-block: clamp(4.5rem, 13vh, 9rem); }
 .reel-stills img:nth-child(6) { animation-delay: 20s; }
 @keyframes still { 0% { opacity: 0; transform: scale(1.06); } 5% { opacity: 1; } 16.6% { opacity: 1; } 22% { opacity: 0; transform: scale(1); } 100% { opacity: 0; } }
 .reel-poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0, 0, 0, 0.55)); }
-.reel-icon { position: absolute; z-index: 1; left: 50%; top: 50%; width: clamp(4.4rem, 8vw, 7rem); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: rgba(23, 24, 26, 0.5); border: 1px solid rgba(239, 228, 205, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: scale 0.5s var(--ease), background 0.3s ease; }
-.reel-icon::after { content: ''; position: absolute; left: 54%; top: 50%; translate: -50% -50%; border-left: 1.2rem solid var(--moon); border-block: 0.78rem solid transparent; }
-.reel-poster:hover .reel-icon { scale: 1.12; background: rgba(204, 145, 61, 0.55); }
+.reel-tri { align-self: center; border-left: 0.62em solid currentColor; border-block: 0.42em solid transparent; }
+.has-cur .reel-tri { display: none; }
+.has-cur .reel-poster { cursor: none; }
 .reel-label { position: absolute; z-index: 1; left: 50%; bottom: 1.3rem; translate: -50% 0; display: flex; gap: 0.8em; font: 500 0.68rem var(--ui); letter-spacing: 0.26em; text-transform: uppercase; white-space: nowrap; }
 .reel-label i { font-style: normal; opacity: 0.6; }
 .screen-reel { margin-top: clamp(0.4rem, 1vw, 0.8rem); padding-block: clamp(1.6rem, 5vh, 3.4rem) clamp(2.4rem, 6vh, 4rem); }

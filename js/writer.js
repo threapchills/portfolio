@@ -424,12 +424,14 @@
   /* ---- the pointer's label ---- */
   const cur = $('#cur');
   if (cur && fine && motion) {
+    document.documentElement.classList.add('has-cur');
     const x = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3.out' });
     const y = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3.out' });
     addEventListener('pointermove', (e) => {
       x(e.clientX); y(e.clientY);
       const el = e.target.closest ? e.target.closest('[data-cursor]') : null;
       cur.classList.toggle('is-on', !!el);
+      cur.classList.toggle('is-play', !!el && el.id === 'reel-play');
       if (el) {
         cur.firstElementChild.firstElementChild.textContent = el.dataset.cursor;
         cur.classList.toggle('on-night', !!el.closest('.screen'));
@@ -494,7 +496,7 @@
     reel.classList.add('is-playing', 'is-live');
     try { v.currentTime = 0; } catch (err) { /* not seekable yet */ }
     v.play().catch(() => {});
-    cur && cur.classList.remove('is-on');
+    cur && cur.classList.remove('is-on', 'is-play');
   });
 
   /* ---- the film loops: every one starts loading as soon as the page opens ---- */
