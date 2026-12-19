@@ -75,6 +75,17 @@ vibe-coded apps and the video game work) and contact.
 - The design boards come from `content/design.json`: 30 cards, each a 900
   px copy in `images/design-cards/` that opens the full image in the
   viewer. A new board needs its thumb and its entry there.
+- The creative tech cards are written by hand in `templates/home.html`: SLUMBR,
+  Afrikan Tarot, Seven Serpents, Kalymba, I Am Lightning, Magic Carpet
+  Wizard. Manuscript Maker came out at Mike's request (December 2026). Six
+  cards sit in one row on desktop. Kalymba opens kalymba.mikewhyle.com.
+- Seven Serpents opens its own sub-page, `projects/seven-serpents/`, and that
+  card is the only way in: nothing else links to it. The page is hand-built
+  (not from `data.js`): one line of Mike's copy, the teaser
+  (`video/seven-serpents/`, with a 720p copy for phones) and his six paintings
+  (`images/seven-serpents/`; the `-full` copies open in the lightbox). He
+  wants little text there. `scripts/seven-serpents-teaser/` records how the
+  teaser was cut.
 - The credit line reads "Made with the help of Claude" (not one model's
   name: several did the work).
 - Client logos are in `images/clients/`; a client without one is set as

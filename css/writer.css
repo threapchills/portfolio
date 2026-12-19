@@ -323,7 +323,7 @@ section { position: relative; padding-block: clamp(4.5rem, 13vh, 9rem); }
 
 /* ---- vibe-coding ---- */
 .code { padding-bottom: clamp(2rem, 6vh, 4rem); }
-.artefacts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.9rem, 1.6vw, 1.5rem); perspective: 1400px; }
+.artefacts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.9rem, 1.6vw, 1.5rem); perspective: 1400px; }
 .artefact { --mx: 50%; --my: 50%; position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.8rem 1.1rem 1.5rem; border-radius: 20px; background: var(--paper-hi); border: 1px solid rgba(28, 17, 4, 0.12); box-shadow: 0 18px 40px rgba(60, 38, 10, 0.1); text-align: center; text-decoration: none; will-change: transform; transition: box-shadow 0.4s ease; }
 .artefact:hover { box-shadow: 0 34px 70px rgba(60, 38, 10, 0.2); }
 .artefact-sigil { width: 6.4rem; height: 6.4rem; object-fit: contain; transition: transform 0.7s var(--ease); }
