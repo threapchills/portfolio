@@ -160,7 +160,7 @@ PIECE = '''<!DOCTYPE html>
   <meta property="og:title" content="{title_plain}">
   <meta property="og:description" content="{desc}">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://portfolio.mikewhyle.com/assets/brand/og-writer.jpg">
+  <meta property="og:image" content="https://portfolio.mikewhyle.com/assets/brand/og-portfolio.jpg">
   <link rel="canonical" href="https://portfolio.mikewhyle.com/writing/{slug}/">
   <link rel="icon" href="../../favicon.png" type="image/png">
   <meta name="theme-color" content="#ece7db">

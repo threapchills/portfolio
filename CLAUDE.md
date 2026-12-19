@@ -72,6 +72,9 @@ The page, top to bottom (Mike set this order in December 2026):
    agent as one wide card opening `projects/help-centre-agent/`.
 7. `#services`, exactly as Mike wrote them, then contact.
 
+The link preview image is `assets/brand/og-portfolio.jpg` (name, the four
+descriptors from the page title, a showreel still), on every page.
+
 There is no headline hero any more ("Clarity that cuts through the noise"
 was dropped); the noise script in `writer.js` returns early without `#noise`.
 
