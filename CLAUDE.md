@@ -56,8 +56,9 @@ explainers, summaries or taglines unless he asks. Short functional labels
 The page, top to bottom (Mike set this order in December 2026):
 
 1. `#intro`: the 2026 showreel on a dark screen, a silent loop until it is
-   played with sound (upright cut on phones held upright), with the Kalimba
-   award line; then `#about`, "Hi, I'm Mike." with Mike's intro (it is also
+   played with sound (upright cut on phones held upright). Nothing sits on
+   the picture: the pointer is the play button, and the label is below the
+   card (the Kalimba award line was removed at Mike's request); then `#about`, "Hi, I'm Mike." with Mike's intro (it is also
    his CV's profile), the CV and contact buttons.
 2. `#proof`: kind words and clients. Elbé Smith's testimonial (TQ Group)
    stays: Mike has her permission. Mentioning TQ is fine; never link to

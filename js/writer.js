@@ -476,7 +476,10 @@
       if (p && p.catch) p.catch(() => {});      // refused (power saving): the stills keep turning
     });
   }
+  const reelLabel = $('#reel-label');
+  if (reelLabel && play) reelLabel.addEventListener('click', () => play.isConnected && play.click());
   if (play) play.addEventListener('click', () => {
+    if (reelLabel) { $$('.reel-cue', reelLabel).forEach((n) => n.remove()); reelLabel.style.cursor = 'default'; }
     const vertical = small && innerHeight > innerWidth;
     let v = reelLoop;
     if (vertical || !v) {

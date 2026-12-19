@@ -296,11 +296,10 @@ section { position: relative; padding-block: clamp(4.5rem, 13vh, 9rem); }
 .reel-stills img:nth-child(5) { animation-delay: 16s; }
 .reel-stills img:nth-child(6) { animation-delay: 20s; }
 @keyframes still { 0% { opacity: 0; transform: scale(1.06); } 5% { opacity: 1; } 16.6% { opacity: 1; } 22% { opacity: 0; transform: scale(1); } 100% { opacity: 0; } }
-.reel-poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0, 0, 0, 0.55)); }
 .reel-tri { align-self: center; border-left: 0.62em solid currentColor; border-block: 0.42em solid transparent; }
 .has-cur .reel-tri { display: none; }
 .has-cur .reel-poster { cursor: none; }
-.reel-label { position: absolute; z-index: 1; left: 50%; bottom: 1.3rem; translate: -50% 0; display: flex; gap: 0.8em; font: 500 0.68rem var(--ui); letter-spacing: 0.26em; text-transform: uppercase; white-space: nowrap; }
+.reel-label { margin-top: 1.4rem; display: flex; justify-content: center; gap: 0.8em; color: var(--moon); cursor: pointer; font: 500 0.68rem var(--ui); letter-spacing: 0.26em; text-transform: uppercase; white-space: nowrap; }
 .reel-label i { font-style: normal; opacity: 0.6; }
 .screen-reel { margin-top: clamp(0.4rem, 1vw, 0.8rem); padding-block: clamp(1.6rem, 5vh, 3.4rem) clamp(2.4rem, 6vh, 4rem); }
 .screen-award { margin-top: 1.8rem; max-width: 40em; font-size: 1.1rem; color: rgba(239, 228, 205, 0.8); }
