@@ -131,7 +131,7 @@ function initProjectPage(projectId) {
       const item = document.createElement('div');
       item.className = 'carousel-item';
       item.style.cursor = 'zoom-in';
-      item.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+      item.innerHTML = `<img src="${src}" alt="">`;
       item.addEventListener('click', () => openLightbox(p.gallery, idx));
       track.appendChild(item);
     });
@@ -179,7 +179,7 @@ function initProjectPage(projectId) {
       card.innerHTML = `
         <h3>${s.title}</h3>
         <p>${s.excerpt}</p>
-        <a href="${s.url}" target="_blank" rel="noopener">Read →</a>`;
+        <a href="${s.url}"${/^https?:/.test(s.url) ? ' target="_blank" rel="noopener"' : ''}>Read →</a>`;
       grid.appendChild(card);
     });
     ws.appendChild(grid);
@@ -198,7 +198,7 @@ function initProjectPage(projectId) {
       if (!embed) return;
       const wrap = document.createElement('div');
       wrap.className = 'video-embed-wrap';
-      wrap.innerHTML = `<iframe src="${embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      wrap.innerHTML = `<iframe src="${embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       grid.appendChild(wrap);
     });
     vs.appendChild(grid);

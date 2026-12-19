@@ -92,13 +92,13 @@ I tried to craft something symbolic and layered: a philosophical allegory that l
     heroImage: "../../images/writing-hero.webp",
     stories: [
       { title: "The AI detector dilemma", url: "https://gadget.co.za/aidetector36t/", excerpt: "Using an AI detector to catch a modern LLM is like sending a 1990s-era MS Office Paperclip Helper to fight a T1000 from the Terminator movies." },
-      { title: "Why you can't trust Grok 4's benchmarks", url: "https://mikewhyle.com/trust-issues-with-grok-4/", excerpt: "For users in South Africa and across the continent, the stakes are particularly high. Trust is the most critical currency." },
-      { title: "Risen from the sea", url: "https://mikewhyle.com/risen-from-the-sea/", excerpt: "Imagine gazing out at a sunset that cascades over the ocean, viewed from the summit of a majestic flat-topped peak that has stood as witness to the passage of time for hundreds of millions of years." },
-      { title: "What in the SMR is this?!", url: "https://mikewhyle.com/what-in-the-smr-is-this/", excerpt: "Generative AI and the digital economy are advancing at breakneck pace, but looming energy shortfalls could thwart Big Tech's best-laid plans for expansion." },
+      { title: "Why you can't trust Grok 4's benchmarks", url: "https://gadget.co.za/grok4sal78f/", excerpt: "For users in South Africa and across the continent, the stakes are particularly high. Trust is the most critical currency." },
+      { title: "Risen from the sea", url: "../../writing/risen-from-the-sea/", excerpt: "Imagine gazing out at a sunset that cascades over the ocean, viewed from the summit of a majestic flat-topped peak that has stood as witness to the passage of time for hundreds of millions of years." },
+      { title: "What in the SMR is this?!", url: "../../writing/what-in-the-smr/", excerpt: "Generative AI and the digital economy are advancing at breakneck pace, but looming energy shortfalls could thwart Big Tech's best-laid plans for expansion." },
       { title: "The future of insurance in Africa", url: "https://mikewhyle.com/the-future-of-insurance-in-africa/", excerpt: "To adapt to the current circumstances and secure the longevity of their businesses, insurers must move beyond being resilient to being disruptive." },
       { title: "What's causing the skyrocketing demand for compute?", url: "https://mikewhyle.com/whats-causing-the-skyrocketing-demand-for-compute/", excerpt: "Data centers have evolved from repositories of information to become the operational bedrock of modern businesses." },
-      { title: "Pioneering progress", url: "https://mikewhyle.com/pioneering-progress/", excerpt: "Experts are concerned about resource limits and insufficient radiology skills and services in Africa, particularly for cancer detection and treatment." },
-      { title: "Blood, books and bots: the true origins of AI", url: "https://mikewhyle.com/blood-books-and-bots-the-true-origins-of-ai/", excerpt: "The first known use of AI is actually much earlier than people think. In fact it was during the Palaeolithic era, probably around 100,000 years ago." }
+      { title: "Pioneering progress", url: "../../writing/pioneering-progress/", excerpt: "Experts are concerned about resource limits and insufficient radiology skills and services in Africa, particularly for cancer detection and treatment." },
+      { title: "Blood, books and bots: the true origins of AI", url: "../../writing/blood-books-and-bots/", excerpt: "The first known use of AI is actually much earlier than people think. In fact it was during the Palaeolithic era, probably around 100,000 years ago." }
     ],
     links: []
   },

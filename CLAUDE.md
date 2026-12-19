@@ -1,10 +1,13 @@
 # Mike Whyle's portfolio: notes for Claude
 
 A static site on GitHub Pages (portfolio.mikewhyle.com), deployed from
-`main`. Since November 2026 it is a **writer's portfolio**, built for the
-Creative Copywriter role at Pencil. The October scroll journey still exists
-at `journey.html`, but nothing links to it: Mike wants the site to work as
-one cohesive whole, with no links to older versions of it.
+`main`. Since December 2026 it is Mike's general portfolio, ordered for
+GenAI creative lead roles: film, design, writing and creative tech, with the
+showreel first. It must never read as tailored to one job: no wording from a
+job ad goes on it. The October scroll journey (`journey.html`) and the old
+`legacy/index-v1.html` were deleted in December 2026 at Mike's request; they
+are in git history if ever needed. The site works as one cohesive whole,
+with no links to older versions of it.
 
 ## Working with Mike
 
@@ -32,8 +35,15 @@ them by hand. Edit the sources, then run `python3 scripts/build-site.py`:
 - `content/writing/<slug>.txt`: the text of each piece that has a reading
   page. Blank line between paragraphs, `## ` for a subheading, `- ` for a
   list item, `[[double brackets]]` round a sentence to highlight it.
+- `content/design.json`: the design boards (see below).
+- `templates/loader.js`: the loading screen, inlined into the page.
 - `css/writer.css` and `js/writer.js`: shared by the home page and the
   reading pages. Bump `V` in `scripts/build-site.py` when either changes.
+
+A writing entry may also carry `cover` (an image above the passage; the
+Pencil guides use their own og:image, in `images/writing-covers/`), `go`
+(the button label), and `related` (`{href, label}`: a second button; the card
+face then opens the first). An `href` without `http` opens on this site.
 
 **Only Mike's words go on the page.** He asked for every line he did not
 write to be removed. Headlines, intros and captions come from his old site,
@@ -43,13 +53,27 @@ shown only where the piece has one of its own. Do not add intros,
 explainers, summaries or taglines unless he asks. Short functional labels
 (nav, buttons, format names) are fine.
 
-The page, top to bottom: the headline over a field of typographic noise
-that the pointer cuts through (`#hero`), a strip of publications, about
-(`#about`, the CV's profile), kind words and clients (`#proof`), the
-writing as cards (`#writing`), services (`#services`), then the dark screen
-with the showreel, the films travelling sideways and every design board as
-a card (`#film`, `#design`), creative tech (`#code`: Mike's blanket term for the
-vibe-coded apps and the video game work) and contact.
+The page, top to bottom (Mike set this order in December 2026):
+
+1. `#intro`: the 2026 showreel on a dark screen, a silent loop until it is
+   played with sound (upright cut on phones held upright), with the Kalimba
+   award line; then `#about`, "Hi, I'm Mike." with Mike's intro (it is also
+   his CV's profile), the CV and contact buttons.
+2. `#proof`: kind words and clients. Elbé Smith's testimonial (TQ Group)
+   stays: Mike has her permission. Mentioning TQ is fine; never link to
+   tqai.mikewhyle.com.
+3. `#film`: the films travelling sideways, each card opening its sub-page.
+4. `#design`: every design board as a card (same dark screen as the films).
+5. `#writing`: the cards, with the "Published in" strip above the filters.
+   The four Pencil cards lead: Seedance in Pencil, Pencil Prompting
+   Playbook, Product and Packshot Fidelity Playbook, The News Drop.
+6. `#code`, titled "Creative Tech" (Mike's blanket term for the vibe-coded
+   apps, the games and the agents): the six artefacts, then the help centre
+   agent as one wide card opening `projects/help-centre-agent/`.
+7. `#services`, exactly as Mike wrote them, then contact.
+
+There is no headline hero any more ("Clarity that cuts through the noise"
+was dropped); the noise script in `writer.js` returns early without `#noise`.
 
 - **One card format for every piece**, modelled on the testimonial cards:
   format and client along the top, a passage of the piece itself with one
@@ -77,8 +101,16 @@ vibe-coded apps and the video game work) and contact.
   viewer. A new board needs its thumb and its entry there.
 - The creative tech cards are written by hand in `templates/home.html`: SLUMBR,
   Afrikan Tarot, Seven Serpents, Kalymba, I Am Lightning, Magic Carpet
-  Wizard. Manuscript Maker came out at Mike's request (December 2026). Six
-  cards sit in one row on desktop. Kalymba opens kalymba.mikewhyle.com.
+  Wizard, then the help centre agent card. Manuscript Maker came out at
+  Mike's request (December 2026). Six artefacts sit in one row on desktop.
+  Kalymba (Mike's VST synth; not Kalimba, his film) opens
+  kalymba.mikewhyle.com. Personal projects link to their own subdomains:
+  tarot., slumbr., kalymba.mikewhyle.com. Those are fine; mikewhyle.com
+  itself is not.
+- The Mythopoeic boards and the Product and Packshot Fidelity Playbook card
+  link to each other (`related` in both JSON files; the first Mythopoeic
+  board carries `id: mythopoeic`). A link to a writing card that a filter
+  has hidden shows all the cards first.
 - Seven Serpents opens its own sub-page, `projects/seven-serpents/`, and that
   card is the only way in: nothing else links to it. The page is hand-built
   (not from `data.js`): one line of Mike's copy, the teaser
@@ -90,49 +122,51 @@ vibe-coded apps and the video game work) and contact.
   name: several did the work).
 - Client logos are in `images/clients/`; a client without one is set as
   text (Iziko, Deep Atomic, SAPVIA).
-- The News Drop is gone from the site at Mike's request. Do not restore it.
+- The News Drop is back (December 2026): one card, opening `news-drop/`, a
+  hand-built page with the heading, Mike's line and the editions, newest
+  first, each linking to its LinkedIn article in a new tab. No page per
+  edition. Add a new edition at the top of the list.
+- `news-drop/` and `projects/help-centre-agent/` are hand-built in the film
+  pages' style (`css/style.css`, `cohesion.css`) plus `css/subpage.css`. The
+  case study is Mike's text word for word.
 - The SMR explainer is labelled by format and client only. Never tag it
   "unpublished".
-- The page loads light: no gate, no sound. Film loops fetch as their cards
-  come into view (`video/loops/`, `video/loops-m/` on phones, posters in
-  `images/posters/`); the showreel loads only when played.
+- **Loading must never fail visibly.** Mike had trouble with lazy loading
+  and asked for everything upfront: no `loading="lazy"`, no
+  `preload="none"`, nothing fetched on scroll. A loading screen
+  (`templates/loader.js`) holds the page until every image, every video
+  poster, the paper texture, the fonts and the showreel's first frames are
+  in. Each image is retried once; one that still fails is hidden
+  (`img.is-missing`), never shown broken. Every wait has a limit (images
+  12 s, reel 8 s, all 15 s), so the screen can never stick. Once it lifts,
+  every film loop starts loading at once (`video/loops/`, `video/loops-m/` on
+  phones); they play only in view, to spare batteries, and sit on their
+  posters (`images/posters/`) until they play, so a slow or refused video
+  shows a still, not a gap. Then the full-size design boards preload for the
+  viewer. `writer.js` waits on `window.siteReady`. Keep all of this intact.
 
 ## The CV
 
-`cv/Mike-Whyle-CV-2026.pdf` is printed from `templates/cv.html` by
-`python3 scripts/build-cv.py [path-to-chrome]` (needs Playwright). Its
-fonts and images are in `templates/cv-assets/`. Check that it still fits
-two pages after any edit.
+`cv/Mike-Whyle-CV.pdf` is Mike's own file (December 2026), and every CV
+link on the site points to it. To update it, replace that file with the
+one he supplies; the build reads its size for the button. Do not run
+`scripts/build-cv.py`: `templates/cv.html` is the older CV's source, kept
+for reference only, and no longer feeds the site.
 
-## The journey (`journey.html`)
+## Old addresses
 
-Unlinked from the site since November 2026 (see above). The October build,
-unchanged apart from the News Drop: ES modules in
-`js/core/` (cache-busted with `?v=` strings in the importmap) and styles in
-`css/overhaul.css`. The legacy project pages in `projects/` use
-`css/style.css` and `css/cohesion.css`.
-
-Top to bottom: showreel (`#prologue`) → testimonials, clients, photo and CV
-on paper → the reading (oracle, bloom, triptych, three cards) → film (Mikey
-scrub, then the films travelling sideways) → the writing cube over the
-essay → design → vibe-coding and the outro → the council film as the coda,
-into the liquid chrome wordmark → the loop gate back to the reel.
-
-Before pushing a change to the journey:
-
-- `node tests/readiness.mjs && node tests/asset-batch.mjs`
-- Added or removed an image, CSS background or video it references? Run
-  `python3 scripts/build-preload-manifest.py`. Its loader rejects any asset
-  missing from `js/core/asset-sizes.js`.
-- Bump the `?v=` strings for any changed JS or CSS in `journey.html`.
-- No file over 100 MB can go into git (GitHub refuses it).
+`film/`, `design/` and `projects/writing/` are redirects to their sections
+on the home page, for old links. The legacy project pages in `projects/`
+use `css/style.css` and `css/cohesion.css`; their nav and footer link to
+the portfolio home. `js/core/`, `css/overhaul.css` and the journey tests in
+`tests/` belonged to the deleted journey and are unused.
 
 ## Testing in a cloud session
 
-Python's `http.server` fails under the journey's preload; use a small Node
-static server. The writer's pages need no stubs. For the journey, headless
-Chromium cannot decode H.264 and runs out of image-decode memory on the
-1920 px film frames, so stub both before loading the page:
+Use a small Node static server with Range support, and Playwright with
+`/usr/bin/google-chrome` (real Chrome decodes H.264, so the reel and the
+loops play). Wait for `html.is-ready` before testing the home page. The
+journey notes below are historical:
 
 ```js
 await page.addInitScript(() => {
@@ -145,9 +179,6 @@ await page.addInitScript(() => {
 });
 ```
 
-The journey's loader ends on an Enter button (`.threshold-enter`); click it
-to get in. `?dbg` exposes `window.__cube` and `window.__lenis`.
-
 ## Not published
 
 `_config.yml` keeps these notes, `templates/`, `scripts/`, `tests/` and
@@ -158,3 +189,5 @@ colleagues, reviews) never go into this repo: it is public.
 
 - `HANDOVER-SHOWREEL.md`: the v1 showreel, its source and pipeline.
 - `HANDOVER.md`: an earlier task brief for the journey (July 2026).
+- The December 2026 brief (new order, Pencil cards, News Drop, help centre
+  agent, CV) is summarised above.

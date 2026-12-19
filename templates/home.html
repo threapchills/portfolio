@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- Built by scripts/build-site.py from templates/home.html and content/writing/. Edit those, then rebuild. -->
-<html lang="en-ZA">
+<!-- Built by scripts/build-site.py from templates/home.html and content/. Edit those, then rebuild. -->
+<html lang="en-ZA" class="is-loading">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mike Whyle | Writer</title>
-  <meta name="description" content="Mike Whyle: writer, Cape Town. Clarity that cuts through the noise.">
-  <meta property="og:title" content="Mike Whyle | Writer">
-  <meta property="og:description" content="Clarity that cuts through the noise.">
+  <title>Mike Whyle | GenAI Creative &middot; Writer &middot; Designer &middot; Filmmaker</title>
+  <meta name="description" content="I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy.">
+  <meta property="og:title" content="Mike Whyle | GenAI Creative &middot; Writer &middot; Designer &middot; Filmmaker">
+  <meta property="og:description" content="I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio.mikewhyle.com/">
   <meta property="og:image" content="https://portfolio.mikewhyle.com/assets/brand/og-writer.jpg">
@@ -19,8 +19,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/writer.css?v={{V}}">
+  <noscript><style>html.is-loading .loader { display: none; }</style></noscript>
 </head>
 <body class="home">
+
+  <!-- the loading screen: the page opens once every picture on it is in -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-name">Mike Whyle</span>
+      <span class="loader-bar"><i id="loader-bar"></i></span>
+    </div>
+  </div>
 
   <a class="skip" href="#writing">Skip to the writing</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
@@ -28,37 +37,41 @@
   <div class="cur" id="cur" aria-hidden="true"><div class="cur-disc"><span></span></div></div>
 
   <header class="top" id="top">
-    <a class="top-name" href="#hero">Mike Whyle</a>
+    <a class="top-name" href="#intro">Mike Whyle</a>
     <nav class="top-nav" aria-label="Sections">
-      <a href="#writing">Writing</a>
       <a href="#proof">Kind words</a>
-      <a href="#services">Services</a>
       <a href="#film">Film</a>
       <a href="#design">Design</a>
-      <a href="#code">Creative tech</a>
-      <a class="top-cv" href="cv/Mike-Whyle-CV-2026.pdf" download="Mike-Whyle-CV-2026.pdf">CV <span aria-hidden="true">&darr;</span></a>
+      <a href="#writing">Writing</a>
+      <a href="#code">Creative Tech</a>
+      <a href="#services">Services</a>
+      <a class="top-cv" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <span aria-hidden="true">&darr;</span></a>
     </nav>
   </header>
 
   <main>
 
-    <!-- the line, cutting through the noise behind it -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <canvas id="noise" aria-hidden="true"></canvas>
+    <!-- the showreel opens the page: a silent loop until it is played with sound -->
+    <section class="screen screen-reel" id="intro" aria-label="Showreel">
       <div class="wrap">
-        <h1 class="hero-title" id="hero-title" data-rise="load">Clarity that cuts through the noise.</h1>
+        <div class="reel" id="reel">
+        <span class="reel-stills" aria-hidden="true">
+          <img src="images/showreel/still-2.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-1.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-3.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-4.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-5.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-6.webp" alt="" width="1600" height="900">
+        </span>
+          <video class="reel-loop" id="reel-loop" src="showreel/mike-whyle-showreel-2026.mp4" muted loop playsinline preload="auto" poster="images/showreel/still-2.webp" aria-hidden="true"></video>
+          <button class="reel-poster" id="reel-play" type="button" aria-label="Play the showreel, with sound" data-cursor="Play">
+            <span class="reel-icon" aria-hidden="true"></span>
+            <span class="reel-label"><span>Showreel 2026</span><i>&middot;</i><span>Play with sound</span><i>&middot;</i><span>1:30</span></span>
+          </button>
+        </div>
+        <p class="screen-award"><span>Recognition &middot; 2026</span>Kalimba: shortlisted from 400+ entries in The Brandtech Group GenAI Film Competition.</p>
       </div>
-      <p class="hero-hint" aria-hidden="true">Scroll</p>
     </section>
-
-    <div class="pubs" aria-label="Published in">
-      <p class="pubs-label">Published in</p>
-      <div class="pubs-window">
-        <ul class="pubs-track" data-marquee>
-          <li>Sunday Times</li><li>Engineering News</li><li>IOL Business Report</li><li>Gadget</li><li>Bizcommunity</li><li>iAfrica</li><li>Good Things Guy</li><li>Hospitality Marketplace</li><li>Essential Flavours</li><li>Galore SA</li>
-        </ul>
-      </div>
-    </div>
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
@@ -68,12 +81,12 @@
         <div class="about-copy">
           <p class="eyebrow">About</p>
           <h2 class="title" id="about-title" data-rise>Hi, I&rsquo;m Mike.</h2>
-          <p class="about-lede">I write and edit for AI&#8209;first brands. My work spans social and campaign copy, newsletters, thought leadership, press releases and scripts, alongside award-winning GenAI film.</p>
-          <p class="about-more">Fifteen years of writing across technology, energy, healthcare and finance give the work its range. Four years of hands-on generative practice give it its edge. At Pencil, I turn a fast-moving product into clear, accurate copy that clients and colleagues rely on.</p>
+          <p class="about-lede">I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy. I do this with tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance. Chief among them are distillation and compression.</p>
+          <p class="about-more">For the past five years I&rsquo;ve gone all in on AI. I was an early adopter, using GPT in the OpenAI Playground before ChatGPT existed. In 2022 I learned Python to debug my Google Colab notebooks and customise my Disco Diffusion pipeline, long before AI image generation went mainstream. I&rsquo;m as comfortable in ComfyUI, Unreal Engine and Blender as I am in commercial tools like Photoshop, Premiere Pro, Illustrator and After Effects.</p>
           <div class="actions">
-            <a class="cv-download" href="cv/Mike-Whyle-CV-2026.pdf" download="Mike-Whyle-CV-2026.pdf">
+            <a class="cv-download" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
-              Download my CV<small>PDF &middot; 240 KB</small>
+              Download my CV<small>PDF &middot; {{CV_KB}} KB</small>
             </a>
             <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
             <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
@@ -141,11 +154,52 @@
       </div>
     </section>
 
+    <!-- the films travel sideways; then every design board as a card -->
+    <section class="screen" id="film" aria-label="Film and design">
+      <div class="rail" id="film-rail" aria-label="The films">
+        <div class="rail-stage">
+          <div class="rail-track" id="film-track">
+            <div class="rail-intro">
+              <h2 class="title" data-rise>The films</h2>
+              <p class="rail-sub">09 films</p>
+            </div>
+            <a class="film" href="projects/wishfish/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/wishfish.webp" data-loop="wishfish"></video></span><span class="film-title">WishFish</span><span class="film-tag">Short film</span></a>
+            <a class="film" href="projects/kalimba/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/kalimba.webp" data-loop="kalimba"></video></span><span class="film-title">Kalimba</span><span class="film-tag">BTG GenAI Film Competition</span></a>
+            <a class="film" href="projects/mikey/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mikey.webp" data-loop="mikey"></video></span><span class="film-title">Mikey</span><span class="film-tag">Spec film</span></a>
+            <a class="film" href="projects/ramses/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ramses.webp" data-loop="ramses"></video></span><span class="film-title">Ramses</span><span class="film-tag">Runway 2026 Film Competition</span></a>
+            <a class="film" href="projects/mythopoeic/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mythopoeic.webp" data-loop="mythopoeic"></video></span><span class="film-title">Mythopoeic</span><span class="film-tag">Spec ad</span></a>
+            <a class="film" href="projects/nobody-wears-it-better/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/nobody-wears-it-better.webp" data-loop="nobody-wears-it-better"></video></span><span class="film-title">Nobody Wears It Better</span><span class="film-tag">Spec / Mikey</span></a>
+            <a class="film" href="https://www.youtube.com/watch?v=JgBicFpTIDM" target="_blank" rel="noopener" data-cursor="Watch"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/vast-island.webp" data-loop="vast-island"></video></span><span class="film-title">Vast Island</span><span class="film-tag">Trailer</span></a>
+            <a class="film" href="projects/ice-tea/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ice-tea.webp" data-loop="ice-tea"></video></span><span class="film-title">Ice Tea</span><span class="film-tag">Personal / Creative Concept</span></a>
+            <a class="film" href="projects/tale-of-twins/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/tale-of-twins.webp" data-loop="tale-of-twins"></video></span><span class="film-title">Tale of Twins</span><span class="film-tag">Personal / For Fun</span></a>
+          </div>
+          <div class="rail-progress" aria-hidden="true"><span id="film-progress"></span></div>
+        </div>
+      </div>
+
+      <div class="wrap" id="design">
+        <h2 class="title" data-rise>Design</h2>
+        <div class="d-grid" id="design-grid" role="list">
+{{BOARDS}}
+        </div>
+      </div>
+    </section>
+
     <!-- the writing: one card per piece, the piece's own words on its face -->
     <section class="work" id="writing" aria-labelledby="work-title">
       <div class="wrap">
         <p class="eyebrow">{{COUNT}} pieces</p>
         <h2 class="title title-xl" id="work-title" data-rise>Writing</h2>
+      </div>
+      <div class="pubs" aria-label="Published in">
+        <p class="pubs-label">Published in</p>
+        <div class="pubs-window">
+          <ul class="pubs-track" data-marquee>
+            <li>Sunday Times</li><li>Engineering News</li><li>IOL Business Report</li><li>Gadget</li><li>Bizcommunity</li><li>iAfrica</li><li>Good Things Guy</li><li>Hospitality Marketplace</li><li>Essential Flavours</li><li>Galore SA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap">
         <div class="filters" role="group" aria-label="Filter by format">
 {{FILTERS}}
         </div>
@@ -155,7 +209,57 @@
       </div>
     </section>
 
-    <!-- services, as they stand on mikewhyle.com -->
+    <!-- creative tech: the apps, the games and the agents -->
+    <section class="code" id="code" aria-labelledby="code-title">
+      <div class="wrap">
+        <h2 class="title" id="code-title" data-rise>Creative Tech</h2>
+        <div class="artefacts">
+          <a class="artefact" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener">
+            <img class="artefact-sigil" src="assets/journey/moon-5.webp" alt="">
+            <h3>SLUMBR</h3>
+            <span class="artefact-cta">Drift off &rarr;</span>
+          </a>
+          <a class="artefact" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener">
+            <img class="artefact-sigil" src="assets/journey/mask-hires.webp" alt="">
+            <h3>Afrikan Tarot</h3>
+            <span class="artefact-cta">Read your cards &rarr;</span>
+          </a>
+          <a class="artefact" href="projects/seven-serpents/">
+            <img class="artefact-sigil" src="assets/journey/serpent-medallion.webp" alt="">
+            <h3>Seven Serpents</h3>
+            <p>An epic dark fantasy hack-and-slash action RPG.</p>
+            <span class="artefact-cta">Watch the teaser &rarr;</span>
+          </a>
+          <a class="artefact" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener">
+            <img class="artefact-sigil" src="assets/journey/kalymba-sun.webp" alt="">
+            <h3>Kalymba</h3>
+            <p>A kalimba from another planet.</p>
+            <span class="artefact-cta">Play &rarr;</span>
+          </a>
+          <a class="artefact" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener">
+            <img class="artefact-sigil" src="assets/journey/moth-full.webp" alt="">
+            <h3>I Am Lightning</h3>
+            <p>Epic AI MegaJam 2026.</p>
+            <span class="artefact-cta">Play &rarr;</span>
+          </a>
+          <a class="artefact" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener">
+            <img class="artefact-sigil" src="assets/journey/land-03-tower.webp" alt="">
+            <h3>Magic Carpet Wizard</h3>
+            <p>My first ever GitHub repo to earn stars and forks. Hella proud of that!</p>
+            <span class="artefact-cta">Play &rarr;</span>
+          </a>
+        </div>
+        <div class="feature-card">
+          <a class="card w-card hc-card" href="projects/help-centre-agent/" data-cursor="Read" style="--tilt:-0.6deg;--c:#3d7f86">
+            <span class="t-cursor" style="--d:-2.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
+            <div class="w-top"><span class="w-format"></span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
+            <div class="w-passage"><p>I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days to hours.</p></div>
+            <div class="w-foot"><strong class="w-title">Keeping a fast-moving product&rsquo;s help centre honest</strong><span class="w-go">Read</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <h2 class="title" id="services-title" data-rise>Services offered</h2>
@@ -237,102 +341,10 @@
       </div>
     </section>
 
-    <!-- much further down: the reel, the films, the design -->
-    <section class="screen" id="film" aria-label="Film and design">
-      <div class="wrap">
-        <div class="reel" id="reel">
-          <button class="reel-poster" id="reel-play" aria-label="Play the showreel, with sound" data-cursor="Play">
-            <span class="reel-stills" aria-hidden="true">
-              <img src="images/showreel/still-2.webp" alt="" width="1600" height="900" loading="lazy">
-              <img src="images/showreel/still-1.webp" alt="" width="1600" height="900" loading="lazy">
-              <img src="images/showreel/still-3.webp" alt="" width="1600" height="900" loading="lazy">
-              <img src="images/showreel/still-4.webp" alt="" width="1600" height="900" loading="lazy">
-              <img src="images/showreel/still-5.webp" alt="" width="1600" height="900" loading="lazy">
-              <img src="images/showreel/still-6.webp" alt="" width="1600" height="900" loading="lazy">
-            </span>
-            <span class="reel-icon" aria-hidden="true"></span>
-            <span class="reel-label"><span>Showreel 2026</span><i>&middot;</i><span>Play with sound</span><i>&middot;</i><span>1:30</span></span>
-          </button>
-        </div>
-        <p class="screen-award"><span>Recognition &middot; 2026</span>Kalimba: shortlisted from 400+ entries in The Brandtech Group GenAI Film Competition.</p>
-      </div>
-
-      <div class="rail" id="film-rail" aria-label="The films">
-        <div class="rail-stage">
-          <div class="rail-track" id="film-track">
-            <div class="rail-intro">
-              <h2 class="title" data-rise>The films</h2>
-              <p class="rail-sub">09 films</p>
-            </div>
-            <a class="film" href="projects/wishfish/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/wishfish.webp" data-loop="wishfish"></video></span><span class="film-title">WishFish</span><span class="film-tag">Short film</span></a>
-            <a class="film" href="projects/kalimba/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/kalimba.webp" data-loop="kalimba"></video></span><span class="film-title">Kalimba</span><span class="film-tag">BTG GenAI Film Competition</span></a>
-            <a class="film" href="projects/mikey/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/mikey.webp" data-loop="mikey"></video></span><span class="film-title">Mikey</span><span class="film-tag">Spec film</span></a>
-            <a class="film" href="projects/ramses/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/ramses.webp" data-loop="ramses"></video></span><span class="film-title">Ramses</span><span class="film-tag">Runway 2026 Film Competition</span></a>
-            <a class="film" href="projects/mythopoeic/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/mythopoeic.webp" data-loop="mythopoeic"></video></span><span class="film-title">Mythopoeic</span><span class="film-tag">Spec ad</span></a>
-            <a class="film" href="projects/nobody-wears-it-better/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/nobody-wears-it-better.webp" data-loop="nobody-wears-it-better"></video></span><span class="film-title">Nobody Wears It Better</span><span class="film-tag">Spec / Mikey</span></a>
-            <a class="film" href="https://www.youtube.com/watch?v=JgBicFpTIDM" target="_blank" rel="noopener" data-cursor="Watch"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/vast-island.webp" data-loop="vast-island"></video></span><span class="film-title">Vast Island</span><span class="film-tag">Trailer</span></a>
-            <a class="film" href="projects/ice-tea/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/ice-tea.webp" data-loop="ice-tea"></video></span><span class="film-title">Ice Tea</span><span class="film-tag">Personal / Creative Concept</span></a>
-            <a class="film" href="projects/tale-of-twins/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="none" poster="images/posters/tale-of-twins.webp" data-loop="tale-of-twins"></video></span><span class="film-title">Tale of Twins</span><span class="film-tag">Personal / For Fun</span></a>
-          </div>
-          <div class="rail-progress" aria-hidden="true"><span id="film-progress"></span></div>
-        </div>
-      </div>
-
-      <div class="wrap" id="design">
-        <h2 class="title" data-rise>Design</h2>
-        <div class="d-grid" id="design-grid" role="list">
-{{BOARDS}}
-        </div>
-      </div>
-    </section>
-
-    <!-- creative tech: the vibe-coded apps and the games; then onwards -->
-    <section class="code" id="code" aria-labelledby="code-title">
-      <div class="wrap">
-        <h2 class="title" id="code-title" data-rise>Creative tech</h2>
-        <div class="artefacts">
-          <a class="artefact" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/moon-5.webp" alt="" loading="lazy">
-            <h3>SLUMBR</h3>
-            <span class="artefact-cta">Drift off &rarr;</span>
-          </a>
-          <a class="artefact" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/mask-hires.webp" alt="" loading="lazy">
-            <h3>Afrikan Tarot</h3>
-            <span class="artefact-cta">Read your cards &rarr;</span>
-          </a>
-          <a class="artefact" href="projects/seven-serpents/">
-            <img class="artefact-sigil" src="assets/journey/serpent-medallion.webp" alt="" loading="lazy">
-            <h3>Seven Serpents</h3>
-            <p>An epic dark fantasy hack-and-slash action RPG.</p>
-            <span class="artefact-cta">Watch the teaser &rarr;</span>
-          </a>
-          <a class="artefact" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/kalymba-sun.webp" alt="" loading="lazy">
-            <h3>Kalymba</h3>
-            <p>A kalimba from another planet.</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
-          <a class="artefact" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/moth-full.webp" alt="" loading="lazy">
-            <h3>I Am Lightning</h3>
-            <p>Epic AI MegaJam 2026.</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
-          <a class="artefact" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/land-03-tower.webp" alt="" loading="lazy">
-            <h3>Magic Carpet Wizard</h3>
-            <p>My first ever GitHub repo to earn stars and forks. Hella proud of that!</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="contact-moons" aria-hidden="true">
-          <img src="assets/journey/moon-5.webp" alt="" loading="lazy"><img src="assets/journey/moon-4.webp" alt="" loading="lazy"><img src="assets/journey/moon-3.webp" alt="" loading="lazy"><img src="assets/journey/moon-2.webp" alt="" loading="lazy"><img src="assets/journey/moon-1.webp" alt="" loading="lazy">
+          <img src="assets/journey/moon-5.webp" alt=""><img src="assets/journey/moon-4.webp" alt=""><img src="assets/journey/moon-3.webp" alt=""><img src="assets/journey/moon-2.webp" alt=""><img src="assets/journey/moon-1.webp" alt="">
         </div>
         <h2 class="contact-title" id="contact-title" data-rise>Let&rsquo;s build worlds together.</h2>
         <div class="actions actions-centre">
@@ -347,6 +359,9 @@
 
   </main>
 
+  <script>
+{{LOADER}}
+  </script>
   <script src="js/vendor/gsap.min.js?v=3" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3" defer></script>
   <script src="js/vendor/lenis.min.js?v=3" defer></script>

@@ -1,6 +1,10 @@
 {
-  "_note": "Source of truth for the writing cards on the home page and the reading pages. Run python3 scripts/build-site.py after editing. Every word shown is Mike's own: 'passage' is lifted verbatim from the piece ([[ ]] marks the highlighted phrase, ' … ' a cut, a newline a line break); 'dek' is the piece's own subtitle, where it has one. 'format', 'client' and 'published' are the three labels; 'tag' is the name on the card's cursor. A piece with 'file' gets a reading page at writing/<slug>/; one with only 'href' links out.",
+  "_note": "Source of truth for the writing cards on the home page and the reading pages. Run python3 scripts/build-site.py after editing. Every word shown is Mike's own: 'passage' is lifted verbatim from the piece ([[ ]] marks the highlighted phrase, ' … ' a cut, a newline a line break); 'dek' is the piece's own subtitle, where it has one. 'format', 'client' and 'published' are the three labels; 'tag' is the name on the card's cursor. A piece with 'file' gets a reading page at writing/<slug>/; one with only 'href' links out. Optional: 'cover' (an image above the passage), 'go' (the button's label), 'related' ({href, label}: a second button, e.g. to the design boards). An 'href' without http opens on this site.",
   "groups": [
+    {
+      "id": "pencil",
+      "label": "Pencil"
+    },
     {
       "id": "pov",
       "label": "Points of view"
@@ -23,6 +27,65 @@
     }
   ],
   "pieces": [
+    {
+      "slug": "seedance-in-pencil",
+      "title": "Seedance in Pencil",
+      "group": "pencil",
+      "format": "Pencil Community",
+      "client": "Pencil",
+      "logo": "pencil",
+      "published": "1,100+ views in its first few weeks.",
+      "href": "https://community.trypencil.com/public/blogs/seedance-in-pencil-2026-12-03",
+      "cover": "images/writing-covers/seedance-in-pencil.webp",
+      "go": "Read",
+      "tag": "Pencil",
+      "passage": "Once you try these models you may find it difficult to go back to any other video model you’ve used before. They’re that good!"
+    },
+    {
+      "slug": "pencil-prompting-playbook",
+      "title": "Pencil Prompting Playbook",
+      "group": "pencil",
+      "format": "Pencil Community",
+      "client": "Pencil",
+      "logo": "pencil",
+      "published": "",
+      "href": "https://community.trypencil.com/public/blogs/pencil-prompting-playbook-2026-04-07",
+      "cover": "images/writing-covers/pencil-prompting-playbook.webp",
+      "go": "Read",
+      "tag": "Pencil",
+      "passage": "Tools change. Models are replaced. Interfaces are redesigned. [[The ability to prompt any single tool is the least important skill you can develop.]]"
+    },
+    {
+      "slug": "product-and-packshot-fidelity-playbook",
+      "title": "Product and Packshot Fidelity Playbook",
+      "group": "pencil",
+      "format": "Pencil Community",
+      "client": "Pencil",
+      "logo": "pencil",
+      "published": "",
+      "href": "https://community.trypencil.com/public/blogs/product-and-packshot-fidelity-playbook-2026-04-07",
+      "cover": "images/writing-covers/product-and-packshot-fidelity-playbook.webp",
+      "go": "Read",
+      "tag": "Pencil",
+      "related": {
+        "href": "#mythopoeic",
+        "label": "Mythopoeic"
+      },
+      "passage": "[[The product is the source of truth.]] Colours, labels, typography, proportions, surface detail."
+    },
+    {
+      "slug": "the-news-drop",
+      "title": "The News Drop",
+      "group": "pencil",
+      "format": "",
+      "client": "Pencil",
+      "logo": "pencil",
+      "published": "",
+      "href": "news-drop/",
+      "go": "Read",
+      "tag": "LinkedIn",
+      "passage": "Pencil’s weekly AI news update."
+    },
     {
       "slug": "the-ai-detector-dilemma",
       "title": "The AI detector dilemma",

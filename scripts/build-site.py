@@ -1,6 +1,7 @@
 """Build the writer's portfolio: index.html and the reading pages in writing/.
 
-Sources: templates/home.html, content/writing/index.json and the .txt files
+Sources: templates/home.html, templates/loader.js (inlined as the loading
+screen), content/design.json, content/writing/index.json and the .txt files
 beside it (blank line between paragraphs, '## ' for a subheading, '- ' for a
 list item, [[double brackets]] around a sentence to highlight).
 
@@ -11,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "content" / "writing"
-V = "20261219a"          # bump when css/writer.css or js/writer.js change
+V = "20261219b"          # bump when css/writer.css or js/writer.js change
 
 data = json.loads((SRC / "index.json").read_text(encoding="utf-8"))
 GROUPS, PIECES, LOGOS = data["groups"], data["pieces"], data["logos"]
@@ -53,7 +54,7 @@ def client_cell(p, prefix=""):
     logo = p.get("logo")
     if logo:
         l = LOGOS[logo]
-        return f'<img src="{prefix}images/clients/{logo}.webp" alt="{esc(l["alt"])}" width="{l["w"]}" height="{l["h"]}" loading="lazy">'
+        return f'<img src="{prefix}images/clients/{logo}.webp" alt="{esc(l["alt"])}" width="{l["w"]}" height="{l["h"]}">'
     return esc(p["client"])
 
 
@@ -67,24 +68,38 @@ cards = []
 for i, p in enumerate(PIECES):
     passage = "".join(f"<p>{inline(line)}</p>" for line in p["passage"].split("\n"))
     top = f'<div class="w-top"><span class="w-format">{esc(p["format"])}</span><span class="w-client">{client_cell(p)}</span></div>'
-    foot = f'<div class="w-foot"><strong class="w-title">{esc(p["title"], quote=False)}</strong><span class="w-meta">{esc(p["published"])}</span>'
+    cover = ""
+    if p.get("cover"):
+        cover = f'<div class="w-cover"><img src="{p["cover"]}" alt="" width="1200" height="675"></div>\n              '
+    meta = f'<span class="w-meta">{esc(p["published"])}</span>' if p.get("published") else ""
+    foot = f'<div class="w-foot"><strong class="w-title">{esc(p["title"], quote=False)}</strong>{meta}'
     cursor = f'<span class="t-cursor" style="--d:{-(i * 1.7) % 7:.1f}s" aria-hidden="true">{CURSOR}<b>{esc(p["tag"])}</b></span>'
     style = f'--tilt:{TILTS[i % len(TILTS)]}deg;--c:{COLOURS[i % len(COLOURS)]}'
+    href = p.get("href", "")
+    away = href.startswith("http")
+    target = ' target="_blank" rel="noopener"' if away else ""
     if p["page"]:
         open_tag, close_tag = f'<a class="card w-card" href="writing/{p["slug"]}/" data-cursor="Read" style="{style}">', "</a>"
         foot += '<span class="w-go">Read</span></div>'
-    elif p.get("href"):
+    elif href and p.get("related"):
+        # two ways out, so the card itself is not a link; a click on its face takes the first
+        r = p["related"]
+        open_tag, close_tag = f'<div class="card w-card has-two" data-href="{href}" data-away="{int(away)}" data-cursor="Read" style="{style}">', "</div>"
+        foot += (f'<span class="w-gos"><a class="w-go" href="{href}"{target}>{esc(p.get("go", "Read"))}</a>'
+                 f'<a class="w-go w-go-alt" href="{r["href"]}">{esc(r["label"])}</a></span></div>')
+    elif href:
         where = p["published"].split(",")[0]
-        open_tag, close_tag = f'<a class="card w-card" href="{p["href"]}" target="_blank" rel="noopener" data-cursor="Read" style="{style}">', "</a>"
-        foot += f'<span class="w-go">Read on {esc(where)}</span></div>'
+        label = p.get("go") or f"Read on {where}"
+        open_tag, close_tag = f'<a class="card w-card" href="{href}"{target} data-cursor="Read" style="{style}">', "</a>"
+        foot += f'<span class="w-go">{esc(label)}</span></div>'
     else:
         open_tag, close_tag = f'<div class="card w-card" style="{style}">', "</div>"
         foot += "</div>"
-    cards.append(f'''          <div class="w-item" role="listitem" data-group="{p["group"]}">
+    cards.append(f'''          <div class="w-item" role="listitem" id="{p["slug"]}" data-group="{p["group"]}">
             {open_tag}
               {cursor}
               {top}
-              <div class="w-passage">{passage}</div>
+              {cover}<div class="w-passage">{passage}</div>
               {foot}
             {close_tag}
           </div>''')
@@ -93,11 +108,24 @@ boards = []
 DESIGN = json.loads((ROOT / "content" / "design.json").read_text(encoding="utf-8"))["boards"]
 for i, d in enumerate(DESIGN):
     text = f'<span>{esc(d["text"], quote=False)}</span>' if d.get("text") else ""
-    boards.append(f'''          <div class="d-item" role="listitem">
-            <a class="card d-card" href="{d["img"]}" data-box="img" data-cursor="View" style="--tilt:{TILTS[(i * 3) % len(TILTS)]}deg">
-              <img src="{d["thumb"]}" alt="{esc(d["name"])}" width="{d["w"]}" height="{d["h"]}" loading="lazy">
-              <span class="d-cap"><strong>{esc(d["name"])}</strong>{text}</span>
-            </a>
+    ident = f' id="{d["id"]}"' if d.get("id") else ""
+    tilt = TILTS[(i * 3) % len(TILTS)]
+    img = f'<img src="{d["thumb"]}" alt="{esc(d["name"])}" width="{d["w"]}" height="{d["h"]}">'
+    cap = f'<span class="d-cap"><strong>{esc(d["name"])}</strong>{text}</span>'
+    if d.get("related"):
+        # a board with a piece of writing behind it: the picture opens, and the piece is one link away
+        r = d["related"]
+        card = (f'''<div class="card d-card" style="--tilt:{tilt}deg">
+              <a class="d-open" href="{d["img"]}" data-box="img" data-cursor="View">{img}{cap}</a>
+              <a class="d-rel" href="{r["href"]}">{esc(r["label"])} <span aria-hidden="true">&rarr;</span></a>
+            </div>''')
+    else:
+        card = (f'''<a class="card d-card" href="{d["img"]}" data-box="img" data-cursor="View" style="--tilt:{tilt}deg">
+              {img}
+              {cap}
+            </a>''')
+    boards.append(f'''          <div class="d-item" role="listitem"{ident}>
+            {card}
           </div>''')
 
 filters = [f'          <button type="button" data-filter="all" aria-pressed="true">All<span>{len(PIECES)}</span></button>']
@@ -113,6 +141,8 @@ for key, value in {
     "{{CARDS}}": "\n".join(cards),
     "{{FILTERS}}": "\n".join(filters),
     "{{BOARDS}}": "\n".join(boards),
+    "{{CV_KB}}": str(round((ROOT / "cv" / "Mike-Whyle-CV.pdf").stat().st_size / 1024)),
+    "{{LOADER}}": (ROOT / "templates" / "loader.js").read_text(encoding="utf-8").strip(),
 }.items():
     home = home.replace(key, value)
 assert "{{" not in home, re.findall(r"\{\{.*?\}\}", home)
@@ -146,7 +176,7 @@ PIECE = '''<!DOCTYPE html>
     <a class="top-name" href="../../">Mike Whyle</a>
     <nav class="top-nav" aria-label="Site">
       <a href="../../#writing">Writing</a>
-      <a class="top-cv" href="../../cv/Mike-Whyle-CV-2026.pdf" download="Mike-Whyle-CV-2026.pdf">CV <span aria-hidden="true">&darr;</span></a>
+      <a class="top-cv" href="../../cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <span aria-hidden="true">&darr;</span></a>
     </nav>
   </header>
   <main>
@@ -166,7 +196,7 @@ PIECE = '''<!DOCTYPE html>
         <div class="actions">
           <a class="btn btn-ink" href="../../#writing">All writing</a>
           <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
-          <a class="btn" href="../../cv/Mike-Whyle-CV-2026.pdf" download="Mike-Whyle-CV-2026.pdf">CV <small>PDF</small></a>
+          <a class="btn" href="../../cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <small>PDF</small></a>
         </div>
         <a class="next" href="../{next_slug}/"><small>Next</small><b>{next_title}</b></a>
       </footer>

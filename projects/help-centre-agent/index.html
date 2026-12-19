@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keeping a fast-moving product’s help centre honest | Mike Whyle</title>
+  <meta name="description" content="An agentic pipeline with a human accountable for every change.">
+  <meta property="og:title" content="Keeping a fast-moving product’s help centre honest | Mike Whyle">
+  <meta property="og:description" content="An agentic pipeline with a human accountable for every change.">
+  <meta property="og:image" content="https://portfolio.mikewhyle.com/assets/brand/og-writer.jpg">
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/cohesion.css?v=2">
+  <link rel="stylesheet" href="../../css/subpage.css?v=1">
+</head>
+<body>
+
+  <nav class="nav" id="main-nav">
+    <a href="../../" class="nav-logo-link">
+      <img src="../../assets/brand/mikey-logo.webp" alt="Mike Whyle" class="nav-logo">
+    </a>
+    <div class="nav-external">
+      <a href="../../">portfolio.mikewhyle.com</a>
+    </div>
+  </nav>
+
+  <section class="project-hero text-hero" id="project-hero">
+    <div class="project-hero-content">
+      <h1 class="project-hero-title">Keeping a fast-moving product&rsquo;s help centre honest</h1>
+      <p class="text-lead">An agentic pipeline with a human accountable for every change</p>
+    </div>
+  </section>
+
+  <div class="project-body text-body" id="project-body">
+    <a href="../../#code" class="back-link">Back to Creative Tech</a>
+
+    <article class="case">
+      <h2>The problem</h2>
+      <p>Pencil is a generative AI platform for ad production that ships new features every week. Through 2026 I was the sole custodian of its help centre: nearly 300 live Intercom articles that also feed Fin, Intercom’s AI support agent.</p>
+      <p>When an article falls behind the product, Fin confidently repeats the outdated answer to customers. Our standard process asked colleagues to allow three days per article or update, so the help centre was always a step behind.</p>
+      <h2>The approach</h2>
+      <p>Working harder would not close that gap, so I built a pipeline that does the legwork and leaves judgement to a human. I started in June with a Claude project and a Slack connector, so Claude could read a support thread and draft the fix.</p>
+      <p>As Claude evolved and new connectors arrived, I was quick to put each one to work, improving the pipeline step by step into the resilient engine it is today.</p>
+      <p>Four principles shaped it:</p>
+      <ul>
+        <li><strong>Trusted sources only.</strong> Every claim traces back to an engineer, a release note, a spec or the product. Where a fact is not established, the agent asks instead of writing it.</li>
+        <li><strong>Read widely, write narrowly.</strong> The agent reads Slack, Linear, Notion and Google Drive, and writes only to Intercom.</li>
+        <li><strong>Surgical edits.</strong> It changes only what needs changing and keeps article IDs stable, so links never break.</li>
+        <li><strong>Every change logged.</strong> Each edit is recorded with its source and status.</li>
+      </ul>
+      <h2>How it works</h2>
+      <p>A Claude project holds the standing instructions, a hierarchy for when sources disagree, and two custom skills I wrote: one enforces house style, the other queries Pencil’s internal product knowledge base.</p>
+      <p>A request arrives as a Slack thread, spec, document or plain ask. The agent reads every source in full and checks the live help centre for overlaps and contradictions. It proposes a plan: new article or update, before-and-after diffs, and anything still to confirm.</p>
+      <p>A person approves. The agent writes, reads the article back to confirm the change landed, and logs it.</p>
+      <p>On 20 November I demoed a web app that puts this pipeline in colleagues’ hands. It is a single page hosted in Claude, with no backend or stored keys, running on each user’s own connectors.</p>
+      <p>Describe a change or paste a source, and Claude proposes a plan. Nothing changes until a person approves it.</p>
+      <p>Claude returns exact find-and-replace pairs, and the page applies them itself. If a “find” does not match the live article exactly once, that change fails rather than guessing.</p>
+      <p>An audit tab checks shipped features in Linear against the help centre and groups gaps by article. In a single day I used it to close 19 gaps across five articles.</p>
+      <h2>Human in the loop</h2>
+      <p>A person approves every plan and chooses whether it goes out as a draft or goes live. People confirm interface labels and supply screenshots. The agent never posts to Slack.</p>
+      <p>I designed it this way because a wrong article costs more than a slow one: Fin repeats it to every customer who asks. Automation removes the drudgery; accountability stays with a named human.</p>
+      <h2>Evals and dashboard</h2>
+      <p>Three checks are built in: a house-style review before every write, a read-back after it that flags any change that did not land, and a coverage audit that learns from my corrections.</p>
+      <p>The Evals tab holds a shared change log with the source and status of every edit, plus the audit history. Reader metrics such as ratings and Fin usage are designed but not yet built.</p>
+      <h2>Results, June to early December 2026</h2>
+      <table>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>New articles</td><td>45 written, 39 of them live</td></tr>
+          <tr><td>Updates to existing articles</td><td>More than 75 logged</td></tr>
+          <tr><td>Outdated articles retired</td><td>15</td></tr>
+          <tr><td>Urgent fix turnaround</td><td>Down from three days to two or three hours</td></tr>
+        </tbody>
+      </table>
+      <p>In June, after Fin gave a customer a wrong answer, I corrected two articles in about three hours. In October, when an integration change shipped as an urgent fix, I rewrote both affected articles, with new screenshots, in just over two hours.</p>
+      <h2>Outcome</h2>
+      <p>In December I handed the pipeline to Pencil’s VP of Agents Marketplace, in the product team, and drove it until my last day. When I asked whether a dedicated human driver made sense next year, his view was that the pipeline already automates enough of the work not to need one. For an automation project, that is the review that matters.</p>
+      <p>Alongside it, I built a smaller agent in one night that turns weekday release notes into Community blog posts, after a one-word human approval.</p>
+      <h2>What I learned, and what next</h2>
+      <ul>
+        <li><strong>Sources beat prompts.</strong> Accuracy improved most when the agent had better sources and a rule for when they disagree.</li>
+        <li><strong>Writes must be verified, never assumed.</strong> The read-back catches what a connector changes on save.</li>
+        <li><strong>Scope needs a fence.</strong> An eager agent over-reaches, so plans do exactly what the request asks.</li>
+        <li><strong>Metrics must be defensible.</strong> I left the coverage figure unflattered.</li>
+      </ul>
+      <p>Next, I would measure quality by what readers experience, let the agent check the product and capture screenshots itself, and run audits on a schedule.</p>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span class="footer-text">© 2026 Mike Whyle</span>
+    <div class="footer-contact">
+      <a href="https://wa.me/27616554726" target="_blank" rel="noopener" class="contact-btn" aria-label="WhatsApp" title="WhatsApp +27 61 655 4726">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.099-.471-.15-.668.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.668-1.612-.916-2.207-.241-.579-.486-.5-.668-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <a href="mailto:mikewhyle@gmail.com" class="contact-btn" aria-label="Email" title="mikewhyle@gmail.com">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+    <a href="../../" class="footer-link">portfolio.mikewhyle.com →</a>
+  </footer>
+
+  <script>
+    // nav shadow on scroll, matching the other detail pages
+    const nav = document.getElementById('main-nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), { passive: true });
+  </script>
+  <script src="../../js/cursor-glitch.js"></script>
+</body>
+</html>

@@ -49,7 +49,12 @@
       "thumb": "images/design-cards/07-hero1.webp",
       "w": 900,
       "h": 506,
-      "text": "A luxury brand that never existed, conjured whole with AI."
+      "text": "A luxury brand that never existed, conjured whole with AI.",
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      },
+      "id": "mythopoeic"
     },
     {
       "name": "Mythopoeic",
@@ -57,49 +62,77 @@
       "thumb": "images/design-cards/08-mythmood.webp",
       "w": 900,
       "h": 506,
-      "text": "Editorial worlds, dreamed from salt flats and moonlight."
+      "text": "Editorial worlds, dreamed from salt flats and moonlight.",
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/design/myh.webp",
       "thumb": "images/design-cards/09-myh.webp",
       "w": 900,
-      "h": 503
+      "h": 503,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/hero3.webp",
       "thumb": "images/design-cards/10-hero3.webp",
       "w": 900,
-      "h": 506
+      "h": 506,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/hero4.webp",
       "thumb": "images/design-cards/11-hero4.webp",
       "w": 900,
-      "h": 504
+      "h": 504,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/design/doubleview.webp",
       "thumb": "images/design-cards/12-doubleview.webp",
       "w": 900,
-      "h": 450
+      "h": 450,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/hero6.webp",
       "thumb": "images/design-cards/13-hero6.webp",
       "w": 900,
-      "h": 592
+      "h": 592,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/bracelet-showcase.webp",
       "thumb": "images/design-cards/14-bracelet-showcase.webp",
       "w": 900,
-      "h": 506
+      "h": 506,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
@@ -107,35 +140,55 @@
       "thumb": "images/design-cards/15-mytho12.webp",
       "w": 900,
       "h": 503,
-      "text": "Copper and labradorite; the house materials."
+      "text": "Copper and labradorite; the house materials.",
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/necklace-showcase-1.webp",
       "thumb": "images/design-cards/16-necklace-showcase-1.webp",
       "w": 900,
-      "h": 506
+      "h": 506,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/necklace-showcase--on-model.webp",
       "thumb": "images/design-cards/17-necklace-showcase--on-model.webp",
       "w": 900,
-      "h": 900
+      "h": 900,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/product-showcase-all-2.webp",
       "thumb": "images/design-cards/18-product-showcase-all-2.webp",
       "w": 900,
-      "h": 725
+      "h": 725,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/product-erf---rings.webp",
       "thumb": "images/design-cards/19-product-erf---rings.webp",
       "w": 900,
-      "h": 503
+      "h": 503,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
@@ -143,14 +196,22 @@
       "thumb": "images/design-cards/20-rhino-rider.webp",
       "w": 900,
       "h": 506,
-      "text": "The brand extends into fauna, myth and landscape."
+      "text": "The brand extends into fauna, myth and landscape.",
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "Mythopoeic",
       "img": "images/mythopoeic/rhino.webp",
       "thumb": "images/design-cards/21-rhino.webp",
       "w": 900,
-      "h": 506
+      "h": 506,
+      "related": {
+        "href": "#product-and-packshot-fidelity-playbook",
+        "label": "Product and Packshot Fidelity Playbook"
+      }
     },
     {
       "name": "EduTalkz · TravelMedz · TwinTech",

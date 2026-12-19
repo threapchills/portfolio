@@ -40,6 +40,8 @@
   /* ============================================================
      the home page
      ============================================================ */
+  // the loading screen (templates/loader.js) resolves this once every picture is in
+  const ready = window.siteReady || Promise.resolve();
   let lenis = null;
   let velocity = 0;
   if (motion) {
@@ -49,15 +51,31 @@
       lenis.on('scroll', (e) => { velocity = e.velocity || 0; ScrollTrigger.update(); });
       gsap.ticker.add((t) => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
+      if (document.documentElement.classList.contains('is-loading')) { lenis.stop(); ready.then(() => lenis.start()); }
     }
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a || !lenis) return;
-    const target = $(a.getAttribute('href'));
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    let target = id && document.getElementById(id);
+    // a card the filters have taken off the table: show them all again, then go
+    if (target && !target.isConnected) target = null;
+    if (id && !target && window.__showAll) { window.__showAll(); target = document.getElementById(id); }
     if (!target) return;
     e.preventDefault();
-    lenis.scrollTo(target, { offset: -56, duration: 1.4 });
+    if (lenis) lenis.scrollTo(target, { offset: -72, duration: 1.4 });
+    else target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + id);
+  });
+
+  // a card with two ways out: a click on its face takes the first
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.w-card[data-href]');
+    if (!card || e.target.closest('a')) return;
+    const href = card.dataset.href;
+    if (card.dataset.away === '1') window.open(href, '_blank', 'noopener');
+    else location.href = href;
   });
 
   /* ---- headings rise a word at a time ---- */
@@ -287,6 +305,7 @@
     place(shown);
     if (motion) ScrollTrigger.refresh();
   };
+  window.__showAll = () => { const all = $('.filters button[data-filter="all"]'); if (all && all.getAttribute('aria-pressed') !== 'true') all.click(); };
   if (grid) {
     build();
     items.forEach((item, i) => { const card = $('.w-card', item); deal(card, item, i); tiltable(card); });
@@ -316,6 +335,8 @@
     addEventListener('resize', () => { clearTimeout(relay); relay = setTimeout(lay, 200); });
   }
 
+  $$('.feature-card .w-card').forEach((card, i) => { deal(card, card.parentElement, i); tiltable(card, 0.6); });
+
   /* ---- the viewer: a board or a film opens where you are ---- */
   const box = $('#box'), viewer = $('#box-stage');
   if (box) {
@@ -337,6 +358,8 @@
       } else {
         node = new Image();
         node.alt = ($('img', link) || {}).alt || '';
+        let tried = false;
+        node.onerror = () => { if (!tried) { tried = true; node.src = link.href + (link.href.includes('?') ? '&' : '?') + 'retry=' + Date.now(); } };
         node.src = link.href;
       }
       viewer.replaceChildren(node);
@@ -431,38 +454,79 @@
     });
   }
 
-  /* ---- the screen: the reel grows into place, the films travel sideways ---- */
+  /* ---- the showreel: a silent loop at the top, until it is played with sound ---- */
   const small = matchMedia('(max-width: 820px)').matches;
-  const play = $('#reel-play');
+  const reel = $('#reel'), reelLoop = $('#reel-loop'), play = $('#reel-play');
+  if (reelLoop) {
+    reelLoop.addEventListener('playing', () => reel.classList.add('is-live'));
+    if (calm) reelLoop.removeAttribute('loop');
+    ready.then(() => {
+      if (calm || reel.classList.contains('is-playing')) return;
+      try { reelLoop.currentTime = 0; } catch (err) { /* not seekable yet */ }
+      const p = reelLoop.play();
+      if (p && p.catch) p.catch(() => {});      // refused (power saving): the stills keep turning
+    });
+  }
   if (play) play.addEventListener('click', () => {
-    const reel = $('#reel');
     const vertical = small && innerHeight > innerWidth;
-    const v = document.createElement('video');
-    v.controls = true; v.playsInline = true; v.autoplay = true;
+    let v = reelLoop;
+    if (vertical || !v) {
+      // phones held upright get the upright cut
+      v = document.createElement('video');
+      v.playsInline = true; v.preload = 'auto';
+      v.src = 'showreel/mike-whyle-showreel-2026-vertical.mp4';
+      reel.classList.add('is-vertical');
+      reel.replaceChildren(v);
+    } else {
+      play.remove();
+      $('.reel-stills', reel) && $('.reel-stills', reel).remove();
+      v.removeAttribute('aria-hidden');
+    }
+    v.muted = false; v.loop = false; v.controls = true;
     v.setAttribute('controlslist', 'nodownload');
-    v.src = vertical ? 'showreel/mike-whyle-showreel-2026-vertical.mp4' : 'showreel/mike-whyle-showreel-2026.mp4';
-    reel.classList.toggle('is-vertical', vertical);
-    reel.replaceChildren(v);
-    cur && cur.classList.remove('is-on');
+    reel.classList.add('is-playing', 'is-live');
+    try { v.currentTime = 0; } catch (err) { /* not seekable yet */ }
     v.play().catch(() => {});
+    cur && cur.classList.remove('is-on');
   });
 
+  /* ---- the film loops: every one starts loading as soon as the page opens ---- */
   const loops = $$('.film video[data-loop]');
-  if (loops.length && 'IntersectionObserver' in window) {
+  if (loops.length) {
     const dir = small ? 'video/loops-m/' : 'video/loops/';
-    const watch = new IntersectionObserver((entries) => {
-      for (const { target: v, isIntersecting } of entries) {
-        if (isIntersecting) {
-          if (!v.src) v.src = dir + v.dataset.loop + '.mp4';
-          if (!calm) v.play().catch(() => {});
-        } else if (!v.paused) v.pause();
+    const seen = new Set();
+    const start = (v) => { if (!calm && seen.has(v)) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+    loops.forEach((v) => {
+      let tried = false;
+      // a loop that fails is fetched once more; if it fails again its poster stays, which is a still from the film
+      v.addEventListener('error', () => {
+        if (tried) return;
+        tried = true;
+        setTimeout(() => { v.src = dir + v.dataset.loop + '.mp4?retry=' + Date.now(); v.load(); start(v); }, 1500);
+      });
+    });
+    ready.then(() => {
+      loops.forEach((v) => { v.src = dir + v.dataset.loop + '.mp4'; v.load(); });
+      if ('IntersectionObserver' in window) {
+        // loading is upfront; playing is only for the films in view, to spare the battery
+        const watch = new IntersectionObserver((entries) => {
+          for (const { target: v, isIntersecting } of entries) {
+            if (isIntersecting) { seen.add(v); start(v); } else { seen.delete(v); if (!v.paused) v.pause(); }
+          }
+        }, { threshold: 0.2 });
+        loops.forEach((v) => watch.observe(v));
+      } else {
+        loops.forEach((v) => { seen.add(v); start(v); });
       }
-    }, { threshold: 0.35 });
-    loops.forEach((v) => watch.observe(v));
+      // then the full-size design boards, so the viewer opens them at once
+      const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
+      later(() => $$('.d-card[data-box], .d-open[data-box]').forEach((a) => { const im = new Image(); im.decoding = 'async'; im.src = a.href; }));
+    });
   }
 
   if (motion) {
-    gsap.fromTo('#reel', { scale: 0.78, y: 60 }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '#reel', start: 'top 100%', end: 'top 18%', scrub: 0.5 } });
+    gsap.set('#reel', { scale: 0.94, autoAlpha: 0 });
+    ready.then(() => gsap.to('#reel', { scale: 1, autoAlpha: 1, duration: 1.3, ease: 'power3.out' }));
 
     const rail = $('#film-rail'), stage = $('.rail-stage'), track = $('#film-track'), progress = $('#film-progress');
     if (rail && fine && innerWidth > 900) {
@@ -479,7 +543,8 @@
     }
 
     // made after the pin, so its end takes the pinned distance into account
-    ScrollTrigger.create({ trigger: '.screen', start: 'top 48px', end: 'bottom 48px', onToggle: (self) => top.classList.toggle('on-night', self.isActive) });
+    const night = new Set();
+    $$('.screen').forEach((s) => ScrollTrigger.create({ trigger: s, start: 'top 48px', end: 'bottom 48px', onToggle: (self) => { self.isActive ? night.add(s) : night.delete(s); top.classList.toggle('on-night', night.size > 0); } }));
 
     gsap.from('.artefact', {
       y: 110, rotation: (i) => (i % 2 ? 7 : -7), autoAlpha: 0, duration: 1, ease: 'power4.out', stagger: 0.09,
@@ -505,7 +570,15 @@
   }
 
   if (motion) {
+    // the films pin further up the page than the cards that come after them, so measure in page order
+    ScrollTrigger.sort();
     addEventListener('load', () => ScrollTrigger.refresh());
     document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+    ready.then(() => requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      // arriving with an address like #writing: go there once everything is measured
+      const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (target) lenis ? lenis.scrollTo(target, { offset: -72, immediate: true }) : target.scrollIntoView();
+    }));
   }
 })();
