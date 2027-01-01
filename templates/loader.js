@@ -1,13 +1,13 @@
 /* The loading screen. Inlined into index.html by scripts/build-site.py, so it
-   needs nothing from the network to run. The page opens once every picture
-   on it has arrived (each retried once if it fails), the fonts are in and the
-   showreel can play. Nothing can keep it shut: every wait has its own limit,
-   and the whole screen lifts after 15 seconds regardless.
-   writer.js waits on window.siteReady before it starts the films. */
+   needs nothing from the network to run. It is the hero's own first frame: the
+   name fills from the bottom as the pictures arrive. The hero photo goes first,
+   then every other picture (each retried once if it fails), then the fonts.
+   Nothing can keep it shut: every wait has its own limit, and the whole screen
+   lifts after 15 seconds regardless. site.js waits on window.siteReady. */
 (function () {
   var html = document.documentElement;
-  var bar = document.getElementById('loader-bar');
-  var done = false, release;
+  var screen = document.getElementById('loader');
+  var done = false, release, began = Date.now();
   window.siteReady = window.Promise ? new Promise(function (r) { release = r; }) : null;
 
   function reveal() {
@@ -35,7 +35,12 @@
         if (img.decode) img.decode().then(r, r); else r();
       }
       function fail() {
-        if (!tried && img.getAttribute('src')) { tried = true; img.src = bust(img.getAttribute('src')); return; }
+        if (!tried && img.getAttribute('src')) {
+          tried = true;
+          img.removeAttribute('srcset');
+          img.src = bust(img.getAttribute('src'));
+          return;
+        }
         img.classList.add('is-missing');
         r();
       }
@@ -45,7 +50,7 @@
     }), 12000);
   }
 
-  // a picture the page uses but does not hold as an <img> (posters, the paper)
+  // a picture the page uses but does not hold as an <img> (the film posters)
   function fetchPicture(src) {
     return limit(new Promise(function (r) {
       var tried = false, im = new Image();
@@ -55,43 +60,31 @@
     }), 12000);
   }
 
-  // the showreel: ready once it can play; started silent, so phones load it too
-  function reel(v) {
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return limit(new Promise(function (r) {
-      var tried = false;
-      if (v.readyState >= 3) { r(); return; }
-      v.addEventListener('canplay', r);
-      v.addEventListener('playing', r);
-      v.addEventListener('error', function () {
-        if (!tried) { tried = true; v.src = bust(v.getAttribute('src')); v.load(); } else r();
-      });
-      if (!calm) {
-        var p = v.play();
-        if (p && p.then) p.then(function () { v.pause(); }, r);   // refused (power saving): the stills stand in
-      }
-    }), 8000);
-  }
-
   try {
-    var waits = [];
+    var hero = [], rest = [];
     var imgs = document.images;
-    for (var i = 0; i < imgs.length; i++) waits.push(picture(imgs[i]));
+    for (var i = 0; i < imgs.length; i++) {
+      (imgs[i].closest('.hero') ? hero : rest).push(picture(imgs[i]));
+    }
     var posters = document.querySelectorAll('video[poster]');
-    for (var j = 0; j < posters.length; j++) waits.push(fetchPicture(posters[j].getAttribute('poster')));
-    waits.push(fetchPicture('assets/textures/paper-grain-writer.webp'));
-    var v = document.getElementById('reel-loop');
-    if (v) waits.push(reel(v));
-    if (document.fonts && document.fonts.ready) waits.push(limit(document.fonts.ready, 6000));
+    for (var j = 0; j < posters.length; j++) rest.push(fetchPicture(posters[j].getAttribute('poster')));
+    if (document.fonts && document.fonts.load) {
+      rest.push(limit(Promise.all([
+        document.fonts.load('400 1em Cabin'), document.fonts.load('500 1em Cabin'),
+        document.fonts.load('600 1em Cabin'), document.fonts.load('700 1em Cabin'),
+        document.fonts.load('1em "Fanwood Text"'), document.fonts.load('italic 1em "Fanwood Text"')
+      ]), 6000));
+    }
 
-    var n = waits.length, k = 0;
-    waits.forEach(function (w) {
-      w.then(function () {
-        k++;
-        if (bar) bar.style.transform = 'scaleX(' + (k / n).toFixed(3) + ')';
-        if (k === n) setTimeout(reveal, 300);
-      });
-    });
+    // the hero photo is worth the first 40% of the name, everything else the rest
+    var h = 0, k = 0;
+    function fill() {
+      var part = 0.4 * (hero.length ? h / hero.length : 1) + 0.6 * (k / rest.length);
+      if (screen) screen.style.setProperty('--load', part.toFixed(3));
+      if (h === hero.length && k === rest.length) setTimeout(reveal, Math.max(450, 1100 - (Date.now() - began)));
+    }
+    hero.forEach(function (w) { w.then(function () { h++; fill(); }); });
+    rest.forEach(function (w) { w.then(function () { k++; fill(); }); });
   } catch (e) {
     reveal();
   }

@@ -4,93 +4,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mike Whyle | GenAI Creative &middot; Writer &middot; Designer &middot; Filmmaker</title>
-  <meta name="description" content="I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy.">
-  <meta property="og:title" content="Mike Whyle | GenAI Creative &middot; Writer &middot; Designer &middot; Filmmaker">
-  <meta property="og:description" content="I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy.">
+  <title>Mike Whyle | Creative technologist, writer and filmmaker</title>
+  <meta name="description" content="I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.">
+  <meta property="og:title" content="Mike Whyle | Creative technologist, writer and filmmaker">
+  <meta property="og:description" content="I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio.mikewhyle.com/">
   <meta property="og:image" content="https://portfolio.mikewhyle.com/assets/brand/og-portfolio.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://portfolio.mikewhyle.com/">
   <link rel="icon" href="favicon.png" type="image/png">
-  <meta name="theme-color" content="#ece7db">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/writer.css?v=20261219e">
-  <noscript><style>html.is-loading .loader { display: none; }</style></noscript>
+  <meta name="theme-color" content="#004b93">
+  <link rel="preload" href="assets/fonts/cabin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fanwood-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20270101a">
+  <noscript><style>html.is-loading .loader { display: none; } html.is-loading body { height: auto; overflow: visible; } .is-loading .top { opacity: 1; position: absolute; } .top-menu { display: none; } .mag-turn { display: none; }</style></noscript>
 </head>
 <body class="home">
 
-  <!-- the loading screen: the page opens once every picture on it is in -->
+  <!-- the loading screen is the first frame of the hero: the same sky, with the
+       name filling up as the page arrives. When it lifts, nothing moves. -->
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-inner">
-      <span class="loader-name">Mike Whyle</span>
-      <span class="loader-bar"><i id="loader-bar"></i></span>
-    </div>
+    <div class="name-art is-ghost"><svg class="name-im" viewBox="156 0 2263 1429" aria-hidden="true" focusable="false"><path class="glyph" d="M156 18H356V1415H156Z"/><path class="glyph" d="M612 508V469Q657 425 675 382Q693 339 696 264Q590 230 590 133Q590 78 626 39Q663 0 713 0Q774 0 813 54Q852 108 852 192Q852 304 788 388Q724 473 612 508Z"/><path class="glyph" d="M1844 747V1415H1661V903Q1661 750 1620 690Q1579 629 1477 629Q1420 629 1372 655Q1325 681 1264 747V1415H1082V495H1264V616Q1403 477 1536 477Q1711 477 1807 643Q1953 475 2112 475Q2246 475 2332 573Q2419 671 2419 872V1415H2237V870Q2237 755 2190 694Q2143 633 2055 633Q1942 633 1844 747Z"/></svg><svg class="name-mike" viewBox="150 0 3792 1429" aria-hidden="true" focusable="false"><path class="glyph" d="M1266 18H1452V1415H1251V328L821 868H784L350 328V1415H150V18H338L803 592Z"/><path class="glyph" d="M1822 108Q1867 108 1899 139Q1931 170 1931 215Q1931 259 1899 291Q1867 323 1822 323Q1780 323 1748 290Q1716 258 1716 215Q1716 173 1748 140Q1780 108 1822 108ZM1732 495H1914V1415H1732Z"/><path class="glyph" d="M2775 495H2992L2599 946L3072 1415H2828L2367 946ZM2177 18H2359V1415H2177Z"/><path class="glyph" d="M3942 971H3295Q3302 1103 3384 1181Q3465 1259 3594 1259Q3774 1259 3926 1147V1325Q3842 1381 3760 1405Q3677 1429 3566 1429Q3414 1429 3320 1366Q3226 1303 3170 1196Q3113 1090 3113 950Q3113 740 3232 608Q3351 477 3541 477Q3724 477 3833 605Q3942 733 3942 948ZM3299 862H3762Q3755 753 3697 694Q3639 635 3541 635Q3443 635 3380 694Q3318 753 3299 862Z"/></svg></div>
+    <div class="name-art is-fill"><svg class="name-im" viewBox="156 0 2263 1429" aria-hidden="true" focusable="false"><path class="glyph" d="M156 18H356V1415H156Z"/><path class="glyph" d="M612 508V469Q657 425 675 382Q693 339 696 264Q590 230 590 133Q590 78 626 39Q663 0 713 0Q774 0 813 54Q852 108 852 192Q852 304 788 388Q724 473 612 508Z"/><path class="glyph" d="M1844 747V1415H1661V903Q1661 750 1620 690Q1579 629 1477 629Q1420 629 1372 655Q1325 681 1264 747V1415H1082V495H1264V616Q1403 477 1536 477Q1711 477 1807 643Q1953 475 2112 475Q2246 475 2332 573Q2419 671 2419 872V1415H2237V870Q2237 755 2190 694Q2143 633 2055 633Q1942 633 1844 747Z"/></svg><svg class="name-mike" viewBox="150 0 3792 1429" aria-hidden="true" focusable="false"><path class="glyph" d="M1266 18H1452V1415H1251V328L821 868H784L350 328V1415H150V18H338L803 592Z"/><path class="glyph" d="M1822 108Q1867 108 1899 139Q1931 170 1931 215Q1931 259 1899 291Q1867 323 1822 323Q1780 323 1748 290Q1716 258 1716 215Q1716 173 1748 140Q1780 108 1822 108ZM1732 495H1914V1415H1732Z"/><path class="glyph" d="M2775 495H2992L2599 946L3072 1415H2828L2367 946ZM2177 18H2359V1415H2177Z"/><path class="glyph" d="M3942 971H3295Q3302 1103 3384 1181Q3465 1259 3594 1259Q3774 1259 3926 1147V1325Q3842 1381 3760 1405Q3677 1429 3566 1429Q3414 1429 3320 1366Q3226 1303 3170 1196Q3113 1090 3113 950Q3113 740 3232 608Q3351 477 3541 477Q3724 477 3833 605Q3942 733 3942 948ZM3299 862H3762Q3755 753 3697 694Q3639 635 3541 635Q3443 635 3380 694Q3318 753 3299 862Z"/></svg></div>
   </div>
 
-  <a class="skip" href="#writing">Skip to the writing</a>
+  <a class="skip" href="#code">Skip to the work</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Viewer" hidden><button class="box-close" id="box-close" type="button">Close</button><div class="box-stage" id="box-stage"></div></div>
   <div class="cur" id="cur" aria-hidden="true"><div class="cur-disc"><span></span></div></div>
 
-  <header class="top" id="top">
+  <header class="top on-sky" id="top">
     <a class="top-name" href="#intro">Mike Whyle</a>
-    <nav class="top-nav" aria-label="Sections">
+    <nav class="top-nav" id="top-nav" aria-label="Sections">
       <a href="#proof">Kind words</a>
-      <a href="#film">Film</a>
-      <a href="#design">Design</a>
-      <a href="#writing">Writing</a>
       <a href="#code">Creative Tech</a>
+      <a href="#design">Design</a>
+      <a href="#film">Film</a>
+      <a href="#writing">Writing</a>
+      <a href="#showreel">Showreel</a>
       <a href="#services">Services</a>
-      <a class="top-cv" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <span aria-hidden="true">&darr;</span></a>
+      <a class="top-contact" href="#contact">Contact</a>
     </nav>
+    <div class="top-ends">
+      <a class="top-cv" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <span aria-hidden="true">&darr;</span></a>
+      <button class="top-menu" id="top-menu" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+    </div>
   </header>
 
   <main>
 
-    <!-- the showreel opens the page: a silent loop until it is played with sound -->
-    <section class="screen screen-reel" id="intro" aria-label="Showreel">
-      <div class="wrap">
-        <div class="reel" id="reel">
-        <span class="reel-stills" aria-hidden="true">
-          <img src="images/showreel/still-2.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-1.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-3.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-4.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-5.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-6.webp" alt="" width="1600" height="900">
-        </span>
-          <video class="reel-loop" id="reel-loop" src="showreel/mike-whyle-showreel-2026.mp4" muted loop playsinline preload="auto" poster="images/showreel/still-2.webp" aria-hidden="true"></video>
-          <button class="reel-poster" id="reel-play" type="button" aria-label="Play the showreel, with sound" data-cursor="Play">
-          </button>
+    <!-- the sky, and then whoever is standing under it -->
+    <section class="hero" id="intro" data-tone="sky" aria-labelledby="hero-name">
+      <div class="hero-stage">
+        <div class="hero-scene" id="hero-scene">
+          <div class="hero-sky" aria-hidden="true"></div>
+          <div class="hero-sun" id="hero-sun" aria-hidden="true"></div>
+          <div class="hero-view">
+            <img class="hero-land" id="hero-land" src="assets/hero/land-2600.webp" srcset="assets/hero/land-1600.webp 1600w, assets/hero/land-2600.webp 2600w" sizes="(max-width: 899px) 1400px, 102vw" alt="" width="2600" height="842" fetchpriority="high">
+            <img class="hero-mike" id="hero-mike" src="assets/hero/mike-2600.webp" srcset="assets/hero/mike-1600.webp 1600w, assets/hero/mike-2600.webp 2600w" sizes="(max-width: 899px) 1400px, 102vw" alt="Mike Whyle" width="2600" height="842" fetchpriority="high">
+            <img class="hero-mark" id="hero-mark" src="assets/hero/mikey-mark.webp" alt="" width="621" height="320">
+          </div>
+          <div class="hero-body">
+            <h1 class="hero-name" id="hero-name"><span class="sr">I&rsquo;m Mike</span><span class="name-art"><svg class="name-im" viewBox="156 0 2263 1429" aria-hidden="true" focusable="false"><path class="glyph" d="M156 18H356V1415H156Z"/><path class="glyph" d="M612 508V469Q657 425 675 382Q693 339 696 264Q590 230 590 133Q590 78 626 39Q663 0 713 0Q774 0 813 54Q852 108 852 192Q852 304 788 388Q724 473 612 508Z"/><path class="glyph" d="M1844 747V1415H1661V903Q1661 750 1620 690Q1579 629 1477 629Q1420 629 1372 655Q1325 681 1264 747V1415H1082V495H1264V616Q1403 477 1536 477Q1711 477 1807 643Q1953 475 2112 475Q2246 475 2332 573Q2419 671 2419 872V1415H2237V870Q2237 755 2190 694Q2143 633 2055 633Q1942 633 1844 747Z"/></svg><svg class="name-mike" viewBox="150 0 3792 1429" aria-hidden="true" focusable="false"><path class="glyph" d="M1266 18H1452V1415H1251V328L821 868H784L350 328V1415H150V18H338L803 592Z"/><path class="glyph" d="M1822 108Q1867 108 1899 139Q1931 170 1931 215Q1931 259 1899 291Q1867 323 1822 323Q1780 323 1748 290Q1716 258 1716 215Q1716 173 1748 140Q1780 108 1822 108ZM1732 495H1914V1415H1732Z"/><path class="glyph" d="M2775 495H2992L2599 946L3072 1415H2828L2367 946ZM2177 18H2359V1415H2177Z"/><path class="glyph" d="M3942 971H3295Q3302 1103 3384 1181Q3465 1259 3594 1259Q3774 1259 3926 1147V1325Q3842 1381 3760 1405Q3677 1429 3566 1429Q3414 1429 3320 1366Q3226 1303 3170 1196Q3113 1090 3113 950Q3113 740 3232 608Q3351 477 3541 477Q3724 477 3833 605Q3942 733 3942 948ZM3299 862H3762Q3755 753 3697 694Q3639 635 3541 635Q3443 635 3380 694Q3318 753 3299 862Z"/></svg></span></h1>
+            <div class="hero-row">
+              <p class="hero-role">Creative technologist, writer and filmmaker</p>
+              <div class="hero-actions">
+                <a class="btn btn-go" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">Download my CV <small>PDF, 598 KB</small></a>
+                <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
+                <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn" href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+            <div class="hero-words" id="hero-words">
+              <div class="hero-copy" id="hero-copy">
+                <p>I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.</p>
+                <p>I&rsquo;ve led AI adoption for brands and agencies, from mentoring creative teams to presenting roadmaps to executives.</p>
+              </div>
+              <a class="hero-box" id="hero-box" href="#code" data-cursor="See it">
+                <strong>For the past five years I&rsquo;ve gone all in on AI.</strong>
+                <span>I&rsquo;ve crafted films, designed brand systems and iterated on agents. I&rsquo;m as comfortable in ComfyUI, Unreal Engine and Claude Code as I am in industry-standard tools like Photoshop, Premiere Pro, MS Word and Google Slides.</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <p class="reel-label" id="reel-label"><b class="reel-tri" aria-hidden="true"></b><span>Showreel 2026</span><i>&middot;</i><span class="reel-cue">Play with sound</span><i class="reel-cue">&middot;</i><span>1:30</span></p>
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <figure class="about-photo">
-          <img src="images/about/mike.webp" alt="Mike Whyle" width="710" height="709">
-        </figure>
-        <div class="about-copy">
-          <p class="eyebrow">About</p>
-          <h2 class="title" id="about-title" data-rise>Hi, I&rsquo;m Mike.</h2>
-          <p class="about-lede">I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy. I do this with tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance. Chief among them are distillation and compression.</p>
-          <p class="about-more">For the past five years I&rsquo;ve gone all in on AI. I was an early adopter, using GPT in the OpenAI Playground before ChatGPT existed. In 2022 I learned Python to debug my Google Colab notebooks and customise my Disco Diffusion pipeline, long before AI image generation went mainstream. I&rsquo;m as comfortable in ComfyUI, Unreal Engine and Blender as I am in industry-standard tools like Photoshop, Premiere Pro, Illustrator and After Effects.</p>
-          <p class="about-more">I&rsquo;ve led AI adoption strategy and content creation, developed AI transformation frameworks and mentored creative teams on GenAI. I&rsquo;ve presented AI adoption roadmaps to senior leadership and executives at forward-thinking brands and agencies.</p>
-          <div class="actions">
-            <a class="cv-download" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
-              Download my CV<small>PDF &middot; 598 KB</small>
-            </a>
-            <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
-            <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn" href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
+    <!-- three results, drawn up over the photo like a sheet -->
+    <section class="results" id="results" aria-label="Results">
+      <div class="wrap results-grid">
+        <a class="result" href="projects/help-centre-agent/" data-cursor="Read">
+          <span class="result-for">Help Centre agent, Pencil</span>
+          <strong>3 days to 3 hours</strong>
+          <span class="result-line">Turnaround on urgent fixes. 45 new articles and 75+ updates from June to December 2026.</span>
+        </a>
+        <div class="result">
+          <span class="result-for">AI benchmark, TQ Group</span>
+          <strong>Around 80% less</strong>
+          <span class="result-line">Video production cost. I remade seven real client assets with AI and compared each with the original.</span>
+        </div>
+        <div class="result">
+          <span class="result-for">AI adoption, Alkemi and TQ</span>
+          <strong>2 AI roadmaps</strong>
+          <span class="result-line">Presented AI fluency and adoption roadmaps to top executives at Alkemi Collective and TQ Group.</span>
         </div>
       </div>
     </section>
@@ -98,12 +115,11 @@
     <!-- kind words, then the clients -->
     <section class="proof" id="proof" aria-labelledby="proof-title">
       <div class="wrap">
-        <p class="eyebrow">Testimonials</p>
-        <h2 class="title" id="proof-title" data-rise><span class="scribbled">Kind<svg class="scribble scribble-under" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 17c26-6 58-9 90-8 34 1 62 4 94 1 5-.5 8-1 11-2M20 25c34-4 82-6 128-3"/></svg></span> words</h2>
+        <h2 class="title" id="proof-title" data-rise>Kind words</h2>
         <div class="testimonials">
           <div class="t-col" data-lean>
             <figure class="card t-card" style="--tilt:-1.1deg">
-              <span class="t-cursor" style="--c:#3d7f86;--d:0s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Tim</b></span>
+              <span class="t-cursor" style="--c:#004c93;--d:0s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Tim</b></span>
               <blockquote>
                 <p>&ldquo;Mike&rsquo;s an excellent writer with a clear and knowledgeable passion for all things AI&hellip;</p>
                 <p>Mike&rsquo;s output is fantastic and increasingly wide-ranging - the quality is always great&hellip;<br>Moreover, he&rsquo;s a fast worker who is <mark class="hl">able to distill complex subject matter to simple outputs.</mark>&rdquo;</p>
@@ -111,19 +127,19 @@
               <figcaption><strong>Tim Bowers</strong><span>Head of Education &amp; Enablement, Pencil</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:0.9deg">
-              <span class="t-cursor" style="--c:#6b2a19;--d:-2.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Nic</b></span>
+              <span class="t-cursor" style="--c:#5f7600;--d:-2.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Nic</b></span>
               <blockquote><p>&ldquo;Mike&rsquo;s <mark class="hl">strategic thinking and content writing</mark> are top notch.&rdquo;</p></blockquote>
               <figcaption><strong>Nic Latouf</strong><span>Serial Entrepreneur &amp; Founder, Lekker Network</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:-1.3deg">
-              <span class="t-cursor" style="--c:#485068;--d:-4.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Elb&eacute;</b></span>
+              <span class="t-cursor" style="--c:#00284d;--d:-4.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Elb&eacute;</b></span>
               <blockquote><p>&ldquo;Mike&rsquo;s work was <mark class="hl">exceptionally insightful</mark> and his deliverables are always of excellent quality.&rdquo;</p></blockquote>
               <figcaption><strong>Elb&eacute; Smith</strong><span>CEO, TQ Group</span></figcaption>
             </figure>
           </div>
           <div class="t-col" data-lean data-drift="-70">
             <figure class="card t-card" style="--tilt:0.8deg">
-              <span class="t-cursor" style="--c:#2f6b4f;--d:-3.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Josefina</b></span>
+              <span class="t-cursor" style="--c:#5f7600;--d:-3.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Josefina</b></span>
               <blockquote>
                 <p>&ldquo;You know Pencil better than anyone on the team. That knowledge shows in everything you write, and it&rsquo;s why support, CS and product bring their documentation gaps straight to you&hellip;</p>
                 <p>You found an ingenious way to solve [the challenge of keeping the help centre up to date]: you designed an AI pipeline that connects Slack, Intercom, Linear and Notion, with you reviewing every change&hellip;</p>
@@ -132,7 +148,7 @@
               <figcaption><strong>Josefina Blattmann</strong><span>Head of Marketing, Pencil</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:-0.7deg">
-              <span class="t-cursor" style="--c:#8d5f24;--d:-1.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Bradley</b></span>
+              <span class="t-cursor" style="--c:#004c93;--d:-1.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Bradley</b></span>
               <blockquote>
                 <p>&ldquo;Mike&hellip; the master of turning client ideas and content briefs into engaging stories, the champion of clever copy, and <mark class="hl">the guy who always found just the right word.</mark></p>
                 <p>Your talent for crafting magic with words has been an incredible asset to our team&hellip;&rdquo;</p>
@@ -161,30 +177,107 @@
       </div>
     </section>
 
-    <!-- the films travel sideways; then every design board as a card -->
-    <section class="screen" id="film" aria-label="Film and design">
-      <div class="rail" id="film-rail" aria-label="The films">
-        <div class="rail-stage">
-          <div class="rail-track" id="film-track">
-            <div class="rail-intro">
-              <h2 class="title" data-rise>The films</h2>
-              <p class="rail-sub">09 films</p>
-            </div>
-            <a class="film" href="projects/wishfish/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/wishfish.webp" data-loop="wishfish"></video></span><span class="film-title">WishFish</span><span class="film-tag">Short film</span></a>
-            <a class="film" href="projects/kalimba/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/kalimba.webp" data-loop="kalimba"></video></span><span class="film-title">Kalimba</span><span class="film-tag">The Brandtech Group GenAI Film Competition</span></a>
-            <a class="film" href="projects/mikey/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mikey.webp" data-loop="mikey"></video></span><span class="film-title">Mikey</span><span class="film-tag">Spec film</span></a>
-            <a class="film" href="projects/ramses/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ramses.webp" data-loop="ramses"></video></span><span class="film-title">Ramses</span><span class="film-tag">Runway 2026 Film Competition</span></a>
-            <a class="film" href="projects/mythopoeic/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mythopoeic.webp" data-loop="mythopoeic"></video></span><span class="film-title">Mythopoeic</span><span class="film-tag">Spec ad</span></a>
-            <a class="film" href="projects/nobody-wears-it-better/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/nobody-wears-it-better.webp" data-loop="nobody-wears-it-better"></video></span><span class="film-title">Nobody Wears It Better</span><span class="film-tag">Spec / Mikey</span></a>
-            <a class="film" href="https://www.youtube.com/watch?v=JgBicFpTIDM" target="_blank" rel="noopener" data-cursor="Watch"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/vast-island.webp" data-loop="vast-island"></video></span><span class="film-title">Vast Island</span><span class="film-tag">Trailer</span></a>
-            <a class="film" href="projects/ice-tea/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ice-tea.webp" data-loop="ice-tea"></video></span><span class="film-title">Ice Tea</span><span class="film-tag">Personal / Creative Concept</span></a>
-            <a class="film" href="projects/tale-of-twins/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/tale-of-twins.webp" data-loop="tale-of-twins"></video></span><span class="film-title">Tale of Twins</span><span class="film-tag">Personal / For Fun</span></a>
+    <!-- creative tech: a magazine. Each article is a page (the two agents take a
+         spread each); site.js binds them. Without it they are a plain list. -->
+    <section class="code" id="code" data-tone="night" aria-labelledby="code-title">
+      <div class="mag-stage" id="code-stage">
+        <div class="wrap mag-head">
+          <h2 class="title" id="code-title" data-rise>Creative Tech</h2>
+          <div class="mag-turn">
+            <button type="button" class="mag-prev" aria-label="Previous page"><span aria-hidden="true">&larr;</span></button>
+            <button type="button" class="mag-next" aria-label="Next page"><span aria-hidden="true">&rarr;</span></button>
           </div>
-          <div class="rail-progress" aria-hidden="true"><span id="film-progress"></span></div>
         </div>
-      </div>
+        <div class="mag" id="code-mag" data-title="Creative Tech">
 
-      <div class="wrap" id="design">
+          <article class="pg pg-feature" data-name="Help Centre agent">
+            <a class="pg-pic pg-diagram" href="projects/help-centre-agent/" data-cursor="Read" tabindex="-1" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 424 656 654" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="hc-dt hc-dd"><title id="hc-dt">How the help centre agent works</title><desc id="hc-dd">Six steps: a request arrives; Claude reads Slack, Linear, Notion, Google Drive and the live help centre; Claude plans exact edits; a person approves; Claude writes only to Intercom; the change is read back and logged. If an edit does not match the live article exactly once, it fails rather than guessing.</desc><defs><marker id="hc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#80A8CF"/></marker></defs><rect width="560" height="1678" fill="#00284D"/><rect x="20" y="20" width="520" height="178" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><text x="40" y="62" font-family="Cabin, 'Gill Sans', sans-serif" font-size="30" fill="#A3C614" text-anchor="start" letter-spacing="0" font-weight="400">1</text><text x="40" y="98" font-family="Cabin, 'Gill Sans', sans-serif" font-size="20" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="500">A request arrives</text><text x="40" y="128" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">&#8220;The export button</text><text x="40" y="151" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">has moved.&#8221;</text><path d="M280.0 202L280.0 230" stroke="#80A8CF" stroke-width="2" fill="none" marker-end="url(#hc-a)" /><rect x="20" y="234" width="520" height="178" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><text x="40" y="276" font-family="Cabin, 'Gill Sans', sans-serif" font-size="30" fill="#A3C614" text-anchor="start" letter-spacing="0" font-weight="400">2</text><text x="40" y="312" font-family="Cabin, 'Gill Sans', sans-serif" font-size="20" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="500">Claude reads</text><text x="40" y="342" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">Slack, Linear, Notion,</text><text x="40" y="365" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">Google Drive and the</text><text x="40" y="388" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">live help centre</text><path d="M280.0 416L280.0 444" stroke="#80A8CF" stroke-width="2" fill="none" marker-end="url(#hc-a)" /><rect x="20" y="448" width="520" height="178" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><text x="40" y="490" font-family="Cabin, 'Gill Sans', sans-serif" font-size="30" fill="#A3C614" text-anchor="start" letter-spacing="0" font-weight="400">3</text><text x="40" y="526" font-family="Cabin, 'Gill Sans', sans-serif" font-size="20" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="500">Claude plans</text><text x="40" y="556" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">New article or update,</text><text x="40" y="579" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">with exact before-and-</text><text x="40" y="602" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">after edits</text><path d="M280.0 630L280.0 658" stroke="#80A8CF" stroke-width="2" fill="none" marker-end="url(#hc-a)" /><rect x="20" y="662" width="520" height="178" rx="6" fill="#2E4A1E" stroke="#A3C614" stroke-width="2.5"/><text x="40" y="704" font-family="Cabin, 'Gill Sans', sans-serif" font-size="30" fill="#DDEB9E" text-anchor="start" letter-spacing="0" font-weight="400">4</text><text x="40" y="740" font-family="Cabin, 'Gill Sans', sans-serif" font-size="20" fill="#DDEB9E" text-anchor="start" letter-spacing="0" font-weight="500">A person approves</text><text x="40" y="770" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="400">Draft, live or no.</text><text x="40" y="793" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="400">Nothing changes</text><text x="40" y="816" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="400">until then.</text><path d="M280.0 844L280.0 872" stroke="#80A8CF" stroke-width="2" fill="none" marker-end="url(#hc-a)" /><rect x="20" y="876" width="520" height="178" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><text x="40" y="918" font-family="Cabin, 'Gill Sans', sans-serif" font-size="30" fill="#A3C614" text-anchor="start" letter-spacing="0" font-weight="400">5</text><text x="40" y="954" font-family="Cabin, 'Gill Sans', sans-serif" font-size="20" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="500">Claude writes</text><text x="40" y="984" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">Only to Intercom.</text><text x="40" y="1007" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">Only the lines</text><text x="40" y="1030" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">in the plan.</text><path d="M280.0 1058L280.0 1086" stroke="#80A8CF" stroke-width="2" fill="none" marker-end="url(#hc-a)" /><rect x="20" y="1090" width="520" height="178" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><text x="40" y="1132" font-family="Cabin, 'Gill Sans', sans-serif" font-size="30" fill="#A3C614" text-anchor="start" letter-spacing="0" font-weight="400">6</text><text x="40" y="1168" font-family="Cabin, 'Gill Sans', sans-serif" font-size="20" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="500">Read back, logged</text><text x="40" y="1198" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">Did the change land?</text><text x="40" y="1221" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">Source and status</text><text x="40" y="1244" font-family="Cabin, 'Gill Sans', sans-serif" font-size="16" fill="#BCD0E5" text-anchor="start" letter-spacing="0" font-weight="400">are recorded.</text><text x="280.0" y="1310" font-family="Cabin, 'Gill Sans', sans-serif" font-size="17" fill="#BCD0E5" text-anchor="middle" letter-spacing="0" font-weight="400">If an edit doesn&#8217;t match the live article</text><text x="280.0" y="1334" font-family="Cabin, 'Gill Sans', sans-serif" font-size="17" fill="#BCD0E5" text-anchor="middle" letter-spacing="0" font-weight="400">exactly once, it fails rather than guessing.</text><rect x="20" y="1358" width="520" height="300" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><text x="44" y="1394" font-family="Cabin, 'Gill Sans', sans-serif" font-size="13" fill="#A3C614" text-anchor="start" letter-spacing="2" font-weight="400">EXAMPLE PLAN &#183; ILLUSTRATIVE</text><text x="44" y="1432" font-family="Cabin, 'Gill Sans', sans-serif" font-size="25" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="400">How to export your ad</text><rect x="44" y="1452" width="472" height="78" rx="6" fill="#3A2A3C" stroke="#8A5A5A" stroke-width="1.5"/><text x="60" y="1478" font-family="Cabin, 'Gill Sans', sans-serif" font-size="12" fill="#F2B5A7" text-anchor="start" letter-spacing="2" font-weight="400">FIND</text><text x="60" y="1508" font-family="Cabin, 'Gill Sans', sans-serif" font-size="17" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="400">Click Export in the side panel.</text><rect x="44" y="1546" width="472" height="78" rx="6" fill="#0B4274" stroke="#4C7FB4" stroke-width="1.5"/><text x="60" y="1572" font-family="Cabin, 'Gill Sans', sans-serif" font-size="12" fill="#80A8CF" text-anchor="start" letter-spacing="2" font-weight="400">REPLACE WITH</text><text x="60" y="1602" font-family="Cabin, 'Gill Sans', sans-serif" font-size="17" fill="#FFFFFF" text-anchor="start" letter-spacing="0" font-weight="400">Click Export in the top bar.</text></svg></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
+              <p class="pg-kicker">Help Centre agent</p>
+              <h3>Keeping a fast-moving product&rsquo;s help centre honest</h3>
+              <p class="pg-copy has-cap">I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days&nbsp;to&nbsp;hours.</p>
+              <a class="pg-go" href="projects/help-centre-agent/" aria-label="Read about the Help Centre agent">Read</a>
+            </div>
+          </article>
+
+          <article class="pg pg-feature" data-name="Release-notes agent">
+            <a class="pg-pic pg-notes" href="projects/help-centre-agent/#outcome" data-cursor="Read" tabindex="-1" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 642" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="560" height="642" fill="#00284D"/><text x="172" y="50" text-anchor="middle" font-family="Cabin, 'Gill Sans', sans-serif" font-size="18" font-weight="500" fill="#BCD0E5">Feature<tspan x="172" dy="22">release notes</tspan></text><text x="318" y="50" text-anchor="middle" font-family="Cabin, 'Gill Sans', sans-serif" font-size="18" font-weight="500" fill="#DDEB9E">One-word<tspan x="318" dy="22">human approval</tspan></text><text x="464" y="50" text-anchor="middle" font-family="Cabin, 'Gill Sans', sans-serif" font-size="18" font-weight="500" fill="#BCD0E5">Community<tspan x="464" dy="22">posts</tspan></text><g class="nt-row" style="--i:0"><text x="36" y="150" font-family="Cabin, 'Gill Sans', sans-serif" font-size="24" font-weight="500" fill="#FFFFFF">Mon</text><rect x="140" y="104" width="64" height="76" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><path d="M152 122h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 136h32" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 150h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 164h22" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M214 142h58M364 142h46" stroke="#2C5F92" stroke-width="2" stroke-linecap="round"/><g class="nt-yes"><circle cx="318" cy="142" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M305 143l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="nt-post"><rect x="420" y="106" width="88" height="72" rx="6" fill="#004C93" stroke="#80A8CF" stroke-width="1.5"/><rect x="430" y="116" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M430 152h68M430 165h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></g></g><g class="nt-row" style="--i:1"><text x="36" y="256" font-family="Cabin, 'Gill Sans', sans-serif" font-size="24" font-weight="500" fill="#FFFFFF">Tue</text><rect x="140" y="210" width="64" height="76" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><path d="M152 228h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 242h32" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 256h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 270h22" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M214 248h58M364 248h46" stroke="#2C5F92" stroke-width="2" stroke-linecap="round"/><g class="nt-yes"><circle cx="318" cy="248" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M305 249l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="nt-post"><rect x="420" y="212" width="88" height="72" rx="6" fill="#004C93" stroke="#80A8CF" stroke-width="1.5"/><rect x="430" y="222" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M430 258h68M430 271h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></g></g><g class="nt-row" style="--i:2"><text x="36" y="362" font-family="Cabin, 'Gill Sans', sans-serif" font-size="24" font-weight="500" fill="#FFFFFF">Wed</text><rect x="140" y="316" width="64" height="76" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><path d="M152 334h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 348h32" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 362h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 376h22" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M214 354h58M364 354h46" stroke="#2C5F92" stroke-width="2" stroke-linecap="round"/><g class="nt-yes"><circle cx="318" cy="354" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M305 355l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="nt-post"><rect x="420" y="318" width="88" height="72" rx="6" fill="#004C93" stroke="#80A8CF" stroke-width="1.5"/><rect x="430" y="328" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M430 364h68M430 377h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></g></g><g class="nt-row" style="--i:3"><text x="36" y="468" font-family="Cabin, 'Gill Sans', sans-serif" font-size="24" font-weight="500" fill="#FFFFFF">Thu</text><rect x="140" y="422" width="64" height="76" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><path d="M152 440h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 454h32" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 468h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 482h22" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M214 460h58M364 460h46" stroke="#2C5F92" stroke-width="2" stroke-linecap="round"/><g class="nt-yes"><circle cx="318" cy="460" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M305 461l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="nt-post"><rect x="420" y="424" width="88" height="72" rx="6" fill="#004C93" stroke="#80A8CF" stroke-width="1.5"/><rect x="430" y="434" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M430 470h68M430 483h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></g></g><g class="nt-row" style="--i:4"><text x="36" y="574" font-family="Cabin, 'Gill Sans', sans-serif" font-size="24" font-weight="500" fill="#FFFFFF">Fri</text><rect x="140" y="528" width="64" height="76" rx="6" fill="#00386B" stroke="#2C5F92" stroke-width="1.5"/><path d="M152 546h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 560h32" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 574h40" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M152 588h22" stroke="#80A8CF" stroke-width="3" stroke-linecap="round"/><path d="M214 566h58M364 566h46" stroke="#2C5F92" stroke-width="2" stroke-linecap="round"/><g class="nt-yes"><circle cx="318" cy="566" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M305 567l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="nt-post"><rect x="420" y="530" width="88" height="72" rx="6" fill="#004C93" stroke="#80A8CF" stroke-width="1.5"/><rect x="430" y="540" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M430 576h68M430 589h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></g></g></svg></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
+              <h3>Release-notes agent</h3>
+              <p class="pg-copy has-cap">Feature release notes needed to reach Pencil&rsquo;s Community page on Gradual every weekday, without the manual work. I built a robust automated solution that turns them into posts after a one-word human approval. It&rsquo;s still in use today.</p>
+              <a class="pg-go" href="projects/help-centre-agent/#outcome" aria-label="Read about the release-notes agent">Read</a>
+            </div>
+          </article>
+
+          <article class="pg" data-name="SLUMBR">
+            <a class="pg-pic" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Drift off" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/slumbr.webp" alt="" width="1240" height="1369" style="object-position:50% 0%"></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Personal project</span></p>
+              <h3>SLUMBR</h3>
+              <p class="pg-copy">A free sleep meditation and white noise machine.</p>
+              <a class="pg-go" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Drift off: SLUMBR">Drift off</a>
+            </div>
+          </article>
+
+          <article class="pg" data-name="Afrikan Tarot">
+            <a class="pg-pic" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Read your cards" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/afrikan-tarot.webp" alt="" width="1240" height="547" style="object-position:47% 50%"></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Personal project</span></p>
+              <h3>Afrikan Tarot</h3>
+              <p class="pg-copy">Three-card readings from the Tarot of Ancient Afrika.</p>
+              <a class="pg-go" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Read your cards: Afrikan Tarot">Read your cards</a>
+            </div>
+          </article>
+
+          <article class="pg" data-name="Seven Serpents">
+            <a class="pg-pic" href="projects/seven-serpents/" data-cursor="Watch the teaser" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/seven-serpents.webp" alt="" width="1240" height="824" style="object-position:42% 50%"></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Personal project</span></p>
+              <h3>Seven Serpents</h3>
+              <p class="pg-copy">An epic dark fantasy hack-and-slash action RPG.</p>
+              <a class="pg-go" href="projects/seven-serpents/" aria-label="Watch the teaser: Seven Serpents">Watch the teaser</a>
+            </div>
+          </article>
+
+          <article class="pg" data-name="Kalymba">
+            <a class="pg-pic" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/kalymba.webp" alt="" width="900" height="600" style="object-position:50% 50%"></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Personal project</span></p>
+              <h3>Kalymba</h3>
+              <p class="pg-copy">A kalimba from another planet.</p>
+              <a class="pg-go" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Play: Kalymba">Play</a>
+            </div>
+          </article>
+
+          <article class="pg" data-name="I Am Lightning">
+            <a class="pg-pic" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/i-am-lightning.webp" alt="" width="704" height="436" style="object-position:20% 0%"></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Personal project</span></p>
+              <h3>I Am Lightning</h3>
+              <p class="pg-copy">Epic AI MegaJam 2026.</p>
+              <a class="pg-go" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener" aria-label="Play: I Am Lightning">Play</a>
+            </div>
+          </article>
+
+          <article class="pg" data-name="Magic Carpet Wizard">
+            <a class="pg-pic" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/magic-carpet-wizard.webp" alt="" width="1200" height="780" style="object-position:47% 62%"></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Personal project</span></p>
+              <h3>Magic Carpet Wizard</h3>
+              <p class="pg-copy">My first ever GitHub repo to earn stars and forks. I’m extremely proud of that!</p>
+              <a class="pg-go" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener" aria-label="Play: Magic Carpet Wizard">Play</a>
+            </div>
+          </article>
+        </div>
+        <ol class="wrap mag-index" id="code-index" aria-label="Pages in Creative Tech"></ol>
+      </div>
+    </section>
+
+    <!-- design and film: still in their old layout, in the new colours, until the next stage -->
+    <section class="screen" id="design" data-tone="night" aria-label="Design">
+      <div class="wrap">
         <h2 class="title" data-rise>Design</h2>
         <div class="d-grid" id="design-grid" role="list">
           <div class="d-item" role="listitem">
@@ -371,6 +464,30 @@
       </div>
     </section>
 
+    <section class="screen" id="film" data-tone="night" aria-label="Film">
+      <div class="rail" id="film-rail" aria-label="The films">
+        <div class="rail-stage">
+          <div class="rail-track" id="film-track">
+            <div class="rail-intro">
+              <h2 class="title" data-rise>The films</h2>
+              <p class="rail-sub">09 films</p>
+            </div>
+            <a class="film" href="projects/wishfish/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/wishfish.webp" data-loop="wishfish"></video></span><span class="film-title">WishFish</span><span class="film-tag">Short film</span></a>
+            <a class="film" href="projects/kalimba/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/kalimba.webp" data-loop="kalimba"></video></span><span class="film-title">Kalimba</span><span class="film-tag">The Brandtech Group GenAI Film Competition</span></a>
+            <a class="film" href="projects/mikey/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mikey.webp" data-loop="mikey"></video></span><span class="film-title">Mikey</span><span class="film-tag">Spec film</span></a>
+            <a class="film" href="projects/ramses/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ramses.webp" data-loop="ramses"></video></span><span class="film-title">Ramses</span><span class="film-tag">Runway 2026 Film Competition</span></a>
+            <a class="film" href="projects/mythopoeic/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mythopoeic.webp" data-loop="mythopoeic"></video></span><span class="film-title">Mythopoeic</span><span class="film-tag">Spec ad</span></a>
+            <a class="film" href="projects/nobody-wears-it-better/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/nobody-wears-it-better.webp" data-loop="nobody-wears-it-better"></video></span><span class="film-title">Nobody Wears It Better</span><span class="film-tag">Spec / Mikey</span></a>
+            <a class="film" href="https://www.youtube.com/watch?v=JgBicFpTIDM" target="_blank" rel="noopener" data-cursor="Watch"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/vast-island.webp" data-loop="vast-island"></video></span><span class="film-title">Vast Island</span><span class="film-tag">Trailer</span></a>
+            <a class="film" href="projects/ice-tea/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ice-tea.webp" data-loop="ice-tea"></video></span><span class="film-title">Ice Tea</span><span class="film-tag">Personal / Creative Concept</span></a>
+            <a class="film" href="projects/tale-of-twins/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/tale-of-twins.webp" data-loop="tale-of-twins"></video></span><span class="film-title">Tale of Twins</span><span class="film-tag">Personal / For Fun</span></a>
+          </div>
+          <div class="rail-progress" aria-hidden="true"><span id="film-progress"></span></div>
+        </div>
+      </div>
+
+    </section>
+
     <!-- the writing: one card per piece, the piece's own words on its face -->
     <section class="work" id="writing" aria-labelledby="work-title">
       <div class="wrap">
@@ -396,7 +513,7 @@
         </div>
         <div class="w-grid" id="work-grid" role="list">
           <div class="w-item" role="listitem" id="seedance-in-pencil" data-group="pencil">
-            <a class="card w-card" href="https://community.trypencil.com/public/blogs/seedance-in-pencil-2026-12-03" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:-1.1deg;--c:#3d7f86">
+            <a class="card w-card" href="https://community.trypencil.com/public/blogs/seedance-in-pencil-2026-12-03" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:-1.1deg;--c:#004c93">
               <span class="t-cursor" style="--d:0.0s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
               <div class="w-top"><span class="w-format">Pencil Community</span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
               <div class="w-cover"><img src="images/writing-covers/seedance-in-pencil.webp" alt="" width="1200" height="675"></div>
@@ -405,7 +522,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="pencil-prompting-playbook" data-group="pencil">
-            <a class="card w-card" href="https://community.trypencil.com/public/blogs/pencil-prompting-playbook-2026-04-07" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:0.9deg;--c:#6b2a19">
+            <a class="card w-card" href="https://community.trypencil.com/public/blogs/pencil-prompting-playbook-2026-04-07" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:0.9deg;--c:#5f7600">
               <span class="t-cursor" style="--d:5.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
               <div class="w-top"><span class="w-format">Pencil Community</span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
               <div class="w-cover"><img src="images/writing-covers/pencil-prompting-playbook.webp" alt="" width="1200" height="675"></div>
@@ -414,7 +531,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="product-and-packshot-fidelity-playbook" data-group="pencil">
-            <div class="card w-card has-two" data-href="https://community.trypencil.com/public/blogs/product-and-packshot-fidelity-playbook-2026-04-07" data-away="1" data-cursor="Read" style="--tilt:1.3deg;--c:#485068">
+            <div class="card w-card has-two" data-href="https://community.trypencil.com/public/blogs/product-and-packshot-fidelity-playbook-2026-04-07" data-away="1" data-cursor="Read" style="--tilt:1.3deg;--c:#00284d">
               <span class="t-cursor" style="--d:3.6s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
               <div class="w-top"><span class="w-format">Pencil Community</span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
               <div class="w-cover"><img src="images/writing-covers/product-and-packshot-fidelity-playbook.webp" alt="" width="1200" height="675"></div>
@@ -423,7 +540,7 @@
             </div>
           </div>
           <div class="w-item" role="listitem" id="the-news-drop" data-group="pencil">
-            <a class="card w-card" href="news-drop/" data-cursor="Read" style="--tilt:-0.7deg;--c:#8d5f24">
+            <a class="card w-card" href="news-drop/" data-cursor="Read" style="--tilt:-0.7deg;--c:#004c93">
               <span class="t-cursor" style="--d:1.9s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>LinkedIn</b></span>
               <div class="w-top"><span class="w-format"></span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
               <div class="w-passage"><p>Pencil’s weekly AI news update.</p></div>
@@ -431,7 +548,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="the-ai-detector-dilemma" data-group="pov">
-            <a class="card w-card" href="https://gadget.co.za/aidetector36t/" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:0.6deg;--c:#5a6b3a">
+            <a class="card w-card" href="https://gadget.co.za/aidetector36t/" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:0.6deg;--c:#5f7600">
               <span class="t-cursor" style="--d:0.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Gadget</b></span>
               <div class="w-top"><span class="w-format">Opinion feature</span><span class="w-client">Own byline</span></div>
               <div class="w-passage"><p>Using an AI detector to catch a modern LLM is <mark class="hl">like sending a 1990s-era MS Office Paperclip Helper to fight a T1000</mark> from the Terminator movies. The LLM is a trillion-parameter model trained on supercomputer clusters; the detector is a thin classifier guessing from shallow patterns.</p></div>
@@ -439,7 +556,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="multiplayer-pencil" data-group="pencil">
-            <div class="card w-card" style="--tilt:-0.9deg;--c:#3d7f86">
+            <div class="card w-card" style="--tilt:-0.9deg;--c:#00284d">
               <span class="t-cursor" style="--d:5.5s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>LinkedIn</b></span>
               <div class="w-top"><span class="w-format">Social caption</span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
               <div class="w-passage"><p>Multiplayer Pencil.</p><p>AI-infused marketing mind meld loading.</p><p>The limitless possibility-space of AI-enabled creation can feel bewildering. <mark class="hl">Don’t fly in solo.</mark> Bring your creative crew along on the AI journey.</p><p>Book a Demo today!</p></div>
@@ -447,7 +564,7 @@
             </div>
           </div>
           <div class="w-item" role="listitem" id="reimagining-mining-and-climate" data-group="oped">
-            <a class="card w-card" href="writing/reimagining-mining-and-climate/" data-cursor="Read" style="--tilt:1.0deg;--c:#6b2a19">
+            <a class="card w-card" href="writing/reimagining-mining-and-climate/" data-cursor="Read" style="--tilt:1.0deg;--c:#004c93">
               <span class="t-cursor" style="--d:3.8s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Sunday Times</b></span>
               <div class="w-top"><span class="w-format">Ghostwritten op-ed</span><span class="w-client"><img src="images/clients/kearney.webp" alt="Kearney" width="178" height="22"></span></div>
               <div class="w-passage"><p>In Africa, there are foundational elements of social and economic development, which are equally if not more important than the energy transition. … From a South African perspective, coal remains a critical commodity to help us reliably navigate the energy transition – <mark class="hl">we cannot simply switch it off.</mark></p></div>
@@ -455,7 +572,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="blood-books-and-bots" data-group="pov">
-            <a class="card w-card" href="writing/blood-books-and-bots/" data-cursor="Read" style="--tilt:-0.5deg;--c:#485068">
+            <a class="card w-card" href="writing/blood-books-and-bots/" data-cursor="Read" style="--tilt:-0.5deg;--c:#5f7600">
               <span class="t-cursor" style="--d:2.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Mike</b></span>
               <div class="w-top"><span class="w-format">Essay</span><span class="w-client">Own byline</span></div>
               <div class="w-passage"><p>AI is not cheating. AI is not moral decay. It’s not a moral virtue either. It’s technology. It’s a tool. <mark class="hl">AI is the new brush.</mark> The new pen, the new keyboard, and the new camera.</p></div>
@@ -463,7 +580,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="esther-mahlangu-retrospective" data-group="press">
-            <a class="card w-card" href="writing/esther-mahlangu-retrospective/" data-cursor="Read" style="--tilt:-1.1deg;--c:#8d5f24">
+            <a class="card w-card" href="writing/esther-mahlangu-retrospective/" data-cursor="Read" style="--tilt:-1.1deg;--c:#00284d">
               <span class="t-cursor" style="--d:0.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>iAfrica</b></span>
               <div class="w-top"><span class="w-format">Press release</span><span class="w-client">Iziko Museums of South Africa</span></div>
               <div class="w-passage"><p>Transcending the boundaries of canvas and mural, Mahlangu’s work displays <mark class="hl">an inimitable fluency across diverse mediums</mark>, from small, treasured keepsakes to vast public installations and murals.</p></div>
@@ -471,7 +588,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="what-in-the-smr" data-group="pov">
-            <a class="card w-card" href="writing/what-in-the-smr/" data-cursor="Read" style="--tilt:0.9deg;--c:#5a6b3a">
+            <a class="card w-card" href="writing/what-in-the-smr/" data-cursor="Read" style="--tilt:0.9deg;--c:#004c93">
               <span class="t-cursor" style="--d:5.7s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Deep Atomic</b></span>
               <div class="w-top"><span class="w-format">Explainer</span><span class="w-client">Deep Atomic</span></div>
               <div class="w-passage"><p>Generative AI and the digital economy are advancing at breakneck pace, but looming energy shortfalls could thwart Big Tech’s best-laid plans for expansion. The worldwide race for reliable, clean energy has become <mark class="hl">a high-stakes game where digital progress and climate survival hang in the balance.</mark></p></div>
@@ -479,7 +596,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="baby-rose-sa-swimstar" data-group="press">
-            <a class="card w-card" href="writing/baby-rose-sa-swimstar/" data-cursor="Read" style="--tilt:1.3deg;--c:#3d7f86">
+            <a class="card w-card" href="writing/baby-rose-sa-swimstar/" data-cursor="Read" style="--tilt:1.3deg;--c:#5f7600">
               <span class="t-cursor" style="--d:4.0s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Good Things Guy</b></span>
               <div class="w-top"><span class="w-format">Human-interest press release</span><span class="w-client"><img src="images/clients/virgin-active.webp" alt="Virgin Active" width="87" height="42"></span></div>
               <div class="w-passage"><p>Her infectious joy and indefatigable spirit are inspirational. <mark class="hl">The ripples of her laughter and the splashes of her tiny hands</mark> vividly remind us that there is always hope, even in the darkest moments of despair.</p></div>
@@ -487,7 +604,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="a-symphony-of-solutions" data-group="oped">
-            <a class="card w-card" href="writing/a-symphony-of-solutions/" data-cursor="Read" style="--tilt:-0.7deg;--c:#6b2a19">
+            <a class="card w-card" href="writing/a-symphony-of-solutions/" data-cursor="Read" style="--tilt:-0.7deg;--c:#00284d">
               <span class="t-cursor" style="--d:2.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Engineering News</b></span>
               <div class="w-top"><span class="w-format">Ghostwritten op-ed</span><span class="w-client"><img src="images/clients/scatec.webp" alt="Scatec" width="132" height="27"></span></div>
               <div class="w-passage"><p>The government must grapple with <mark class="hl">a complex balancing act</mark>, reconciling the urgent need for energy security in the face of some of the world’s worst loadshedding, with the need to secure long-term sustainability.</p></div>
@@ -495,7 +612,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="risen-from-the-sea" data-group="feature">
-            <a class="card w-card" href="writing/risen-from-the-sea/" data-cursor="Read" style="--tilt:0.6deg;--c:#485068">
+            <a class="card w-card" href="writing/risen-from-the-sea/" data-cursor="Read" style="--tilt:0.6deg;--c:#004c93">
               <span class="t-cursor" style="--d:0.6s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Galore SA</b></span>
               <div class="w-top"><span class="w-format">Destination feature</span><span class="w-client"><img src="images/clients/table-mountain-aerial-cableway.webp" alt="Table Mountain Aerial Cableway" width="84" height="43"></span></div>
               <div class="w-passage"><p>Imagine gazing out at a sunset that cascades over the ocean, viewed from the summit of a majestic flat-topped peak that has stood as witness to the passage of time for hundreds of millions of years. <mark class="hl">This is Table Mountain.</mark></p></div>
@@ -503,7 +620,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="why-you-cant-trust-grok-4s-benchmarks" data-group="pov">
-            <a class="card w-card" href="https://gadget.co.za/grok4sal78f/" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:-0.9deg;--c:#8d5f24">
+            <a class="card w-card" href="https://gadget.co.za/grok4sal78f/" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:-0.9deg;--c:#5f7600">
               <span class="t-cursor" style="--d:5.9s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Gadget</b></span>
               <div class="w-top"><span class="w-format">Opinion feature</span><span class="w-client">Own byline</span></div>
               <div class="w-passage"><p>On paper, this suggests Musk’s creation might be one of the most powerful AI models yet developed. <mark class="hl">In practice, however</mark>, the announcement has been met with significant skepticism from the AI community and users alike.</p></div>
@@ -511,7 +628,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="changing-the-beat-of-hospitality" data-group="oped">
-            <a class="card w-card" href="writing/changing-the-beat-of-hospitality/" data-cursor="Read" style="--tilt:1.0deg;--c:#5a6b3a">
+            <a class="card w-card" href="writing/changing-the-beat-of-hospitality/" data-cursor="Read" style="--tilt:1.0deg;--c:#00284d">
               <span class="t-cursor" style="--d:4.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Hospitality Marketplace</b></span>
               <div class="w-top"><span class="w-format">Ghostwritten op-ed</span><span class="w-client"><img src="images/clients/radisson-red.webp" alt="Radisson RED" width="56" height="52"></span></div>
               <div class="w-passage"><p>Such are the dreary narratives of yesteryear, but it’s time to throw those out, <mark class="hl">like so many soiled linens.</mark> Enter 2023, the year of good news.</p></div>
@@ -519,7 +636,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="africa-health-2024-cape-town" data-group="press">
-            <a class="card w-card" href="writing/africa-health-2024-cape-town/" data-cursor="Read" style="--tilt:-0.5deg;--c:#3d7f86">
+            <a class="card w-card" href="writing/africa-health-2024-cape-town/" data-cursor="Read" style="--tilt:-0.5deg;--c:#004c93">
               <span class="t-cursor" style="--d:2.5s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Bizcommunity</b></span>
               <div class="w-top"><span class="w-format">Press release</span><span class="w-client"><img src="images/clients/africa-health.webp" alt="Africa Health" width="97" height="37"></span></div>
               <div class="w-passage"><p>Now, in a significant shift, Africa Health 2024 is set to be hosted in Cape Town, following previous years’ events in Johannesburg. This marks <mark class="hl">the first time the conference will be held in the Mother City.</mark></p></div>
@@ -527,7 +644,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="chef-andre-hill" data-group="feature">
-            <a class="card w-card" href="writing/chef-andre-hill/" data-cursor="Read" style="--tilt:-1.1deg;--c:#6b2a19">
+            <a class="card w-card" href="writing/chef-andre-hill/" data-cursor="Read" style="--tilt:-1.1deg;--c:#5f7600">
               <span class="t-cursor" style="--d:0.8s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Essential Flavours</b></span>
               <div class="w-top"><span class="w-format">Profile feature</span><span class="w-client"><img src="images/clients/radisson-red.webp" alt="Radisson RED" width="56" height="52"></span></div>
               <div class="w-passage"><p>From home-cooked Cape Malay flavours to the world’s finest tables, Andre Hill’s journey reminds us that <mark class="hl">food transcends boundaries.</mark></p></div>
@@ -535,7 +652,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="sapvia-localisation-study" data-group="oped">
-            <a class="card w-card" href="writing/sapvia-localisation-study/" data-cursor="Read" style="--tilt:0.9deg;--c:#485068">
+            <a class="card w-card" href="writing/sapvia-localisation-study/" data-cursor="Read" style="--tilt:0.9deg;--c:#00284d">
               <span class="t-cursor" style="--d:6.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>IOL Business Report</b></span>
               <div class="w-top"><span class="w-format">Ghostwritten op-ed</span><span class="w-client">SAPVIA</span></div>
               <div class="w-passage"><p>If we’re not careful, it’s the people of South Africa looking to make their households resilient against load shedding, who could ultimately bear the additional costs. … <mark class="hl">The catch-22 is not intractable.</mark></p></div>
@@ -543,7 +660,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="pioneering-progress" data-group="press">
-            <a class="card w-card" href="writing/pioneering-progress/" data-cursor="Read" style="--tilt:1.3deg;--c:#8d5f24">
+            <a class="card w-card" href="writing/pioneering-progress/" data-cursor="Read" style="--tilt:1.3deg;--c:#004c93">
               <span class="t-cursor" style="--d:4.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>iAfrica</b></span>
               <div class="w-top"><span class="w-format">Press release</span><span class="w-client"><img src="images/clients/africa-health.webp" alt="Africa Health" width="97" height="37"></span></div>
               <div class="w-passage"><p>As the continent grapples with the rising burden of cancer, the intersection of oncology and radiology emerges as a complex landscape where <mark class="hl">cutting-edge advancements contend with pressing issues of accessibility</mark>, affordability, and healthcare system economics.</p></div>
@@ -551,7 +668,7 @@
             </a>
           </div>
           <div class="w-item" role="listitem" id="committed-to-conservation" data-group="press">
-            <a class="card w-card" href="writing/committed-to-conservation/" data-cursor="Read" style="--tilt:-0.7deg;--c:#5a6b3a">
+            <a class="card w-card" href="writing/committed-to-conservation/" data-cursor="Read" style="--tilt:-0.7deg;--c:#5f7600">
               <span class="t-cursor" style="--d:2.7s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>iAfrica</b></span>
               <div class="w-top"><span class="w-format">Press release</span><span class="w-client"><img src="images/clients/table-mountain-aerial-cableway.webp" alt="Table Mountain Aerial Cableway" width="84" height="43"></span></div>
               <div class="w-passage"><p>Maintaining this sanctuary in its pristine natural state over the past nine decades – as the city below expanded into the bustling metropolis we know and love today – is <mark class="hl">a remarkable feat of long-term conservation</mark> and sustainable tourism.</p></div>
@@ -562,56 +679,22 @@
       </div>
     </section>
 
-    <!-- creative tech: the apps, the games and the agents -->
-    <section class="code" id="code" aria-labelledby="code-title">
+    <section class="screen screen-reel" id="showreel" data-tone="night" aria-label="Showreel">
       <div class="wrap">
-        <h2 class="title" id="code-title" data-rise>Creative Tech</h2>
-        <div class="artefacts">
-          <a class="artefact" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/moon-5.webp" alt="">
-            <h3>SLUMBR</h3>
-            <p>A free sleep meditation and white noise machine.</p>
-            <span class="artefact-cta">Drift off &rarr;</span>
-          </a>
-          <a class="artefact" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/mask-hires.webp" alt="">
-            <h3>Afrikan Tarot</h3>
-            <p>Three-card readings from the Tarot of Ancient Afrika.</p>
-            <span class="artefact-cta">Read your cards &rarr;</span>
-          </a>
-          <a class="artefact" href="projects/seven-serpents/">
-            <img class="artefact-sigil" src="assets/journey/serpent-medallion.webp" alt="">
-            <h3>Seven Serpents</h3>
-            <p>An epic dark fantasy hack-and-slash action RPG.</p>
-            <span class="artefact-cta">Watch the teaser &rarr;</span>
-          </a>
-          <a class="artefact" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/kalymba-sun.webp" alt="">
-            <h3>Kalymba</h3>
-            <p>A kalimba from another planet.</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
-          <a class="artefact" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/moth-full.webp" alt="">
-            <h3>I Am Lightning</h3>
-            <p>Epic AI MegaJam 2026.</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
-          <a class="artefact" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/land-03-tower.webp" alt="">
-            <h3>Magic Carpet Wizard</h3>
-            <p>My first ever GitHub repo to earn stars and forks. I&rsquo;m extremely proud of that!</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
+        <div class="reel" id="reel">
+        <span class="reel-stills" aria-hidden="true">
+          <img src="images/showreel/still-2.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-1.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-3.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-4.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-5.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-6.webp" alt="" width="1600" height="900">
+        </span>
+          <video class="reel-loop" id="reel-loop" src="showreel/mike-whyle-showreel-2026.mp4" muted loop playsinline preload="auto" poster="images/showreel/still-2.webp" aria-hidden="true"></video>
+          <button class="reel-poster" id="reel-play" type="button" aria-label="Play the showreel, with sound" data-cursor="Play">
+          </button>
         </div>
-        <div class="feature-card">
-          <a class="card w-card hc-card" href="projects/help-centre-agent/" data-cursor="Read" style="--tilt:-0.6deg;--c:#3d7f86">
-            <span class="t-cursor" style="--d:-2.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
-            <div class="w-top"><span class="w-format"></span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
-            <div class="w-passage"><p>I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days to hours.</p></div>
-            <div class="w-foot"><strong class="w-title">Keeping a fast-moving product&rsquo;s help centre honest</strong><span class="w-go">Read</span></div>
-          </a>
-        </div>
+        <p class="reel-label" id="reel-label"><b class="reel-tri" aria-hidden="true"></b><span>Showreel 2026</span><i>&middot;</i><span class="reel-cue">Play with sound</span><i class="reel-cue">&middot;</i><span>1:30</span></p>
       </div>
     </section>
 
@@ -696,19 +779,17 @@
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" data-tone="night" aria-labelledby="contact-title">
       <div class="wrap">
-        <div class="contact-moons" aria-hidden="true">
-          <img src="assets/journey/moon-5.webp" alt=""><img src="assets/journey/moon-4.webp" alt=""><img src="assets/journey/moon-3.webp" alt=""><img src="assets/journey/moon-2.webp" alt=""><img src="assets/journey/moon-1.webp" alt="">
-        </div>
         <h2 class="contact-title" id="contact-title" data-rise>Let&rsquo;s build worlds together.</h2>
         <div class="actions actions-centre">
-          <a class="btn btn-ink" href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-go" href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://www.instagram.com/iii.mikey/" target="_blank" rel="noopener">Instagram</a>
         </div>
-        <p class="contact-credit">Made with the help of Claude<br>&copy; 2026 Mike Whyle</p>
+        <img class="contact-mark" src="assets/hero/mikey-mark.webp" alt="Mikey" width="621" height="320">
+        <p class="contact-credit">Made with the help of Claude<br>&copy; 2027 Mike Whyle</p>
       </div>
     </section>
 
@@ -716,15 +797,15 @@
 
   <script>
 /* The loading screen. Inlined into index.html by scripts/build-site.py, so it
-   needs nothing from the network to run. The page opens once every picture
-   on it has arrived (each retried once if it fails), the fonts are in and the
-   showreel can play. Nothing can keep it shut: every wait has its own limit,
-   and the whole screen lifts after 15 seconds regardless.
-   writer.js waits on window.siteReady before it starts the films. */
+   needs nothing from the network to run. It is the hero's own first frame: the
+   name fills from the bottom as the pictures arrive. The hero photo goes first,
+   then every other picture (each retried once if it fails), then the fonts.
+   Nothing can keep it shut: every wait has its own limit, and the whole screen
+   lifts after 15 seconds regardless. site.js waits on window.siteReady. */
 (function () {
   var html = document.documentElement;
-  var bar = document.getElementById('loader-bar');
-  var done = false, release;
+  var screen = document.getElementById('loader');
+  var done = false, release, began = Date.now();
   window.siteReady = window.Promise ? new Promise(function (r) { release = r; }) : null;
 
   function reveal() {
@@ -752,7 +833,12 @@
         if (img.decode) img.decode().then(r, r); else r();
       }
       function fail() {
-        if (!tried && img.getAttribute('src')) { tried = true; img.src = bust(img.getAttribute('src')); return; }
+        if (!tried && img.getAttribute('src')) {
+          tried = true;
+          img.removeAttribute('srcset');
+          img.src = bust(img.getAttribute('src'));
+          return;
+        }
         img.classList.add('is-missing');
         r();
       }
@@ -762,7 +848,7 @@
     }), 12000);
   }
 
-  // a picture the page uses but does not hold as an <img> (posters, the paper)
+  // a picture the page uses but does not hold as an <img> (the film posters)
   function fetchPicture(src) {
     return limit(new Promise(function (r) {
       var tried = false, im = new Image();
@@ -772,43 +858,31 @@
     }), 12000);
   }
 
-  // the showreel: ready once it can play; started silent, so phones load it too
-  function reel(v) {
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return limit(new Promise(function (r) {
-      var tried = false;
-      if (v.readyState >= 3) { r(); return; }
-      v.addEventListener('canplay', r);
-      v.addEventListener('playing', r);
-      v.addEventListener('error', function () {
-        if (!tried) { tried = true; v.src = bust(v.getAttribute('src')); v.load(); } else r();
-      });
-      if (!calm) {
-        var p = v.play();
-        if (p && p.then) p.then(function () { v.pause(); }, r);   // refused (power saving): the stills stand in
-      }
-    }), 8000);
-  }
-
   try {
-    var waits = [];
+    var hero = [], rest = [];
     var imgs = document.images;
-    for (var i = 0; i < imgs.length; i++) waits.push(picture(imgs[i]));
+    for (var i = 0; i < imgs.length; i++) {
+      (imgs[i].closest('.hero') ? hero : rest).push(picture(imgs[i]));
+    }
     var posters = document.querySelectorAll('video[poster]');
-    for (var j = 0; j < posters.length; j++) waits.push(fetchPicture(posters[j].getAttribute('poster')));
-    waits.push(fetchPicture('assets/textures/paper-grain-writer.webp'));
-    var v = document.getElementById('reel-loop');
-    if (v) waits.push(reel(v));
-    if (document.fonts && document.fonts.ready) waits.push(limit(document.fonts.ready, 6000));
+    for (var j = 0; j < posters.length; j++) rest.push(fetchPicture(posters[j].getAttribute('poster')));
+    if (document.fonts && document.fonts.load) {
+      rest.push(limit(Promise.all([
+        document.fonts.load('400 1em Cabin'), document.fonts.load('500 1em Cabin'),
+        document.fonts.load('600 1em Cabin'), document.fonts.load('700 1em Cabin'),
+        document.fonts.load('1em "Fanwood Text"'), document.fonts.load('italic 1em "Fanwood Text"')
+      ]), 6000));
+    }
 
-    var n = waits.length, k = 0;
-    waits.forEach(function (w) {
-      w.then(function () {
-        k++;
-        if (bar) bar.style.transform = 'scaleX(' + (k / n).toFixed(3) + ')';
-        if (k === n) setTimeout(reveal, 300);
-      });
-    });
+    // the hero photo is worth the first 40% of the name, everything else the rest
+    var h = 0, k = 0;
+    function fill() {
+      var part = 0.4 * (hero.length ? h / hero.length : 1) + 0.6 * (k / rest.length);
+      if (screen) screen.style.setProperty('--load', part.toFixed(3));
+      if (h === hero.length && k === rest.length) setTimeout(reveal, Math.max(450, 1100 - (Date.now() - began)));
+    }
+    hero.forEach(function (w) { w.then(function () { h++; fill(); }); });
+    rest.forEach(function (w) { w.then(function () { k++; fill(); }); });
   } catch (e) {
     reveal();
   }
@@ -817,6 +891,6 @@
   <script src="js/vendor/gsap.min.js?v=3" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3" defer></script>
   <script src="js/vendor/lenis.min.js?v=3" defer></script>
-  <script src="js/writer.js?v=20261219e" defer></script>
+  <script src="js/site.js?v=20270101a" defer></script>
 </body>
 </html>

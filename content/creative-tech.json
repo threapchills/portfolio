@@ -1,0 +1,71 @@
+{
+  "_note": "Creative Tech, after the two agents (those are written by hand in templates/home.html). One page each, in this order. 'name', 'text' and 'go' are Mike's. 'pos' is the picture's focal point. Run python3 scripts/build-site.py after editing.",
+  "pages": [
+    {
+      "name": "SLUMBR",
+      "label": "Personal project",
+      "text": "A free sleep meditation and white noise machine.",
+      "go": "Drift off",
+      "href": "https://slumbr.mikewhyle.com/",
+      "img": "images/creative-tech/slumbr.webp",
+      "w": 1240,
+      "h": 1369,
+      "pos": "50% 0%"
+    },
+    {
+      "name": "Afrikan Tarot",
+      "label": "Personal project",
+      "text": "Three-card readings from the Tarot of Ancient Afrika.",
+      "go": "Read your cards",
+      "href": "https://tarot.mikewhyle.com/",
+      "img": "images/creative-tech/afrikan-tarot.webp",
+      "w": 1240,
+      "h": 547,
+      "pos": "47% 50%"
+    },
+    {
+      "name": "Seven Serpents",
+      "label": "Personal project",
+      "text": "An epic dark fantasy hack-and-slash action RPG.",
+      "go": "Watch the teaser",
+      "href": "projects/seven-serpents/",
+      "img": "images/creative-tech/seven-serpents.webp",
+      "w": 1240,
+      "h": 824,
+      "pos": "42% 50%"
+    },
+    {
+      "name": "Kalymba",
+      "label": "Personal project",
+      "text": "A kalimba from another planet.",
+      "go": "Play",
+      "href": "https://kalymba.mikewhyle.com/",
+      "img": "images/creative-tech/kalymba.webp",
+      "w": 900,
+      "h": 600,
+      "pos": "50% 50%"
+    },
+    {
+      "name": "I Am Lightning",
+      "label": "Personal project",
+      "text": "Epic AI MegaJam 2026.",
+      "go": "Play",
+      "href": "https://itch.io/jam/2026-epic-ai-megajam/rate/5368741",
+      "img": "images/creative-tech/i-am-lightning.webp",
+      "w": 704,
+      "h": 436,
+      "pos": "20% 0%"
+    },
+    {
+      "name": "Magic Carpet Wizard",
+      "label": "Personal project",
+      "text": "My first ever GitHub repo to earn stars and forks. I’m extremely proud of that!",
+      "go": "Play",
+      "href": "https://threapchills.github.io/MagicCarpetWizard/",
+      "img": "images/creative-tech/magic-carpet-wizard.webp",
+      "w": 1200,
+      "h": 780,
+      "pos": "47% 62%"
+    }
+  ]
+}

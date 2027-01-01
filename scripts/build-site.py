@@ -12,14 +12,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "content" / "writing"
-V = "20261219e"          # bump when css/writer.css or js/writer.js change
+V = "20270101a"          # bump when css/site.css, css/writer.css, js/site.js or js/writer.js change
 
 data = json.loads((SRC / "index.json").read_text(encoding="utf-8"))
 GROUPS, PIECES, LOGOS = data["groups"], data["pieces"], data["logos"]
 esc = html.escape
 
 # the cards' cursors and their resting tilts, dealt round in turn
-COLOURS = ["#3d7f86", "#6b2a19", "#485068", "#8d5f24", "#5a6b3a"]
+COLOURS = ["#004c93", "#5f7600", "#00284d"]
 TILTS = [-1.1, 0.9, 1.3, -0.7, 0.6, -0.9, 1.0, -0.5]
 CURSOR = '<svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg>'
 
@@ -128,6 +128,35 @@ for i, d in enumerate(DESIGN):
             {card}
           </div>''')
 
+# ---- Creative Tech: the magazine's pages, and the two agents' pictures ----
+CT = json.loads((ROOT / "content" / "creative-tech.json").read_text(encoding="utf-8"))["pages"]
+pages_html = []
+for d in CT:
+    out = ' target="_blank" rel="noopener"' if d["href"].startswith("http") else ""
+    pages_html.append(f'''          <article class="pg" data-name="{esc(d["name"])}">
+            <a class="pg-pic" href="{d["href"]}"{out} data-cursor="{esc(d["go"])}" tabindex="-1" aria-hidden="true"><img src="{d["img"]}" alt="" width="{d["w"]}" height="{d["h"]}" style="object-position:{d["pos"]}"></a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>{esc(d["label"])}</span></p>
+              <h3>{esc(d["name"])}</h3>
+              <p class="pg-copy">{esc(d["text"], quote=False)}</p>
+              <a class="pg-go" href="{d["href"]}"{out} aria-label="{esc(d["go"])}: {esc(d["name"])}">{esc(d["go"])}</a>
+            </div>
+          </article>''')
+
+
+def drawing(name, view=None, prefix=""):
+    """An SVG inlined into the page; its ids get a prefix, so two can share a page."""
+    svg = (ROOT / "images" / "creative-tech" / name).read_text(encoding="utf-8").strip()
+    svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+    svg = re.sub(r' xmlns:c2pa="[^"]*"', "", svg)
+    if prefix:
+        svg = re.sub(r'\bid="', f'id="{prefix}', svg)
+        svg = svg.replace("url(#", f"url(#{prefix}").replace('aria-labelledby="dt dd"', f'aria-labelledby="{prefix}dt {prefix}dd"')
+    if view:    # a close-up: show only this part of the drawing
+        svg = re.sub(r'viewBox="[^"]*"', f'viewBox="{view}" preserveAspectRatio="xMidYMid slice"', svg, count=1)
+    return svg
+
+
 filters = [f'          <button type="button" data-filter="all" aria-pressed="true">All<span>{len(PIECES)}</span></button>']
 for g in GROUPS:
     n = sum(1 for p in PIECES if p["group"] == g["id"])
@@ -141,6 +170,10 @@ for key, value in {
     "{{CARDS}}": "\n".join(cards),
     "{{FILTERS}}": "\n".join(filters),
     "{{BOARDS}}": "\n".join(boards),
+    "{{NAME}}": (ROOT / "templates" / "name.html").read_text(encoding="utf-8").strip(),
+    "{{PAGES}}": "\n\n".join(pages_html),
+    "{{DIAGRAM}}": drawing("help-centre-agent-diagram-tall.svg", view="-48 424 656 654", prefix="hc-"),
+    "{{NOTES}}": drawing("release-notes.svg"),
     "{{CV_KB}}": str(round((ROOT / "cv" / "Mike-Whyle-CV.pdf").stat().st_size / 1024)),
     "{{LOADER}}": (ROOT / "templates" / "loader.js").read_text(encoding="utf-8").strip(),
 }.items():

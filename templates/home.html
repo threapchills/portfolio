@@ -4,93 +4,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mike Whyle | GenAI Creative &middot; Writer &middot; Designer &middot; Filmmaker</title>
-  <meta name="description" content="I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy.">
-  <meta property="og:title" content="Mike Whyle | GenAI Creative &middot; Writer &middot; Designer &middot; Filmmaker">
-  <meta property="og:description" content="I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy.">
+  <title>Mike Whyle | Creative technologist, writer and filmmaker</title>
+  <meta name="description" content="I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.">
+  <meta property="og:title" content="Mike Whyle | Creative technologist, writer and filmmaker">
+  <meta property="og:description" content="I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio.mikewhyle.com/">
   <meta property="og:image" content="https://portfolio.mikewhyle.com/assets/brand/og-portfolio.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://portfolio.mikewhyle.com/">
   <link rel="icon" href="favicon.png" type="image/png">
-  <meta name="theme-color" content="#ece7db">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/writer.css?v={{V}}">
-  <noscript><style>html.is-loading .loader { display: none; }</style></noscript>
+  <meta name="theme-color" content="#004b93">
+  <link rel="preload" href="assets/fonts/cabin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fanwood-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v={{V}}">
+  <noscript><style>html.is-loading .loader { display: none; } html.is-loading body { height: auto; overflow: visible; } .is-loading .top { opacity: 1; position: absolute; } .top-menu { display: none; } .mag-turn { display: none; }</style></noscript>
 </head>
 <body class="home">
 
-  <!-- the loading screen: the page opens once every picture on it is in -->
+  <!-- the loading screen is the first frame of the hero: the same sky, with the
+       name filling up as the page arrives. When it lifts, nothing moves. -->
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-inner">
-      <span class="loader-name">Mike Whyle</span>
-      <span class="loader-bar"><i id="loader-bar"></i></span>
-    </div>
+    <div class="name-art is-ghost">{{NAME}}</div>
+    <div class="name-art is-fill">{{NAME}}</div>
   </div>
 
-  <a class="skip" href="#writing">Skip to the writing</a>
+  <a class="skip" href="#code">Skip to the work</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Viewer" hidden><button class="box-close" id="box-close" type="button">Close</button><div class="box-stage" id="box-stage"></div></div>
   <div class="cur" id="cur" aria-hidden="true"><div class="cur-disc"><span></span></div></div>
 
-  <header class="top" id="top">
+  <header class="top on-sky" id="top">
     <a class="top-name" href="#intro">Mike Whyle</a>
-    <nav class="top-nav" aria-label="Sections">
+    <nav class="top-nav" id="top-nav" aria-label="Sections">
       <a href="#proof">Kind words</a>
-      <a href="#film">Film</a>
-      <a href="#design">Design</a>
-      <a href="#writing">Writing</a>
       <a href="#code">Creative Tech</a>
+      <a href="#design">Design</a>
+      <a href="#film">Film</a>
+      <a href="#writing">Writing</a>
+      <a href="#showreel">Showreel</a>
       <a href="#services">Services</a>
-      <a class="top-cv" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <span aria-hidden="true">&darr;</span></a>
+      <a class="top-contact" href="#contact">Contact</a>
     </nav>
+    <div class="top-ends">
+      <a class="top-cv" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <span aria-hidden="true">&darr;</span></a>
+      <button class="top-menu" id="top-menu" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+    </div>
   </header>
 
   <main>
 
-    <!-- the showreel opens the page: a silent loop until it is played with sound -->
-    <section class="screen screen-reel" id="intro" aria-label="Showreel">
-      <div class="wrap">
-        <div class="reel" id="reel">
-        <span class="reel-stills" aria-hidden="true">
-          <img src="images/showreel/still-2.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-1.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-3.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-4.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-5.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-6.webp" alt="" width="1600" height="900">
-        </span>
-          <video class="reel-loop" id="reel-loop" src="showreel/mike-whyle-showreel-2026.mp4" muted loop playsinline preload="auto" poster="images/showreel/still-2.webp" aria-hidden="true"></video>
-          <button class="reel-poster" id="reel-play" type="button" aria-label="Play the showreel, with sound" data-cursor="Play">
-          </button>
+    <!-- the sky, and then whoever is standing under it -->
+    <section class="hero" id="intro" data-tone="sky" aria-labelledby="hero-name">
+      <div class="hero-stage">
+        <div class="hero-scene" id="hero-scene">
+          <div class="hero-sky" aria-hidden="true"></div>
+          <div class="hero-sun" id="hero-sun" aria-hidden="true"></div>
+          <div class="hero-view">
+            <img class="hero-land" id="hero-land" src="assets/hero/land-2600.webp" srcset="assets/hero/land-1600.webp 1600w, assets/hero/land-2600.webp 2600w" sizes="(max-width: 899px) 1400px, 102vw" alt="" width="2600" height="842" fetchpriority="high">
+            <img class="hero-mike" id="hero-mike" src="assets/hero/mike-2600.webp" srcset="assets/hero/mike-1600.webp 1600w, assets/hero/mike-2600.webp 2600w" sizes="(max-width: 899px) 1400px, 102vw" alt="Mike Whyle" width="2600" height="842" fetchpriority="high">
+            <img class="hero-mark" id="hero-mark" src="assets/hero/mikey-mark.webp" alt="" width="621" height="320">
+          </div>
+          <div class="hero-body">
+            <h1 class="hero-name" id="hero-name"><span class="sr">I&rsquo;m Mike</span><span class="name-art">{{NAME}}</span></h1>
+            <div class="hero-row">
+              <p class="hero-role">Creative technologist, writer and filmmaker</p>
+              <div class="hero-actions">
+                <a class="btn btn-go" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">Download my CV <small>PDF, {{CV_KB}} KB</small></a>
+                <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
+                <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn" href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+            <div class="hero-words" id="hero-words">
+              <div class="hero-copy" id="hero-copy">
+                <p>I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.</p>
+                <p>I&rsquo;ve led AI adoption for brands and agencies, from mentoring creative teams to presenting roadmaps to executives.</p>
+              </div>
+              <a class="hero-box" id="hero-box" href="#code" data-cursor="See it">
+                <strong>For the past five years I&rsquo;ve gone all in on AI.</strong>
+                <span>I&rsquo;ve crafted films, designed brand systems and iterated on agents. I&rsquo;m as comfortable in ComfyUI, Unreal Engine and Claude Code as I am in industry-standard tools like Photoshop, Premiere Pro, MS Word and Google Slides.</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <p class="reel-label" id="reel-label"><b class="reel-tri" aria-hidden="true"></b><span>Showreel 2026</span><i>&middot;</i><span class="reel-cue">Play with sound</span><i class="reel-cue">&middot;</i><span>1:30</span></p>
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <figure class="about-photo">
-          <img src="images/about/mike.webp" alt="Mike Whyle" width="710" height="709">
-        </figure>
-        <div class="about-copy">
-          <p class="eyebrow">About</p>
-          <h2 class="title" id="about-title" data-rise>Hi, I&rsquo;m Mike.</h2>
-          <p class="about-lede">I make AI transformation, adoption and fluency simple and accessible, through clear communication and human empathy. I do this with tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance. Chief among them are distillation and compression.</p>
-          <p class="about-more">For the past five years I&rsquo;ve gone all in on AI. I was an early adopter, using GPT in the OpenAI Playground before ChatGPT existed. In 2022 I learned Python to debug my Google Colab notebooks and customise my Disco Diffusion pipeline, long before AI image generation went mainstream. I&rsquo;m as comfortable in ComfyUI, Unreal Engine and Blender as I am in industry-standard tools like Photoshop, Premiere Pro, Illustrator and After Effects.</p>
-          <p class="about-more">I&rsquo;ve led AI adoption strategy and content creation, developed AI transformation frameworks and mentored creative teams on GenAI. I&rsquo;ve presented AI adoption roadmaps to senior leadership and executives at forward-thinking brands and agencies.</p>
-          <div class="actions">
-            <a class="cv-download" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
-              Download my CV<small>PDF &middot; {{CV_KB}} KB</small>
-            </a>
-            <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
-            <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn" href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
+    <!-- three results, drawn up over the photo like a sheet -->
+    <section class="results" id="results" aria-label="Results">
+      <div class="wrap results-grid">
+        <a class="result" href="projects/help-centre-agent/" data-cursor="Read">
+          <span class="result-for">Help Centre agent, Pencil</span>
+          <strong>3 days to 3 hours</strong>
+          <span class="result-line">Turnaround on urgent fixes. 45 new articles and 75+ updates from June to December 2026.</span>
+        </a>
+        <div class="result">
+          <span class="result-for">AI benchmark, TQ Group</span>
+          <strong>Around 80% less</strong>
+          <span class="result-line">Video production cost. I remade seven real client assets with AI and compared each with the original.</span>
+        </div>
+        <div class="result">
+          <span class="result-for">AI adoption, Alkemi and TQ</span>
+          <strong>2 AI roadmaps</strong>
+          <span class="result-line">Presented AI fluency and adoption roadmaps to top executives at Alkemi Collective and TQ Group.</span>
         </div>
       </div>
     </section>
@@ -98,12 +115,11 @@
     <!-- kind words, then the clients -->
     <section class="proof" id="proof" aria-labelledby="proof-title">
       <div class="wrap">
-        <p class="eyebrow">Testimonials</p>
-        <h2 class="title" id="proof-title" data-rise><span class="scribbled">Kind<svg class="scribble scribble-under" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 17c26-6 58-9 90-8 34 1 62 4 94 1 5-.5 8-1 11-2M20 25c34-4 82-6 128-3"/></svg></span> words</h2>
+        <h2 class="title" id="proof-title" data-rise>Kind words</h2>
         <div class="testimonials">
           <div class="t-col" data-lean>
             <figure class="card t-card" style="--tilt:-1.1deg">
-              <span class="t-cursor" style="--c:#3d7f86;--d:0s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Tim</b></span>
+              <span class="t-cursor" style="--c:#004c93;--d:0s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Tim</b></span>
               <blockquote>
                 <p>&ldquo;Mike&rsquo;s an excellent writer with a clear and knowledgeable passion for all things AI&hellip;</p>
                 <p>Mike&rsquo;s output is fantastic and increasingly wide-ranging - the quality is always great&hellip;<br>Moreover, he&rsquo;s a fast worker who is <mark class="hl">able to distill complex subject matter to simple outputs.</mark>&rdquo;</p>
@@ -111,19 +127,19 @@
               <figcaption><strong>Tim Bowers</strong><span>Head of Education &amp; Enablement, Pencil</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:0.9deg">
-              <span class="t-cursor" style="--c:#6b2a19;--d:-2.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Nic</b></span>
+              <span class="t-cursor" style="--c:#5f7600;--d:-2.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Nic</b></span>
               <blockquote><p>&ldquo;Mike&rsquo;s <mark class="hl">strategic thinking and content writing</mark> are top notch.&rdquo;</p></blockquote>
               <figcaption><strong>Nic Latouf</strong><span>Serial Entrepreneur &amp; Founder, Lekker Network</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:-1.3deg">
-              <span class="t-cursor" style="--c:#485068;--d:-4.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Elb&eacute;</b></span>
+              <span class="t-cursor" style="--c:#00284d;--d:-4.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Elb&eacute;</b></span>
               <blockquote><p>&ldquo;Mike&rsquo;s work was <mark class="hl">exceptionally insightful</mark> and his deliverables are always of excellent quality.&rdquo;</p></blockquote>
               <figcaption><strong>Elb&eacute; Smith</strong><span>CEO, TQ Group</span></figcaption>
             </figure>
           </div>
           <div class="t-col" data-lean data-drift="-70">
             <figure class="card t-card" style="--tilt:0.8deg">
-              <span class="t-cursor" style="--c:#2f6b4f;--d:-3.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Josefina</b></span>
+              <span class="t-cursor" style="--c:#5f7600;--d:-3.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Josefina</b></span>
               <blockquote>
                 <p>&ldquo;You know Pencil better than anyone on the team. That knowledge shows in everything you write, and it&rsquo;s why support, CS and product bring their documentation gaps straight to you&hellip;</p>
                 <p>You found an ingenious way to solve [the challenge of keeping the help centre up to date]: you designed an AI pipeline that connects Slack, Intercom, Linear and Notion, with you reviewing every change&hellip;</p>
@@ -132,7 +148,7 @@
               <figcaption><strong>Josefina Blattmann</strong><span>Head of Marketing, Pencil</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:-0.7deg">
-              <span class="t-cursor" style="--c:#8d5f24;--d:-1.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Bradley</b></span>
+              <span class="t-cursor" style="--c:#004c93;--d:-1.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Bradley</b></span>
               <blockquote>
                 <p>&ldquo;Mike&hellip; the master of turning client ideas and content briefs into engaging stories, the champion of clever copy, and <mark class="hl">the guy who always found just the right word.</mark></p>
                 <p>Your talent for crafting magic with words has been an incredible asset to our team&hellip;&rdquo;</p>
@@ -161,8 +177,57 @@
       </div>
     </section>
 
-    <!-- the films travel sideways; then every design board as a card -->
-    <section class="screen" id="film" aria-label="Film and design">
+    <!-- creative tech: a magazine. Each article is a page (the two agents take a
+         spread each); site.js binds them. Without it they are a plain list. -->
+    <section class="code" id="code" data-tone="night" aria-labelledby="code-title">
+      <div class="mag-stage" id="code-stage">
+        <div class="wrap mag-head">
+          <h2 class="title" id="code-title" data-rise>Creative Tech</h2>
+          <div class="mag-turn">
+            <button type="button" class="mag-prev" aria-label="Previous page"><span aria-hidden="true">&larr;</span></button>
+            <button type="button" class="mag-next" aria-label="Next page"><span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </div>
+        <div class="mag" id="code-mag" data-title="Creative Tech">
+
+          <article class="pg pg-feature" data-name="Help Centre agent">
+            <a class="pg-pic pg-diagram" href="projects/help-centre-agent/" data-cursor="Read" tabindex="-1" aria-hidden="true">{{DIAGRAM}}</a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
+              <p class="pg-kicker">Help Centre agent</p>
+              <h3>Keeping a fast-moving product&rsquo;s help centre honest</h3>
+              <p class="pg-copy has-cap">I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days&nbsp;to&nbsp;hours.</p>
+              <a class="pg-go" href="projects/help-centre-agent/" aria-label="Read about the Help Centre agent">Read</a>
+            </div>
+          </article>
+
+          <article class="pg pg-feature" data-name="Release-notes agent">
+            <a class="pg-pic pg-notes" href="projects/help-centre-agent/#outcome" data-cursor="Read" tabindex="-1" aria-hidden="true">{{NOTES}}</a>
+            <div class="pg-txt">
+              <p class="pg-label"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
+              <h3>Release-notes agent</h3>
+              <p class="pg-copy has-cap">Feature release notes needed to reach Pencil&rsquo;s Community page on Gradual every weekday, without the manual work. I built a robust automated solution that turns them into posts after a one-word human approval. It&rsquo;s still in use today.</p>
+              <a class="pg-go" href="projects/help-centre-agent/#outcome" aria-label="Read about the release-notes agent">Read</a>
+            </div>
+          </article>
+
+{{PAGES}}
+        </div>
+        <ol class="wrap mag-index" id="code-index" aria-label="Pages in Creative Tech"></ol>
+      </div>
+    </section>
+
+    <!-- design and film: still in their old layout, in the new colours, until the next stage -->
+    <section class="screen" id="design" data-tone="night" aria-label="Design">
+      <div class="wrap">
+        <h2 class="title" data-rise>Design</h2>
+        <div class="d-grid" id="design-grid" role="list">
+{{BOARDS}}
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="film" data-tone="night" aria-label="Film">
       <div class="rail" id="film-rail" aria-label="The films">
         <div class="rail-stage">
           <div class="rail-track" id="film-track">
@@ -184,12 +249,6 @@
         </div>
       </div>
 
-      <div class="wrap" id="design">
-        <h2 class="title" data-rise>Design</h2>
-        <div class="d-grid" id="design-grid" role="list">
-{{BOARDS}}
-        </div>
-      </div>
     </section>
 
     <!-- the writing: one card per piece, the piece's own words on its face -->
@@ -216,56 +275,22 @@
       </div>
     </section>
 
-    <!-- creative tech: the apps, the games and the agents -->
-    <section class="code" id="code" aria-labelledby="code-title">
+    <section class="screen screen-reel" id="showreel" data-tone="night" aria-label="Showreel">
       <div class="wrap">
-        <h2 class="title" id="code-title" data-rise>Creative Tech</h2>
-        <div class="artefacts">
-          <a class="artefact" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/moon-5.webp" alt="">
-            <h3>SLUMBR</h3>
-            <p>A free sleep meditation and white noise machine.</p>
-            <span class="artefact-cta">Drift off &rarr;</span>
-          </a>
-          <a class="artefact" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/mask-hires.webp" alt="">
-            <h3>Afrikan Tarot</h3>
-            <p>Three-card readings from the Tarot of Ancient Afrika.</p>
-            <span class="artefact-cta">Read your cards &rarr;</span>
-          </a>
-          <a class="artefact" href="projects/seven-serpents/">
-            <img class="artefact-sigil" src="assets/journey/serpent-medallion.webp" alt="">
-            <h3>Seven Serpents</h3>
-            <p>An epic dark fantasy hack-and-slash action RPG.</p>
-            <span class="artefact-cta">Watch the teaser &rarr;</span>
-          </a>
-          <a class="artefact" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/kalymba-sun.webp" alt="">
-            <h3>Kalymba</h3>
-            <p>A kalimba from another planet.</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
-          <a class="artefact" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/moth-full.webp" alt="">
-            <h3>I Am Lightning</h3>
-            <p>Epic AI MegaJam 2026.</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
-          <a class="artefact" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener">
-            <img class="artefact-sigil" src="assets/journey/land-03-tower.webp" alt="">
-            <h3>Magic Carpet Wizard</h3>
-            <p>My first ever GitHub repo to earn stars and forks. I&rsquo;m extremely proud of that!</p>
-            <span class="artefact-cta">Play &rarr;</span>
-          </a>
+        <div class="reel" id="reel">
+        <span class="reel-stills" aria-hidden="true">
+          <img src="images/showreel/still-2.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-1.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-3.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-4.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-5.webp" alt="" width="1600" height="900">
+          <img src="images/showreel/still-6.webp" alt="" width="1600" height="900">
+        </span>
+          <video class="reel-loop" id="reel-loop" src="showreel/mike-whyle-showreel-2026.mp4" muted loop playsinline preload="auto" poster="images/showreel/still-2.webp" aria-hidden="true"></video>
+          <button class="reel-poster" id="reel-play" type="button" aria-label="Play the showreel, with sound" data-cursor="Play">
+          </button>
         </div>
-        <div class="feature-card">
-          <a class="card w-card hc-card" href="projects/help-centre-agent/" data-cursor="Read" style="--tilt:-0.6deg;--c:#3d7f86">
-            <span class="t-cursor" style="--d:-2.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
-            <div class="w-top"><span class="w-format"></span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
-            <div class="w-passage"><p>I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days to hours.</p></div>
-            <div class="w-foot"><strong class="w-title">Keeping a fast-moving product&rsquo;s help centre honest</strong><span class="w-go">Read</span></div>
-          </a>
-        </div>
+        <p class="reel-label" id="reel-label"><b class="reel-tri" aria-hidden="true"></b><span>Showreel 2026</span><i>&middot;</i><span class="reel-cue">Play with sound</span><i class="reel-cue">&middot;</i><span>1:30</span></p>
       </div>
     </section>
 
@@ -350,19 +375,17 @@
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" data-tone="night" aria-labelledby="contact-title">
       <div class="wrap">
-        <div class="contact-moons" aria-hidden="true">
-          <img src="assets/journey/moon-5.webp" alt=""><img src="assets/journey/moon-4.webp" alt=""><img src="assets/journey/moon-3.webp" alt=""><img src="assets/journey/moon-2.webp" alt=""><img src="assets/journey/moon-1.webp" alt="">
-        </div>
         <h2 class="contact-title" id="contact-title" data-rise>Let&rsquo;s build worlds together.</h2>
         <div class="actions actions-centre">
-          <a class="btn btn-ink" href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-go" href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://www.instagram.com/iii.mikey/" target="_blank" rel="noopener">Instagram</a>
         </div>
-        <p class="contact-credit">Made with the help of Claude<br>&copy; 2026 Mike Whyle</p>
+        <img class="contact-mark" src="assets/hero/mikey-mark.webp" alt="Mikey" width="621" height="320">
+        <p class="contact-credit">Made with the help of Claude<br>&copy; 2027 Mike Whyle</p>
       </div>
     </section>
 
@@ -374,6 +397,6 @@
   <script src="js/vendor/gsap.min.js?v=3" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3" defer></script>
   <script src="js/vendor/lenis.min.js?v=3" defer></script>
-  <script src="js/writer.js?v={{V}}" defer></script>
+  <script src="js/site.js?v={{V}}" defer></script>
 </body>
 </html>
