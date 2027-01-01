@@ -1,5 +1,5 @@
 {
-  "_note": "Source of truth for the writing cards on the home page and the reading pages. Run python3 scripts/build-site.py after editing. Every word shown is Mike's own: 'passage' is lifted verbatim from the piece ([[ ]] marks the highlighted phrase, ' … ' a cut, a newline a line break); 'dek' is the piece's own subtitle, where it has one. 'format', 'client' and 'published' are the three labels; 'tag' is the name on the card's cursor. A piece with 'file' gets a reading page at writing/<slug>/; one with only 'href' links out. Optional: 'cover' (an image above the passage), 'go' (the button's label), 'related' ({href, label}: a second button, e.g. to the design boards). An 'href' without http opens on this site.",
+  "_note": "Magazine 4, and the reading pages. A piece with a 'cover' has a spread to itself; the rest face each other two by two, so each group needs an even number of them (or a lone one faces a blank). Run python3 scripts/build-site.py after editing. Every word shown is Mike's own: 'passage' is lifted verbatim from the piece ([[ ]] marks the highlighted phrase, ' … ' a cut, a newline a line break); 'dek' is the piece's own subtitle, where it has one. 'format', 'client' and 'published' are the three labels; 'tag' is the name on the card's cursor. A piece with 'file' gets a reading page at writing/<slug>/; one with only 'href' links out. Optional: 'cover' (an image above the passage), 'go' (the button's label), 'related' ({href, label}: a second button, e.g. to the design boards). An 'href' without http opens on this site.",
   "groups": [
     {
       "id": "pencil",
@@ -20,27 +20,9 @@
     {
       "id": "feature",
       "label": "Features"
-    },
-    {
-      "id": "short",
-      "label": "Short form"
     }
   ],
   "pieces": [
-    {
-      "slug": "seedance-in-pencil",
-      "title": "Seedance in Pencil",
-      "group": "pencil",
-      "format": "Pencil Community",
-      "client": "Pencil",
-      "logo": "pencil",
-      "published": "1,100+ views in its first few weeks.",
-      "href": "https://community.trypencil.com/public/blogs/seedance-in-pencil-2026-12-03",
-      "cover": "images/writing-covers/seedance-in-pencil.webp",
-      "go": "Read",
-      "tag": "Pencil",
-      "passage": "Once you try these models you may find it difficult to go back to any other video model you’ve used before. They’re that good!"
-    },
     {
       "slug": "pencil-prompting-playbook",
       "title": "Pencil Prompting Playbook",
@@ -48,7 +30,7 @@
       "format": "Pencil Community",
       "client": "Pencil",
       "logo": "pencil",
-      "published": "",
+      "published": "1,100+ views.",
       "href": "https://community.trypencil.com/public/blogs/pencil-prompting-playbook-2026-04-07",
       "download": "playbooks/Pencil-Prompting-Playbook-April-2026.pdf",
       "cover": "images/writing-covers/pencil-prompting-playbook.webp",
@@ -76,6 +58,20 @@
       "passage": "[[The product is the source of truth.]] Colours, labels, typography, proportions, surface detail."
     },
     {
+      "slug": "seedance-in-pencil",
+      "title": "Seedance in Pencil",
+      "group": "pencil",
+      "format": "Pencil Community",
+      "client": "Pencil",
+      "logo": "pencil",
+      "published": "",
+      "href": "https://community.trypencil.com/public/blogs/seedance-in-pencil-2026-12-03",
+      "cover": "images/writing-covers/seedance-in-pencil.webp",
+      "go": "Read",
+      "tag": "Pencil",
+      "passage": "Once you try these models you may find it difficult to go back to any other video model you’ve used before. They’re that good!"
+    },
+    {
       "slug": "the-news-drop",
       "title": "The News Drop",
       "group": "pencil",
@@ -89,6 +85,17 @@
       "passage": "Pencil’s weekly AI news update."
     },
     {
+      "slug": "multiplayer-pencil",
+      "title": "Multiplayer Pencil",
+      "group": "pencil",
+      "format": "Social caption",
+      "client": "Pencil",
+      "logo": "pencil",
+      "published": "LinkedIn, 2026",
+      "tag": "LinkedIn",
+      "passage": "Multiplayer Pencil.\nAI-infused marketing mind meld loading.\nThe limitless possibility-space of AI-enabled creation can feel bewildering. [[Don’t fly in solo.]] Bring your creative crew along on the AI journey.\nBook a Demo today!"
+    },
+    {
       "slug": "the-ai-detector-dilemma",
       "title": "The AI detector dilemma",
       "group": "pov",
@@ -100,15 +107,39 @@
       "passage": "Using an AI detector to catch a modern LLM is [[like sending a 1990s-era MS Office Paperclip Helper to fight a T1000]] from the Terminator movies. The LLM is a trillion-parameter model trained on supercomputer clusters; the detector is a thin classifier guessing from shallow patterns."
     },
     {
-      "slug": "multiplayer-pencil",
-      "title": "Multiplayer Pencil",
-      "group": "pencil",
-      "format": "Social caption",
-      "client": "Pencil",
-      "logo": "pencil",
-      "published": "LinkedIn, 2026",
-      "tag": "LinkedIn",
-      "passage": "Multiplayer Pencil.\nAI-infused marketing mind meld loading.\nThe limitless possibility-space of AI-enabled creation can feel bewildering. [[Don’t fly in solo.]] Bring your creative crew along on the AI journey.\nBook a Demo today!"
+      "slug": "blood-books-and-bots",
+      "title": "Blood, Books and Bots",
+      "dek": "The true origins of AI",
+      "group": "pov",
+      "format": "Essay",
+      "client": "Own byline",
+      "published": "2025",
+      "file": "blood-books-and-bots.txt",
+      "tag": "Mike",
+      "passage": "AI is not cheating. AI is not moral decay. It’s not a moral virtue either. It’s technology. It’s a tool. [[AI is the new brush.]] The new pen, the new keyboard, and the new camera."
+    },
+    {
+      "slug": "what-in-the-smr",
+      "title": "“What in the SMR…?!”",
+      "dek": "Small Reactors, Big Stakes: Understanding the SMR Gold Rush",
+      "group": "pov",
+      "format": "Explainer",
+      "client": "Deep Atomic",
+      "published": "Deep Atomic, 2025",
+      "file": "what-in-the-smr.txt",
+      "tag": "Deep Atomic",
+      "passage": "Generative AI and the digital economy are advancing at breakneck pace, but looming energy shortfalls could thwart Big Tech’s best-laid plans for expansion. The worldwide race for reliable, clean energy has become [[a high-stakes game where digital progress and climate survival hang in the balance.]]"
+    },
+    {
+      "slug": "why-you-cant-trust-grok-4s-benchmarks",
+      "title": "Why you can’t trust Grok 4’s benchmarks",
+      "group": "pov",
+      "format": "Opinion feature",
+      "client": "Own byline",
+      "published": "Gadget, July 2025",
+      "href": "https://gadget.co.za/grok4sal78f/",
+      "tag": "Gadget",
+      "passage": "On paper, this suggests Musk’s creation might be one of the most powerful AI models yet developed. [[In practice, however]], the announcement has been met with significant skepticism from the AI community and users alike."
     },
     {
       "slug": "reimagining-mining-and-climate",
@@ -124,58 +155,6 @@
       "original_label": "the Sunday Times",
       "tag": "Sunday Times",
       "passage": "In Africa, there are foundational elements of social and economic development, which are equally if not more important than the energy transition. … From a South African perspective, coal remains a critical commodity to help us reliably navigate the energy transition – [[we cannot simply switch it off.]]"
-    },
-    {
-      "slug": "blood-books-and-bots",
-      "title": "Blood, Books and Bots",
-      "dek": "The true origins of AI",
-      "group": "pov",
-      "format": "Essay",
-      "client": "Own byline",
-      "published": "2025",
-      "file": "blood-books-and-bots.txt",
-      "tag": "Mike",
-      "passage": "AI is not cheating. AI is not moral decay. It’s not a moral virtue either. It’s technology. It’s a tool. [[AI is the new brush.]] The new pen, the new keyboard, and the new camera."
-    },
-    {
-      "slug": "esther-mahlangu-retrospective",
-      "title": "“Then I Knew I Was Good at Painting”",
-      "dek": "Esther Mahlangu, A Retrospective",
-      "group": "press",
-      "format": "Press release",
-      "client": "Iziko Museums of South Africa",
-      "published": "Iziko Museums, January 2024",
-      "file": "esther-mahlangu-retrospective.txt",
-      "original": "https://www.iziko.org.za/news/iziko-museums-of-south-africa-presentsthen-i-knew-i-was-good-at-painting-esthermahlangu-a-retrospective/",
-      "original_label": "Iziko Museums",
-      "tag": "Iziko Museums",
-      "passage": "Transcending the boundaries of canvas and mural, Mahlangu’s work displays [[an inimitable fluency across diverse mediums]], from small, treasured keepsakes to vast public installations and murals."
-    },
-    {
-      "slug": "what-in-the-smr",
-      "title": "“What in the SMR…?!”",
-      "dek": "Small Reactors, Big Stakes: Understanding the SMR Gold Rush",
-      "group": "pov",
-      "format": "Explainer",
-      "client": "Deep Atomic",
-      "published": "Deep Atomic, 2025",
-      "file": "what-in-the-smr.txt",
-      "tag": "Deep Atomic",
-      "passage": "Generative AI and the digital economy are advancing at breakneck pace, but looming energy shortfalls could thwart Big Tech’s best-laid plans for expansion. The worldwide race for reliable, clean energy has become [[a high-stakes game where digital progress and climate survival hang in the balance.]]"
-    },
-    {
-      "slug": "baby-rose-sa-swimstar",
-      "title": "Baby Rose: SA swimstar",
-      "group": "press",
-      "format": "Human-interest press release",
-      "client": "Virgin Active",
-      "logo": "virgin-active",
-      "published": "Good Things Guy, March 2024",
-      "file": "baby-rose-sa-swimstar.txt",
-      "original": "https://www.goodthingsguy.com/people/from-heart-surgery-to-swim-star-baby-roses-inspiring-journey/",
-      "original_label": "Good Things Guy",
-      "tag": "Good Things Guy",
-      "passage": "Her infectious joy and indefatigable spirit are inspirational. [[The ripples of her laughter and the splashes of her tiny hands]] vividly remind us that there is always hope, even in the darkest moments of despair."
     },
     {
       "slug": "a-symphony-of-solutions",
@@ -194,31 +173,6 @@
       "passage": "The government must grapple with [[a complex balancing act]], reconciling the urgent need for energy security in the face of some of the world’s worst loadshedding, with the need to secure long-term sustainability."
     },
     {
-      "slug": "risen-from-the-sea",
-      "title": "Risen from the sea",
-      "group": "feature",
-      "format": "Destination feature",
-      "client": "Table Mountain Aerial Cableway",
-      "logo": "table-mountain-aerial-cableway",
-      "published": "Galore SA, April 2024",
-      "file": "risen-from-the-sea.txt",
-      "original": "https://galoresa.online/2024/04/03/world-travel-awards-2024-show-your-love-for-table-mountain/",
-      "original_label": "Galore SA",
-      "tag": "Galore SA",
-      "passage": "Imagine gazing out at a sunset that cascades over the ocean, viewed from the summit of a majestic flat-topped peak that has stood as witness to the passage of time for hundreds of millions of years. [[This is Table Mountain.]]"
-    },
-    {
-      "slug": "why-you-cant-trust-grok-4s-benchmarks",
-      "title": "Why you can’t trust Grok 4’s benchmarks",
-      "group": "pov",
-      "format": "Opinion feature",
-      "client": "Own byline",
-      "published": "Gadget, July 2025",
-      "href": "https://gadget.co.za/grok4sal78f/",
-      "tag": "Gadget",
-      "passage": "On paper, this suggests Musk’s creation might be one of the most powerful AI models yet developed. [[In practice, however]], the announcement has been met with significant skepticism from the AI community and users alike."
-    },
-    {
       "slug": "changing-the-beat-of-hospitality",
       "title": "Changing the beat of hospitality",
       "group": "oped",
@@ -234,36 +188,6 @@
       "passage": "Such are the dreary narratives of yesteryear, but it’s time to throw those out, [[like so many soiled linens.]] Enter 2023, the year of good news."
     },
     {
-      "slug": "africa-health-2024-cape-town",
-      "title": "Africa Health 2024 relocates to Cape Town",
-      "dek": "Healthcare financing in the spotlight",
-      "group": "press",
-      "format": "Press release",
-      "client": "Africa Health",
-      "logo": "africa-health",
-      "published": "Bizcommunity, 2024",
-      "file": "africa-health-2024-cape-town.txt",
-      "original": "https://www.bizcommunity.com/article/healthcare-financing-to-top-the-agenda-when-africas-largest-healthcare-conference-moves-to-the-mother-city-in-october-675001a",
-      "original_label": "Bizcommunity",
-      "tag": "Bizcommunity",
-      "passage": "Now, in a significant shift, Africa Health 2024 is set to be hosted in Cape Town, following previous years’ events in Johannesburg. This marks [[the first time the conference will be held in the Mother City.]]"
-    },
-    {
-      "slug": "chef-andre-hill",
-      "title": "Chef Andre Hill celebrates the flavours of Cape Town",
-      "group": "feature",
-      "format": "Profile feature",
-      "client": "Radisson RED",
-      "logo": "radisson-red",
-      "published": "FoodBlogCT, April 2024",
-      "file": "chef-andre-hill.txt",
-      "credit": "Co-authored with Marisa Calvert.",
-      "original": "https://www.food-blog.co.za/chef-andre-hill-at-radisson-red-cape-town-celebrates-the-flavours-of-cape-town/",
-      "original_label": "FoodBlogCT",
-      "tag": "FoodBlogCT",
-      "passage": "From home-cooked Cape Malay flavours to the world’s finest tables, Andre Hill’s journey reminds us that [[food transcends boundaries.]]"
-    },
-    {
       "slug": "sapvia-localisation-study",
       "title": "SAPVIA shares insights from localisation study",
       "dek": "Calls for solar PV value chain development support",
@@ -277,6 +201,34 @@
       "original_label": "IOL Business Report",
       "tag": "IOL Business Report",
       "passage": "If we’re not careful, it’s the people of South Africa looking to make their households resilient against load shedding, who could ultimately bear the additional costs. … [[The catch-22 is not intractable.]]"
+    },
+    {
+      "slug": "esther-mahlangu-retrospective",
+      "title": "“Then I Knew I Was Good at Painting”",
+      "dek": "Esther Mahlangu, A Retrospective",
+      "group": "press",
+      "format": "Press release",
+      "client": "Iziko Museums of South Africa",
+      "published": "Iziko Museums, January 2024",
+      "file": "esther-mahlangu-retrospective.txt",
+      "original": "https://www.iziko.org.za/news/iziko-museums-of-south-africa-presentsthen-i-knew-i-was-good-at-painting-esthermahlangu-a-retrospective/",
+      "original_label": "Iziko Museums",
+      "tag": "Iziko Museums",
+      "passage": "Transcending the boundaries of canvas and mural, Mahlangu’s work displays [[an inimitable fluency across diverse mediums]], from small, treasured keepsakes to vast public installations and murals."
+    },
+    {
+      "slug": "baby-rose-sa-swimstar",
+      "title": "Baby Rose: SA swimstar",
+      "group": "press",
+      "format": "Human-interest press release",
+      "client": "Virgin Active",
+      "logo": "virgin-active",
+      "published": "Good Things Guy, March 2024",
+      "file": "baby-rose-sa-swimstar.txt",
+      "original": "https://www.goodthingsguy.com/people/from-heart-surgery-to-swim-star-baby-roses-inspiring-journey/",
+      "original_label": "Good Things Guy",
+      "tag": "Good Things Guy",
+      "passage": "Her infectious joy and indefatigable spirit are inspirational. [[The ripples of her laughter and the splashes of her tiny hands]] vividly remind us that there is always hope, even in the darkest moments of despair."
     },
     {
       "slug": "pioneering-progress",
@@ -307,6 +259,35 @@
       "original_label": "Business Link",
       "tag": "Business Link",
       "passage": "Maintaining this sanctuary in its pristine natural state over the past nine decades – as the city below expanded into the bustling metropolis we know and love today – is [[a remarkable feat of long-term conservation]] and sustainable tourism."
+    },
+    {
+      "slug": "risen-from-the-sea",
+      "title": "Risen from the sea",
+      "group": "feature",
+      "format": "Destination feature",
+      "client": "Table Mountain Aerial Cableway",
+      "logo": "table-mountain-aerial-cableway",
+      "published": "Galore SA, April 2024",
+      "file": "risen-from-the-sea.txt",
+      "original": "https://galoresa.online/2024/04/03/world-travel-awards-2024-show-your-love-for-table-mountain/",
+      "original_label": "Galore SA",
+      "tag": "Galore SA",
+      "passage": "Imagine gazing out at a sunset that cascades over the ocean, viewed from the summit of a majestic flat-topped peak that has stood as witness to the passage of time for hundreds of millions of years. [[This is Table Mountain.]]"
+    },
+    {
+      "slug": "chef-andre-hill",
+      "title": "Chef Andre Hill celebrates the flavours of Cape Town",
+      "group": "feature",
+      "format": "Profile feature",
+      "client": "Radisson RED",
+      "logo": "radisson-red",
+      "published": "FoodBlogCT, April 2024",
+      "file": "chef-andre-hill.txt",
+      "credit": "Co-authored with Marisa Calvert.",
+      "original": "https://www.food-blog.co.za/chef-andre-hill-at-radisson-red-cape-town-celebrates-the-flavours-of-cape-town/",
+      "original_label": "FoodBlogCT",
+      "tag": "FoodBlogCT",
+      "passage": "From home-cooked Cape Malay flavours to the world’s finest tables, Andre Hill’s journey reminds us that [[food transcends boundaries.]]"
     }
   ],
   "logos": {

@@ -1,6 +1,6 @@
 /* The home page (January 2027). The page reads without any of this; with it,
    the sky opens, the magazine turns its pages and the scroll has some weight.
-   Needs GSAP, ScrollTrigger and Lenis (js/vendor/). The reading pages still use
+   Needs GSAP, ScrollTrigger and Lenis (js/vendor/) and js/magazine.js. The reading pages still use
    writer.js until they are redrawn. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -19,8 +19,12 @@
   const onScroll = () => {
     ticking = false;
     top && top.classList.toggle('is-stuck', scrollY > 8);
-    const max = document.documentElement.scrollHeight - innerHeight;
-    if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    if (!bar) return;
+    // full at the last word of the page; then, as the page comes round to its beginning, the line draws in again
+    const round = $('#again'), end = round ? round.offsetTop - 0.7 * innerHeight : document.documentElement.scrollHeight;
+    const max = end - innerHeight, over = round ? clamp((scrollY - max) / (round.offsetTop - max), 0, 1) : 0;
+    bar.style.transformOrigin = over ? '100% 50%' : '0 50%';
+    bar.style.transform = `scaleX(${over ? 1 - over : max > 0 ? clamp(scrollY / max, 0, 1) : 0})`;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
@@ -54,29 +58,36 @@
       if (document.documentElement.classList.contains('is-loading')) { lenis.stop(); ready.then(() => lenis.start()); }
     }
   }
+  /* ---- going somewhere on the page ----
+     Near by, the page scrolls there. Further off it would be a blur of turning
+     pages, so a sheet of the sky comes down, and lifts on the right place. */
+  const mags = [];
+  const veil = $('#veil');
+  const scrollToY = (y, { now, time } = {}) => {
+    if (!lenis) scrollTo({ top: y, behavior: now || calm ? 'auto' : 'smooth' });
+    else if (now) lenis.scrollTo(y, { immediate: true, force: true });
+    else lenis.scrollTo(y, { duration: time || 1.2, easing: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) });
+  };
+  const goTo = (target, now) => {
+    const mag = mags.find((m) => m.section === target || m.section.contains(target));
+    const page = mag && mag.section !== target ? mag.page(target) : 0;
+    const y = () => (mag ? mag.where(page) : target.getBoundingClientRect().top + scrollY - (target.matches('.hero, .contact') ? 0 : 56));
+    const land = (quick) => { scrollToY(y(), { now: quick }); if (mag && !mag.pinned && page !== Math.round(mag.pos)) { mag.touched = true; if (quick) { mag.pos = page; mag.draw(); } else mag.to(page); } };
+    if (now || !motion || !veil) { land(now || !motion); return; }
+    if (mag && mag.pinned && mag.held()) { mag.to(page); return; }
+    if (Math.abs(y() - scrollY) < innerHeight * 2.5) { land(false); return; }
+    gsap.timeline()
+      .set(veil, { display: 'block' }).fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: 'power1.in' })
+      .add(() => land(true)).to(veil, { opacity: 0, duration: 0.5, ease: 'power1.out' }, '+=0.12').set(veil, { display: 'none' });
+  };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
-    const id = a.getAttribute('href').slice(1);
-    let target = id && document.getElementById(id);
-    // a card the filters have taken off the table: show them all again, then go
-    if (target && !target.isConnected) target = null;
-    if (id && !target && window.__showAll) { window.__showAll(); target = document.getElementById(id); }
+    const id = a.getAttribute('href').slice(1), target = id && document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    if (id === 'code' && window.__mag && window.__mag.seekTo) window.__mag.seekTo(1, false, 1.7);     // past the cover, to the first open page
-    else if (lenis) lenis.scrollTo(target, { offset: target.matches('.hero, .code') ? 0 : -56, duration: 1.4 });
-    else target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    goTo(target);
     history.replaceState(null, '', '#' + id);
-  });
-
-  // a card with two ways out: a click on its face takes the first
-  document.addEventListener('click', (e) => {
-    const card = e.target.closest('.w-card[data-href]');
-    if (!card || e.target.closest('a')) return;
-    const href = card.dataset.href;
-    if (card.dataset.away === '1') window.open(href, '_blank', 'noopener');
-    else location.href = href;
   });
 
   /* ---- headings rise a word at a time ---- */
@@ -131,6 +142,7 @@
   };
   const hero = $('#intro'), scene = $('#hero-scene');
   const root = document.documentElement;
+  let rewind = () => {}, dress = () => {};
   // the sky stays dark behind white words and turns bright before the navy ones begin
   const paintSky = () => {
     const y = (el, edge) => { const s = scene.getBoundingClientRect(), r = el.getBoundingClientRect(); return (edge === 'b' ? r.bottom : r.top) - s.top; };
@@ -183,16 +195,43 @@
           .fromTo(mike, { y: () => far.y }, { y: () => near.y, duration: 54, ease: 'sine.inOut' }, 6)
           .fromTo(mike, { scale: () => far.scale }, { scale: () => near.scale, duration: 54, ease: 'sine.inOut' }, 22)
           .to(glyphs, { y: (i) => -60 - (i % 3) * 90, duration: 50, ease: 'sine.in', stagger: 1.5 }, 14)
-          .to([row.children], { autoAlpha: 0, duration: 12, stagger: 2 }, 42)
-          .fromTo(leadWords, veil, { ...clear, duration: 9, stagger: 26 / leadWords.length, ease: 'power2.out' }, 1)
-          .fromTo(secondWords, veil, { ...clear, duration: 9, stagger: 14 / secondWords.length, ease: 'power2.out' }, 36)
-          .fromTo(heroBox, { autoAlpha: 0, scale: 0.72, rotation: -7, x: -110 }, { autoAlpha: 1, scale: 1, rotation: 0, x: 0, duration: 17, ease: 'back.out(1.5)' }, 50)
-          .fromTo(boxHead, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 8, ease: 'power2.out' }, 62)
-          .fromTo(boxText, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 10, ease: 'power2.out' }, 67)
-          .fromTo(mark, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: () => -over, duration: 10, ease: 'power2.out' }, 74)
           .to({}, { duration: 12 }, 88);
-        build();
-        ScrollTrigger.addEventListener('refreshInit', () => { paintSky(); measure(); });
+        const tl = build();
+        // the camera follows the scroll; the words keep their own time. Each part plays through when it is reached, and
+        // back when it is passed again, so wherever the scroll stops nothing is ever left half drawn
+        const say = (w) => gsap.timeline({ paused: true }).fromTo(w, veil, { ...clear, duration: 0.7, ease: 'power2.out', stagger: 0.02 });
+        const cues = [
+          [1.5, say(leadWords)],
+          [32, say(secondWords)],
+          [46, gsap.timeline({ paused: true })
+            .fromTo(heroBox, { autoAlpha: 0, scale: 0.8, rotation: -6, x: -110 }, { autoAlpha: 1, scale: 1, rotation: 0, x: 0, duration: 0.85, ease: 'back.out(1.4)' })
+            .fromTo([boxHead, boxText], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.14 }, 0.3)],
+          [68, gsap.timeline({ paused: true }).fromTo(mark, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: 'power3.out' })],
+        ];
+        let rowOn = true;
+        const cue = (at) => {
+          const t = tl.time();
+          for (const [when, part] of cues) {
+            const on = t >= when;
+            if (at === 'now') part.pause().progress(on ? 1 : 0);
+            else if (on !== part.on) part.timeScale(on ? 1 : 1.9)[on ? 'play' : 'reverse']();
+            part.on = on;
+          }
+          // the buttons leave before they would run under the header
+          const show = row.getBoundingClientRect().top > 74;
+          if (show !== rowOn || at === 'now') { rowOn = show; gsap.to(row, { autoAlpha: show ? 1 : 0, duration: at === 'now' ? 0 : 0.3, overwrite: true }); }
+        };
+        gsap.set(mark, { y: () => -over });
+        tl.eventCallback('onUpdate', () => cue()); cue('now');
+        rewind = () => { const st = tl.scrollTrigger, tw = st.getTween && st.getTween(); if (tw) tw.progress(1); tl.progress(st.progress); cue('now'); };
+        // the opening frame again, for the end of the page
+        dress = (stage) => {
+          const q = (sel) => $$(sel, stage);
+          gsap.set(q('.hero-scene'), { y: 0 }); gsap.set(q('.hero-land'), { x: 0, y: landFrom }); gsap.set(q('.hero-mike'), { x: 0, ...far });
+          gsap.set(q('.glyph'), { x: 0, y: 0 }); gsap.set(q('.hero-row'), { autoAlpha: 1 }); gsap.set(q('.hero-row > *'), { autoAlpha: 1, y: 0 });
+          gsap.set(q('.hero-copy .w, .hero-box, .hero-mark, .hero-sun'), { autoAlpha: 0 });
+        };
+        ScrollTrigger.addEventListener('refreshInit', () => { paintSky(); measure(); gsap.set(mark, { y: -over }); });
         const rest = () => { if (scrollY < 4) { gsap.set(land, { y: landFrom }); gsap.set(mike, far); } };
         rest(); ScrollTrigger.addEventListener('refresh', rest);
         // and as the white sheet is drawn up, he leans back a little from it
@@ -224,7 +263,7 @@
           lx(px * -7); mx(px * -17);
           gx.forEach((g, i) => g(px * (34 + i * 14)));
         });
-        hero.addEventListener('pointerleave', () => gsap.to(sun, { autoAlpha: 0, duration: 0.8 }));
+        hero.addEventListener('pointerleave', () => { gsap.to(sun, { autoAlpha: 0, duration: 0.8 }); lx(0); mx(0); gx.forEach((g) => g(0)); });
       }
     }
     let fitting;
@@ -233,284 +272,31 @@
     ready.then(refit);
   }
 
-  /* ============================================================
-     the magazine. Its position is one number: 0 is the closed
-     cover, 1 the first spread, 2 the second; anything between is
-     a page in the air. On a wide screen with a mouse the scroll
-     owns that number; elsewhere a drag, a tap or a key does.
-     ============================================================ */
-  class Magazine {
-    constructor(el, { stage, index }) {
-      this.el = el; this.stage = stage; this.index = index;
-      this.articles = $$('.pg', el);
-      this.title = el.dataset.title;
-      this.masthead = $('.title', stage);                 // closed, the cover carries the title; it passes to the page as the book opens
-      this.names = this.articles.map((a) => a.dataset.name);
-      this.pos = 0; this.peek = 0; this.leaves = new Map();
-      this.build();
-      let t;
-      addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => this.refit(), 180); });
+  /* ---- the four magazines (js/magazine.js) ---- */
+  if (motion && window.Magazine) {
+    root.classList.add('has-mz');
+    for (const section of $$('.mz')) {
+      $('.mz-book', section).classList.add('is-bound');
+      mags.push(new Magazine(section, { scrollTo: scrollToY, blocked: () => root.classList.contains('menu-open') || !$('#box').hidden }));
     }
-
-    /* ---- binding ---- */
-    get single() { return innerWidth < 900; }
-    build() {
-      const el = this.el;
-      this.mode = this.single ? 'single' : 'spread';
-      el.replaceChildren();
-      el.classList.add('is-bound');
-      el.classList.toggle('is-single', this.single);
-      this.leaves.clear();
-      const book = this.book = document.createElement('div'); book.className = 'mag-book';
-      const half = (s) => { const h = document.createElement('div'); h.className = 'half ' + s; h.cast = document.createElement('div'); h.cast.className = 'cast'; book.append(h); return h; };
-      this.L = half('l'); this.R = half('r');
-      const face = (parts, side, cls = '') => {
-        const f = document.createElement('div'); f.className = `face at-${side} ${cls}`;
-        f.append(...parts); return f;
-      };
-      const folio = (n) => { const p = document.createElement('p'); p.className = 'folio'; p.textContent = n; return p; };
-      const take = (a) => [a.pic || (a.pic = $('.pg-pic', a)), a.txt || (a.txt = $('.pg-txt', a))];
-      this.spreads = []; this.at = [];
-      if (this.single) {
-        this.spreads.push({ l: null, r: null });            // no cover on a phone: the first page is the first thing seen
-        this.articles.forEach((a, i) => { const [pic, txt] = take(a); this.at.push(i + 1); this.spreads.push({ l: null, r: face([pic, txt, folio(i + 1)], 'r', a.classList.contains('pg-feature') ? '' : 'is-pair') }); });
-      } else {
-        const cover = document.createElement('div'); cover.className = 'face at-r cover'; cover.setAttribute('aria-hidden', 'true');
-        cover.innerHTML = `<b>${this.title.replace(' ', '<br>')}</b><span>Mike Whyle</span>`;
-        this.spreads.push({ l: null, r: cover });
-        let n = 1, left = null;
-        this.articles.forEach((a) => {
-          const [pic, txt] = take(a);
-          if (a.classList.contains('pg-feature')) { this.at.push(this.spreads.length); this.spreads.push({ l: face([pic], 'l'), r: face([txt, folio(n + 1)], 'r', 'is-wide' + ($('.pg-copy', txt).textContent.length < 260 ? ' is-brief' : '')) }); n += 2; return; }
-          const f = face([pic, txt, folio(n)], left ? 'r' : 'l', 'is-pair'); n += 1;
-          if (!left) { left = f; this.at.push(this.spreads.length); } else { this.at.push(this.spreads.length); this.spreads.push({ l: left, r: f }); left = null; }
-        });
-      }
-      for (const s of this.spreads) { s.l && this.L.append(s.l); s.r && this.R.append(s.r); }
-      this.L.append(this.L.cast); this.R.append(this.R.cast);
-      this.last = this.spreads.length - 1;
-      el.append(book);
-      this.pos = this.single ? 1 : clamp(this.pos, 0, this.last);
-      this.size();
-      this.render();
-    }
-    size() {
-      const el = this.stage, foot = $('.mag-foot', el), page = innerWidth - 2 * parseFloat(getComputedStyle($('#results .wrap')).paddingLeft);
-      if (this.single) {
-        const w = page;
-        el.style.setProperty('--mw', `${w}px`);
-        el.style.setProperty('--pic-h', `${Math.round(Math.max(w * 0.43, 204))}px`);
-        // every page is as tall as the fullest one, so nothing below it jumps
-        let h = 0;
-        for (const { r } of this.spreads) if (r) { r.style.cssText = 'position:relative;inset:auto;height:auto'; h = Math.max(h, r.offsetHeight); r.style.cssText = ''; }
-        el.style.setProperty('--mh', `${Math.ceil(h)}px`);
-      } else {
-        const cs = getComputedStyle(this.stage);
-        const room = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2 * parseFloat(cs.rowGap) - $('.mag-head', this.stage).offsetHeight - (foot.offsetHeight ? foot.offsetHeight + parseFloat(cs.rowGap) : 0) - (this.index ? this.index.offsetHeight : 0);
-        const wide = page;
-        let h = clamp(room, 400, 800), w = wide / h < 2.3 ? wide : h * 2.1;
-        // a page must hold its words: widen or heighten until the fullest one fits
-        el.style.setProperty('--mw', `${Math.round(w)}px`); el.style.setProperty('--mh', `${Math.round(h)}px`);
-        for (let i = 0; i < 10 && this.overfull(); i++) {
-          if (w < wide) w = Math.min(wide, w * 1.05); else h *= 1.04;
-          el.style.setProperty('--mw', `${Math.round(w)}px`); el.style.setProperty('--mh', `${Math.round(h)}px`);
-        }
-      }
-      this.leaves.clear();
-      $$('.leaf', this.book).forEach((l) => l.remove());
-      this.w = this.R.offsetWidth; this.h = this.R.offsetHeight;
-    }
-    overfull() { return $$('.pg-txt', this.el).some((t) => t.scrollHeight > t.clientHeight + 1 || t.offsetTop + t.offsetHeight > t.parentElement.clientHeight + 1); }
-    refit() {
-      if ((this.single ? 'single' : 'spread') !== this.mode) this.build(); else { this.size(); this.render(); }
-      if (motion) ScrollTrigger.refresh();
-    }
-
-    /* ---- one leaf: the same two faces, copied into strips hinged to each other ---- */
-    leaf(k) {
-      if (this.leaves.has(k)) return this.leaves.get(k);
-      const N = this.single ? 12 : 18, px = window.devicePixelRatio || 1;
-      // strips begin and end on whole device pixels, and lap over each other, or the page beneath shows through the joins
-      const sw = Math.ceil((this.w / N) * px) / px, lap = 1.5, left = (i) => i * sw, wide = (i) => (i < N - 1 ? sw : this.w - left(N - 1));
-      const el = document.createElement('div'); el.className = 'leaf'; el.setAttribute('aria-hidden', 'true'); el.inert = true;
-      const front = this.spreads[k].r, back = this.spreads[k + 1].l;
-      const strips = [];
-      let host = el;
-      for (let i = 0; i < N; i++) {
-        const s = document.createElement('div'); s.className = 'strip';
-        s.style.width = `${wide(i)}px`; if (i) s.style.left = `${sw}px`;
-        const side = (cls, src, x) => {
-          const d = document.createElement('div'); d.className = cls;
-          const c = src ? src.cloneNode(true) : document.createElement('div');
-          if (!src) { c.className = 'face'; c.style.background = 'linear-gradient(90deg,#dfe9f4,#f6f9fc 40%)'; }
-          c.classList.remove('is-on'); c.style.width = `${this.w}px`; c.style.left = `${x}px`;
-          $$('[id]', c).forEach((n) => n.removeAttribute('id'));
-          const sh = document.createElement('div'); sh.className = 'shade';
-          d.append(c, sh); s.append(d); return sh;
-        };
-        const f = side('sf', front, -left(i)), b = side('sb', back, -(this.w - left(i) - wide(i)));
-        if (i < N - 1) s.children[0].style.right = `${-lap}px`;
-        if (i) s.children[1].style.left = `${-lap}px`;
-        strips.push({ s, f, b }); host.append(s); host = s;
-      }
-      this.book.append(el);
-      const leaf = { el, strips };
-      this.leaves.set(k, leaf);
-      return leaf;
-    }
-
-    /* ---- drawing a moment ---- */
-    render() {
-      const p = clamp(this.pos + this.peek, this.single ? 1 : 0, this.last);
-      let k = Math.floor(p), t = p - k;
-      if (t < 0.0015) t = 0; else if (t > 0.9985) { k += 1; t = 0; }
-      const on = new Set();
-      if (!t) { on.add(this.spreads[k].l); on.add(this.spreads[k].r); } else { on.add(this.spreads[k].l); on.add(this.spreads[k + 1].r); }
-      for (const s of this.spreads) for (const f of [s.l, s.r]) if (f) f.classList.toggle('is-on', on.has(f));
-      if (!t && !this.woken && [...on].some((f) => f && $('.pg-notes', f))) { this.woken = true; this.el.classList.add('is-woken'); }
-      for (const [i, leaf] of this.leaves) if (i !== k || !t) leaf.el.classList.remove('is-on');
-      if (t) {
-        const { el, strips } = this.leaf(k);
-        el.classList.add('is-on');
-        // the free edge leads and the spine follows, so the sheet curls over as a hand would take it
-        const N = strips.length, lead = 0.42;
-        const angle = (x) => { const u = clamp(t * (1 + lead) - lead * (1 - x), 0, 1); return -180 * (u * u * (3 - 2 * u)); };
-        const dark = (x) => Math.sin((-angle(clamp(x, 0, 1)) * Math.PI) / 180);
-        const tone = (way, from, to) => `linear-gradient(${way}, rgba(0,29,58,${from.toFixed(3)}), rgba(0,29,58,${to.toFixed(3)}))`;
-        let before = 0;
-        strips.forEach(({ s, f, b }, i) => {
-          const a = angle(i / (N - 1));
-          s.style.transform = `rotateY(${(a - before).toFixed(3)}deg)`;
-          before = a;
-          // each strip shades from its own hinge to the next, so the light runs smoothly round the bend
-          const d0 = dark((i - 0.5) / (N - 1)), d1 = dark((i + 0.5) / (N - 1));
-          f.style.background = tone('90deg', d0 * 0.4, d1 * 0.4);
-          b.style.background = tone('270deg', d0 * 0.28, d1 * 0.28);
-        });
-      }
-      const lift = Math.sin(Math.PI * t);
-      this.R.cast.style.opacity = (lift * (t < 0.5 ? 1 : 0.75)).toFixed(3);
-      this.L.cast.style.opacity = (this.spreads[k].l && t > 0.3 ? lift * 0.9 : 0).toFixed(3);
-      // closed, the cover sits in the middle; as it opens the book makes room for its other half
-      if (!this.single) { const o = clamp(p, 0, 1); this.masthead.style.opacity = smooth(0.45, 0.95, o).toFixed(3); this.book.style.transform = `translateX(${(-25 * (1 - o * o * (3 - 2 * o))).toFixed(3)}%)`; }
-      this.mark(Math.round(clamp(this.pos, 1, this.last)));
-    }
-    mark(s) {
-      if (s === this.here) return;
-      this.here = s;
-      if (this.index) $$('button', this.index).forEach((b, i) => {
-        const now = this.at[i] === s;
-        now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
-        if (now && this.single && this.index.scrollWidth > this.index.clientWidth) this.index.scrollTo({ left: b.offsetLeft - 24, behavior: 'smooth' });
-      });
-      $$('.mag-prev', this.stage).forEach((b) => { b.disabled = s <= 1; });
-      $$('.mag-next', this.stage).forEach((b) => { b.disabled = s >= this.last; });
-      $('.mag-count', this.stage).textContent = `${this.at.indexOf(s) + 1} of ${this.names.length}`;
-      this.el.classList.toggle('is-last', s >= this.last);
-      // cut the next leaves while nothing is moving, so a turn never waits for them
-      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
-      for (const k of [s, s - 1]) if (k >= (this.single ? 1 : 0) && k < this.last) idle(() => this.w && this.leaf(k));
-    }
-
-    /* ---- moving ---- */
-    to(s, quick) {
-      s = clamp(s, 1, this.last);
-      if (this.seekTo) { this.seekTo(s); return; }
-      const far = Math.abs(s - this.pos);
-      gsap.to(this, { pos: s, duration: quick ? 0.5 : clamp(0.55 + far * 0.5, 0.6, 1.7), ease: quick ? 'power2.out' : 'power2.inOut', overwrite: true, onUpdate: () => this.render() });
-    }
-    go(d) { this.to(Math.round(clamp(this.pos, 1, this.last)) + d); }
-    listen() {
-      const { el, stage, index } = this;
-      if (index) index.replaceChildren(...this.names.map((n, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => this.to(this.at[i])); li.append(b); return li; }));
-      const prev = $('.mag-head .mag-prev', stage), next = $('.mag-head .mag-next', stage);
-      $$('.mag-prev', stage).forEach((b) => b.addEventListener('click', () => this.go(-1)));
-      $$('.mag-next', stage).forEach((b) => b.addEventListener('click', () => this.go(1)));
-      // the corner lifts when the pointer comes near it
-      const lift = (v) => gsap.to(this, { peek: v, duration: 0.5, ease: 'power3.out', overwrite: 'auto', onUpdate: () => this.render() });
-      if (fine) {
-        next.addEventListener('pointerenter', () => this.pos < this.last && lift(0.13)); next.addEventListener('pointerleave', () => lift(0));
-        prev.addEventListener('pointerenter', () => this.pos > 1 && lift(-0.13)); prev.addEventListener('pointerleave', () => lift(0));
-        next.addEventListener('click', () => lift(0)); prev.addEventListener('click', () => lift(0));
-      }
-      addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        if (/INPUT|TEXTAREA|VIDEO/.test(document.activeElement.tagName) || root.classList.contains('menu-open') || !$('#box').hidden) return;
-        const r = el.getBoundingClientRect();
-        if (r.top > innerHeight * 0.6 || r.bottom < innerHeight * 0.4) return;
-        e.preventDefault(); this.go(e.key === 'ArrowRight' ? 1 : -1);
-      });
-      // take a page and pull it
-      let grab = null;
-      el.addEventListener('pointerdown', (e) => { if (e.button) return; grab = { x: e.clientX, y: e.clientY, from: this.pos, id: e.pointerId, moved: false, t: performance.now() }; });
-      el.addEventListener('pointermove', (e) => {
-        if (!grab || e.pointerId !== grab.id) return;
-        const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
-        if (!grab.moved) {
-          if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy)) return;
-          grab.moved = true; el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); gsap.killTweensOf(this);
-        }
-        const base = Math.round(grab.from), want = clamp(grab.from - dx / (this.w * (this.single ? 1.05 : 1.7)), Math.max(1, base - 1), Math.min(this.last, base + 1));
-        if (this.seekTo) this.seekTo(want, true); else { this.pos = want; this.render(); }
-      });
-      const drop = (e) => {
-        if (!grab || e.pointerId !== grab.id) return;
-        const g = grab; grab = null; el.classList.remove('is-drag');
-        if (!g.moved) return;
-        el.addEventListener('click', (c) => { c.preventDefault(); c.stopPropagation(); }, { capture: true, once: true });
-        setTimeout(() => el.dispatchEvent(new Event('mag-settled')), 0);
-        const dx = e.clientX - g.x, brisk = Math.abs(dx) / (performance.now() - g.t) > 0.35;
-        const base = Math.round(g.from);
-        this.to(Math.abs(this.pos - base) > 0.3 || brisk ? base - Math.sign(dx) : base, true);
-      };
-      el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
-      el.addEventListener('dragstart', (e) => e.preventDefault());
-    }
-
-    /* ---- the scroll turns the pages ---- */
-    pin() {
-      const STEP = 0.72, REST = 0.2;                      // screens of scroll per page; the part of each step a spread lies flat
-      const OPEN = 0.62, EARLY = 0.1;                     // the cover is seen whole, then opens, before the first page is turned
-      const turns = this.last - 1, tail = 0.3, span = OPEN + turns + tail;
-      let st, opening = 0, turned = 0;
-      const sync = () => { this.pos = opening + turned; this.render(); };
-      const lid = (s) => { opening = s.progress; sync(); };
-      ScrollTrigger.create({ trigger: this.stage, start: `top ${EARLY * 100}%`, end: () => '+=' + Math.round(innerHeight * (EARLY + STEP * (OPEN - 0.06))), onUpdate: lid, onRefresh: lid });
-      const read = (s) => { const q = Math.max(0, s.progress * span - OPEN), i = Math.min(turns, Math.floor(q)); turned = i >= turns ? turns : i + clamp((q - i - REST) / (1 - 2 * REST), 0, 1); sync(); };
-      st = ScrollTrigger.create({ trigger: this.stage, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * STEP * span), invalidateOnRefresh: true, onUpdate: read, onRefresh: read });
-      const where = (pos) => { const v = clamp(pos - 1, 0, turns), i = Math.min(turns - 1, Math.floor(v)), f = v - i; const q = f === 0 ? i + 0.04 : f === 1 ? i + 1.04 : i + REST + f * (1 - 2 * REST); return st.start + ((st.end - st.start) * (OPEN + q)) / span; };
-      const travel = (y, now, far, time) => {
-        if (lenis) lenis.scrollTo(y, now ? { immediate: true } : { duration: time || clamp(0.7 + far * 0.45, 0.7, 2), easing: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) });
-        else scrollTo({ top: y, behavior: now ? 'auto' : 'smooth' });
-      };
-      this.seekTo = (pos, now, time) => travel(where(pos), now, Math.abs(pos - this.pos), time);
-      // never leave a page standing in the air: when the scroll stops, it falls the way it was going
-      let idle, dir = 1, was = scrollY;
-      addEventListener('scroll', () => {
-        if (scrollY !== was) dir = scrollY > was ? 1 : -1; was = scrollY;
-        clearTimeout(idle);
-        idle = setTimeout(() => {
-          if (!st.isActive || this.el.classList.contains('is-drag')) return;
-          if (opening > 0.04 && opening < 0.97) { dir > 0 ? this.seekTo(1) : travel(st.start - innerHeight * EARLY, false, 1); return; }
-          const t = turned - Math.floor(turned);
-          if (t < 0.001) return;
-          this.seekTo(1 + Math.floor(turned) + ((dir > 0 ? t > 0.22 : t > 0.78) ? 1 : 0));
-        }, 170);
-      }, { passive: true });
-    }
-  }
-
-  const codeMag = $('#code-mag');
-  if (codeMag && motion) {
-    root.classList.add('has-mag');
-    const mag = new Magazine(codeMag, { stage: $('#code-stage'), index: $('#code-index') });
-    mag.listen(); mag.here = 0;
-    mag.size(); mag.render();
-    if (fine && innerWidth >= 900 && $('#code-stage').offsetHeight <= innerHeight + 2) mag.pin();   // only when the whole book fits on the screen
-    else if (!mag.single) ScrollTrigger.create({ trigger: codeMag, start: 'center 66%', once: true, onEnter: () => mag.to(1) });
-    window.__mag = mag;
-    ready.then(() => { mag.size(); mag.render(); });
-    document.fonts && document.fonts.ready.then(() => { mag.size(); mag.render(); });
+    let asked = false, still, was = scrollY, dir = 1;
+    const read = () => { asked = false; for (const m of mags) m.sync(); };
+    addEventListener('scroll', () => {
+      if (scrollY !== was) { dir = scrollY > was ? 1 : -1; was = scrollY; }
+      if (!asked) { asked = true; requestAnimationFrame(read); }
+      clearTimeout(still); still = setTimeout(() => { for (const m of mags) m.rest(dir); }, 150);
+    }, { passive: true });
+    // a phone's address bar coming and going changes the height; that alone is no reason to bind the books again
+    let wide = innerWidth, high = innerHeight, t;
+    addEventListener('resize', () => {
+      if (innerWidth === wide && (!fine || innerHeight === high)) return;
+      wide = innerWidth; high = innerHeight;
+      clearTimeout(t); t = setTimeout(() => { for (const m of mags) m.bind(); ScrollTrigger.refresh(); }, 160);
+    });
+    const refit = () => { for (const m of mags) m.size(); ScrollTrigger.refresh(); };
+    document.fonts && document.fonts.ready.then(refit);
+    ready.then(refit);
+    window.__mags = mags;
   }
 
   /* ---- marquees: the publications and the clients run with the scroll ---- */
@@ -559,7 +345,7 @@
       if (tag) {
         const t = tag.getBoundingClientRect();
         tag.style.setProperty('--fx', `${clamp((e.clientX - t.left) * 0.45, -220, 40).toFixed(0)}px`);
-        tag.style.setProperty('--fy', `${clamp((e.clientY - t.top) * 0.45, -20, 200).toFixed(0)}px`);
+        tag.style.setProperty('--fy', `${clamp((e.clientY - t.top) * 0.2, -14, 12).toFixed(0)}px`);
       }
     });
     card.addEventListener('pointerleave', () => {
@@ -591,58 +377,6 @@
     card.replaceWith(seat); seat.append(card);
     deal(card, seat, i); tiltable(card);
   });
-
-  /* ---- the writing: two columns of cards, reshuffled by the filters ---- */
-  const grid = $('#work-grid');
-  const items = $$('.w-item', grid);
-  let shown = items.slice();
-  let cols = [];
-  const wide = () => innerWidth > 820;
-  const place = (list) => {
-    cols.forEach((c) => c.replaceChildren());
-    for (const item of list) {
-      const col = cols.reduce((a, b) => (a.offsetHeight <= b.offsetHeight ? a : b));
-      col.appendChild(item);
-    }
-  };
-  const build = () => {
-    const n = wide() ? 2 : 1;
-    if (cols.length === n) return;
-    grid.replaceChildren();
-    grid.classList.add('is-built');
-    cols = Array.from({ length: n }, () => { const d = document.createElement('div'); d.className = 'w-col'; grid.appendChild(d); return d; });
-    place(shown);
-    if (motion) ScrollTrigger.refresh();
-  };
-  window.__showAll = () => { const all = $('.filters button[data-filter="all"]'); if (all && all.getAttribute('aria-pressed') !== 'true') all.click(); };
-  if (grid) {
-    build();
-    items.forEach((item, i) => { const card = $('.w-card', item); deal(card, item, i); tiltable(card); });
-    let resizing;
-    addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(build, 200); });
-    document.fonts && document.fonts.ready.then(() => { place(shown); if (motion) ScrollTrigger.refresh(); });
-  }
-
-  /* ---- the design boards: every one a card, three columns abreast ---- */
-  const dGrid = $('#design-grid');
-  if (dGrid) {
-    const boards = $$('.d-item', dGrid);
-    let dCols = [];
-    const count = () => (innerWidth > 1000 ? 3 : 2);
-    const lay = () => {
-      const n = count();
-      if (dCols.length === n) return;
-      dGrid.replaceChildren();
-      dGrid.classList.add('is-built');
-      dCols = Array.from({ length: n }, () => { const d = document.createElement('div'); d.className = 'd-col'; dGrid.appendChild(d); return d; });
-      for (const item of boards) dCols.reduce((a, b) => (a.offsetHeight <= b.offsetHeight ? a : b)).appendChild(item);
-      if (motion) ScrollTrigger.refresh();
-    };
-    lay();
-    boards.forEach((item, i) => { const card = $('.d-card', item); deal(card, item, i); tiltable(card, 0.8); });
-    let relay;
-    addEventListener('resize', () => { clearTimeout(relay); relay = setTimeout(lay, 200); });
-  }
 
   /* ---- the viewer: a board or a film opens where you are ---- */
   const box = $('#box'), viewer = $('#box-stage');
@@ -685,35 +419,11 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   }
 
-  const filters = $$('.filters button');
-  filters.forEach((btn) => btn.addEventListener('click', () => {
-    const group = btn.dataset.filter;
-    filters.forEach((b) => b.setAttribute('aria-pressed', b === btn));
-    const next = items.filter((item) => group === 'all' || item.dataset.group === group);
-    const before = new Map(shown.map((item) => [item, item.getBoundingClientRect()]));
-    shown = next;
-    place(shown);
-    if (!motion) return;
-    // measure and refresh with every card at rest, then let them travel
-    gsap.killTweensOf(items);
-    gsap.set(items, { x: 0, y: 0, rotation: 0, autoAlpha: 1 });
-    const after = new Map(shown.map((item) => [item, item.getBoundingClientRect()]));
-    ScrollTrigger.refresh();
-    shown.forEach((item, i) => {
-      const was = before.get(item), now = after.get(item);
-      if (was) {
-        gsap.fromTo(item, { x: was.left - now.left, y: was.top - now.top }, { x: 0, y: 0, duration: 0.9, ease: 'power4.out', overwrite: true });
-      } else {
-        gsap.fromTo(item, { y: 90, rotation: i % 2 ? 6 : -6, autoAlpha: 0 }, { y: 0, rotation: 0, autoAlpha: 1, duration: 0.8, ease: 'power4.out', delay: 0.05 * i, overwrite: true });
-      }
-    });
-  }));
-
   /* ---- columns drift against each other, and lean into the scroll ---- */
   if (motion) {
-    const drifting = [...$$('.t-col'), ...$$('.w-col'), ...$$('.d-col')];
+    const drifting = $$('.t-col');
     drifting.forEach((col, i) => {
-      if (i % 2 === 0 || !wide()) return;
+      if (i % 2 === 0 || innerWidth <= 820) return;
       gsap.to(col, { y: -90, ease: 'none', scrollTrigger: { trigger: col.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
     });
     const setters = drifting.map((col) => gsap.quickSetter(col, 'skewY', 'deg'));
@@ -742,7 +452,7 @@
         cur.classList.toggle('on-night', !!el.closest('[data-tone]'));
       }
     };
-    addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; x(px); y(py); name(e.target); }, { passive: true });
+    addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; x(px); y(py); cur.classList.toggle('is-left', px > innerWidth - 110); cur.classList.toggle('is-up', py > innerHeight - 150); name(e.target); }, { passive: true });
     addEventListener('scroll', () => { if (asked || px < 0) return; asked = true; requestAnimationFrame(() => { asked = false; name(document.elementFromPoint(px, py)); }); }, { passive: true });
     document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
   }
@@ -809,37 +519,26 @@
     cur && cur.classList.remove('is-on', 'is-play');
   });
 
-  /* ---- the film loops: every one starts loading as soon as the page opens ---- */
-  const loops = $$('.film video[data-loop]');
+  /* ---- the film loops: every one starts loading as soon as the page opens. Which one plays is the magazine's business ---- */
+  const loops = $$('.sp-film video[data-loop]');
   if (loops.length) {
     const dir = small ? 'video/loops-m/' : 'video/loops/';
-    const seen = new Set();
-    const start = (v) => { if (!calm && seen.has(v)) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
     loops.forEach((v) => {
       let tried = false;
-      // a loop that fails is fetched once more; if it fails again its poster stays, which is a still from the film
+      v.addEventListener('playing', () => v.classList.add('is-live'));
+      // a loop that fails is fetched once more; if it fails again its still stays, which is a frame of the film
       v.addEventListener('error', () => {
         if (tried) return;
         tried = true;
-        setTimeout(() => { v.src = dir + v.dataset.loop + '.mp4?retry=' + Date.now(); v.load(); start(v); }, 1500);
+        setTimeout(() => { v.src = dir + v.dataset.loop + '.mp4?retry=' + Date.now(); v.load(); }, 1500);
       });
+      v.addEventListener('canplay', () => { for (const m of mags) if (m.section.contains(v) && m.near && !m.jump) m.wake(Math.round(m.pos)); });
     });
     ready.then(() => {
-      loops.forEach((v) => { v.src = dir + v.dataset.loop + '.mp4'; v.load(); });
-      if ('IntersectionObserver' in window) {
-        // loading is upfront; playing is only for the films in view, to spare the battery
-        const watch = new IntersectionObserver((entries) => {
-          for (const { target: v, isIntersecting } of entries) {
-            if (isIntersecting) { seen.add(v); start(v); } else { seen.delete(v); if (!v.paused) v.pause(); }
-          }
-        }, { threshold: 0.2 });
-        loops.forEach((v) => watch.observe(v));
-      } else {
-        loops.forEach((v) => { seen.add(v); start(v); });
-      }
+      if (!calm) loops.forEach((v) => { v.src = dir + v.dataset.loop + '.mp4'; v.load(); });
       // then the full-size design boards, so the viewer opens them at once
       const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
-      later(() => $$('.d-card[data-box], .d-open[data-box]').forEach((a) => { const im = new Image(); im.decoding = 'async'; im.src = a.href; }));
+      later(() => $$('.sp a[data-box]').forEach((a) => { const im = new Image(); im.decoding = 'async'; im.src = a.href; }));
     });
   }
 
@@ -851,21 +550,6 @@
       .to('.goodbye-mike', { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1.6, ease: 'power3.out' })
       .to('.goodbye-mark', { autoAlpha: 1, y: 0, rotation: 0, duration: 0.9, ease: 'power3.out' }, 0.7) }));
     gsap.fromTo('#reel', { scale: 0.82, autoAlpha: 0.2 }, { scale: 1, autoAlpha: 1, ease: 'power2.out', scrollTrigger: { trigger: '#showreel', start: 'top 92%', end: 'top 30%', scrub: 0.5 } });
-
-    const rail = $('#film-rail'), stage = $('.rail-stage'), track = $('#film-track'), progress = $('#film-progress');
-    if (rail && fine && innerWidth > 900) {
-      rail.classList.add('is-pinned');
-      const distance = () => Math.max(0, track.scrollWidth - innerWidth);
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: stage, pin: true, scrub: 0.7, start: 'top top', end: () => '+=' + distance(), invalidateOnRefresh: true,
-          onUpdate: (self) => { progress.style.transform = `scaleX(${self.progress.toFixed(4)})`; },
-        },
-      });
-      tl.to(track, { x: () => -distance(), ease: 'none' }, 0)
-        .fromTo($$('.film video'), { xPercent: -4.5 }, { xPercent: 4.5, ease: 'none' }, 0);
-    }
-
   }
 
   /* ---- the header takes the tone of whatever is under it ---- */
@@ -888,13 +572,62 @@
   if (menu) {
     const set = (open) => { root.classList.toggle('menu-open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; if (lenis) open ? lenis.stop() : lenis.start(); };
     menu.addEventListener('click', () => set(!root.classList.contains('menu-open')));
-    $$('#top-nav a').forEach((a) => a.addEventListener('click', () => set(false)));
+    $$('#top-nav a, .top-contact').forEach((a) => a.addEventListener('click', () => set(false)));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); menu.focus(); } });
     addEventListener('resize', () => { if (innerWidth > 1180 && root.classList.contains('menu-open')) set(false); });
   }
 
+  /* ---- the page is a circle ----
+     After the last picture the night pales into the hero's own sky, and a copy
+     of the hero's first frame rises with it. Once that fills the screen the page
+     is at its beginning again, and nobody sees the join. It only turns one way:
+     the top of the page is still the top. */
+  if (motion && hero) {
+    const main = $('main');
+    const dawn = document.createElement('div'); dawn.className = 'dawn'; dawn.setAttribute('aria-hidden', 'true');
+    const again = document.createElement('div'); again.className = 'again'; again.id = 'again'; again.dataset.tone = 'sky'; again.setAttribute('aria-hidden', 'true'); again.inert = true;
+    const copy = () => {
+      const stage = $('.hero-stage', hero).cloneNode(true);
+      $$('[id]', stage).forEach((n) => n.removeAttribute('id'));
+      dress(stage); again.replaceChildren(stage);
+    };
+    ready.then(() => {
+      main.append(dawn, again); toned.push(again);
+      // after the buttons have arrived, so that the copy has them too
+      setTimeout(copy, 1700); copy(); ScrollTrigger.refresh();
+      ScrollTrigger.addEventListener('refresh', copy);
+    });
+    let hand = false, moved = 0, wait;
+    const past = () => (again.isConnected ? -again.getBoundingClientRect().top : -1);
+    const turnOver = () => {
+      const over = past();
+      if (over < 0) return;
+      const left = lenis ? Math.max(0, lenis.targetScroll - lenis.animatedScroll) : 0;
+      if (lenis) { lenis.scrollTo(over, { immediate: true, force: true }); if (left > 1) lenis.scrollTo(over + left, { lerp: 0.11 }); } else scrollTo(0, over);
+      ScrollTrigger.update(); rewind(); readTone(); onScroll();
+      if (location.hash) history.replaceState(null, '', location.pathname);
+    };
+    for (const k of ['wheel', 'keydown', 'touchmove']) addEventListener(k, () => { moved = performance.now(); }, { passive: true });
+    addEventListener('touchstart', () => { hand = true; }, { passive: true });
+    for (const k of ['touchend', 'touchcancel']) addEventListener(k, () => { hand = false; }, { passive: true });
+    addEventListener('scroll', () => {
+      clearTimeout(wait);
+      if (past() < 0) return;
+      const own = performance.now() - moved < 4000;
+      // the wheel goes straight over; a finger is waited for; a dragged scroll bar is left alone until it is let go
+      if (lenis && own && fine) requestAnimationFrame(turnOver);
+      else wait = setTimeout(() => { if (!hand && own) turnOver(); }, 120);
+    }, { passive: true });
+    addEventListener('pointermove', (e) => { if (!e.buttons && e.pointerType === 'mouse' && past() >= 0) turnOver(); }, { passive: true });
+    // End goes to the end of the page, and no further
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'End' || !again.isConnected || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      e.preventDefault(); scrollToY(dawn.getBoundingClientRect().top + scrollY - innerHeight);
+    });
+  }
+
   /* ---- the nav marks the section in view ---- */
-  const links = $$('.top-nav a[href^="#"]');
+  const links = $$('.top-nav a[href^="#"], .top-contact');
   if (links.length && 'IntersectionObserver' in window) {
     const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
     const places = $$('main > section[id]');
@@ -908,16 +641,13 @@
   }
 
   if (motion) {
-    // the films pin further up the page than the cards that come after them, so measure in page order
-    ScrollTrigger.sort();
     addEventListener('load', () => ScrollTrigger.refresh());
     document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
     ready.then(() => requestAnimationFrame(() => {
       ScrollTrigger.refresh();
       // arriving with an address like #writing: go there once everything is measured
       const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-      if (target && target.id === 'code' && window.__mag && window.__mag.seekTo) window.__mag.seekTo(1, true);
-      else if (target) lenis ? lenis.scrollTo(target, { offset: target.matches('.hero, .code') ? 0 : -56, immediate: true }) : target.scrollIntoView();
+      if (target) goTo(target, true);
     }));
   }
 })();

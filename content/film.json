@@ -1,0 +1,52 @@
+{
+  "_note": "Magazine 3. One film to a spread, in this order. 'key' names its loop (video/loops/ and, for small screens, video/loops-m/) and its still (images/mag/f-<key>.webp). 'pos' is where the picture holds if a screen has to trim it. Run python3 scripts/build-site.py after editing.",
+  "cover": {
+    "still": "f-nobody-wears-it-better",
+    "pos": "58% 30%"
+  },
+  "films": [
+    {
+      "key": "kalimba",
+      "name": "Kalimba",
+      "tag": "The Brandtech Group GenAI Film Competition",
+      "href": "projects/kalimba/"
+    },
+    {
+      "key": "wishfish",
+      "name": "Wish Fish",
+      "tag": "Short film",
+      "href": "projects/wishfish/"
+    },
+    {
+      "key": "mikey",
+      "name": "Mikey",
+      "tag": "Spec film",
+      "href": "projects/mikey/"
+    },
+    {
+      "key": "ramses",
+      "name": "Ramses",
+      "tag": "Runway 2026 Film Competition",
+      "href": "projects/ramses/"
+    },
+    {
+      "key": "mythopoeic",
+      "name": "Mythopoeic",
+      "tag": "Spec ad",
+      "href": "projects/mythopoeic/"
+    },
+    {
+      "key": "nobody-wears-it-better",
+      "name": "Nobody Wears It Better",
+      "tag": "Spec / Mikey",
+      "href": "projects/nobody-wears-it-better/"
+    },
+    {
+      "key": "vast-island",
+      "name": "Vast Island",
+      "tag": "Trailer",
+      "href": "https://www.youtube.com/watch?v=JgBicFpTIDM",
+      "go": "Watch"
+    }
+  ]
+}

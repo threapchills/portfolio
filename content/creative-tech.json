@@ -1,5 +1,5 @@
 {
-  "_note": "Creative Tech, after the two agents (those are written by hand in templates/home.html). One page each, in this order. 'name', 'text' and 'go' are Mike's. 'pos' is the picture's focal point. Run python3 scripts/build-site.py after editing.",
+  "_note": "Magazine 1, after its cover and the two agents (those are written by hand in templates/home.html). One spread each, in this order. 'name', 'text' and 'go' are Mike's. 'layout': page (two facing pages), set (a thing shown whole on its own ground), wide (a picture across the spine; 'r' is its width over its height). 'mpos' is the focal point on a phone; 'lettered' pictures are never trimmed there. Pictures are names in images/mag/. Run python3 scripts/build-site.py after editing.",
   "pages": [
     {
       "name": "SLUMBR",
@@ -7,10 +7,11 @@
       "text": "A free sleep meditation and white noise machine.",
       "go": "Drift off",
       "href": "https://slumbr.mikewhyle.com/",
-      "img": "images/creative-tech/slumbr.webp",
-      "w": 1240,
-      "h": 1369,
-      "pos": "50% 0%"
+      "layout": "set",
+      "ground": "slumbr-sky",
+      "thing": "slumbr-app",
+      "inset": "slumbr-dial",
+      "inset_kind": "disc"
     },
     {
       "name": "Afrikan Tarot",
@@ -18,10 +19,10 @@
       "text": "Three-card readings from the Tarot of Ancient Afrika.",
       "go": "Read your cards",
       "href": "https://tarot.mikewhyle.com/",
-      "img": "images/creative-tech/afrikan-tarot.webp",
-      "w": 1240,
-      "h": 547,
-      "pos": "47% 50%"
+      "layout": "set",
+      "flip": true,
+      "ground": "tarot-mat",
+      "thing": "tarot-cards"
     },
     {
       "name": "Seven Serpents",
@@ -29,10 +30,10 @@
       "text": "An epic dark fantasy hack-and-slash action RPG.",
       "go": "Watch the teaser",
       "href": "projects/seven-serpents/",
-      "img": "images/creative-tech/seven-serpents.webp",
-      "w": 1240,
-      "h": 824,
-      "pos": "42% 50%"
+      "layout": "wide",
+      "img": "seven-serpents",
+      "r": 1.5,
+      "mpos": "90% 50%"
     },
     {
       "name": "Kalymba",
@@ -40,10 +41,10 @@
       "text": "A kalimba from another planet.",
       "go": "Play",
       "href": "https://kalymba.mikewhyle.com/",
-      "img": "images/creative-tech/kalymba.webp",
-      "w": 900,
-      "h": 600,
-      "pos": "50% 50%"
+      "layout": "page",
+      "img": "kalymba",
+      "inset": "kalymba-panel",
+      "inset_kind": "framed"
     },
     {
       "name": "I Am Lightning",
@@ -51,10 +52,14 @@
       "text": "Epic AI MegaJam 2026.",
       "go": "Play",
       "href": "https://itch.io/jam/2026-epic-ai-megajam/rate/5368741",
-      "img": "images/creative-tech/i-am-lightning.webp",
-      "w": 704,
-      "h": 436,
-      "pos": "20% 0%"
+      "layout": "wide",
+      "flip": true,
+      "img": "i-am-lightning",
+      "r": 1.26,
+      "pos": "100% 50%",
+      "inset": "i-am-lightning-giants",
+      "inset_kind": "framed",
+      "lettered": true
     },
     {
       "name": "Magic Carpet Wizard",
@@ -62,10 +67,10 @@
       "text": "My first ever GitHub repo to earn stars and forks. I’m extremely proud of that!",
       "go": "Play",
       "href": "https://threapchills.github.io/MagicCarpetWizard/",
-      "img": "images/creative-tech/magic-carpet-wizard.webp",
-      "w": 1200,
-      "h": 780,
-      "pos": "47% 62%"
+      "layout": "wide",
+      "img": "magic-carpet-wizard",
+      "r": 1.6,
+      "mpos": "72% 50%"
     }
   ]
 }

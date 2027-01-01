@@ -18,7 +18,8 @@
   <link rel="preload" href="assets/fonts/cabin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fanwood-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=20270101a">
-  <noscript><style>html.is-loading .loader { display: none; } html.is-loading body { height: auto; overflow: visible; } .is-loading .top { opacity: 1; position: absolute; } .top-menu { display: none; } .mag-turn { display: none; }</style></noscript>
+  <link rel="stylesheet" href="css/magazine.css?v=20270101a">
+  <noscript><style>html.is-loading .loader { display: none; } html.is-loading body { height: auto; overflow: visible; } .is-loading .top { opacity: 1; position: absolute; } .top-menu { display: none; }</style></noscript>
 </head>
 <body class="home">
 
@@ -32,6 +33,7 @@
   <a class="skip" href="#code">Skip to the work</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Viewer" hidden><button class="box-close" id="box-close" type="button">Close</button><div class="box-stage" id="box-stage"></div></div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
   <div class="cur" id="cur" aria-hidden="true"><div class="cur-disc"><span></span></div></div>
 
   <header class="top on-sky" id="top">
@@ -122,16 +124,16 @@
                 <p>&ldquo;Mike&rsquo;s an excellent writer with a clear and knowledgeable passion for all things AI&hellip;</p>
                 <p>Mike&rsquo;s output is fantastic and increasingly wide-ranging - the quality is always great&hellip;<br>Moreover, he&rsquo;s a fast worker who is <mark class="hl">able to distill complex subject matter to simple outputs.</mark>&rdquo;</p>
               </blockquote>
-              <figcaption><strong>Tim Bowers</strong><span>Head of Education &amp; Enablement, Pencil</span></figcaption>
+              <figcaption><strong>Tim Bowers</strong><span>Head of Education &amp; Enablement,&nbsp;Pencil</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:0.9deg">
               <span class="t-cursor" style="--c:#5f7600;--d:-2.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Nic</b></span>
-              <blockquote><p>&ldquo;Mike&rsquo;s <mark class="hl">strategic thinking and content writing</mark> are top notch.&rdquo;</p></blockquote>
-              <figcaption><strong>Nic Latouf</strong><span>Serial Entrepreneur &amp; Founder, Lekker Network</span></figcaption>
+              <blockquote><p>&ldquo;Mike&rsquo;s <mark class="hl">strategic thinking and content writing</mark> are top&nbsp;notch.&rdquo;</p></blockquote>
+              <figcaption><strong>Nic Latouf</strong><span>Serial Entrepreneur &amp; Founder, Lekker&nbsp;Network</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:-1.3deg">
               <span class="t-cursor" style="--c:#00284d;--d:-4.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Elb&eacute;</b></span>
-              <blockquote><p>&ldquo;Mike&rsquo;s work was <mark class="hl">exceptionally insightful</mark> and his deliverables are always of excellent quality.&rdquo;</p></blockquote>
+              <blockquote><p>&ldquo;Mike&rsquo;s work was <mark class="hl">exceptionally insightful</mark> and his deliverables are always of excellent&nbsp;quality.&rdquo;</p></blockquote>
               <figcaption><strong>Elb&eacute; Smith</strong><span>CEO, TQ Group</span></figcaption>
             </figure>
           </div>
@@ -141,14 +143,14 @@
               <blockquote>
                 <p>&ldquo;You know Pencil better than anyone on the team. That knowledge shows in everything you write, and it&rsquo;s why support, CS and product bring their documentation gaps straight to you&hellip;</p>
                 <p>You found an ingenious way to solve [the challenge of keeping the help centre up to date]: you designed an AI pipeline that connects Slack, Intercom, Linear and Notion, with you reviewing every change&hellip;</p>
-                <p>You&rsquo;ve also <mark class="hl">grown from using AI tools well to building systems with them</mark>, and you keep a close eye on the industry. That combination is rare and great.&rdquo;</p>
+                <p>You&rsquo;ve also <mark class="hl">grown from using AI tools well to building systems with them</mark>, and you keep a close eye on the industry. That combination is rare and&nbsp;great.&rdquo;</p>
               </blockquote>
-              <figcaption><strong>Josefina Blattmann</strong><span>Head of Marketing, Pencil</span></figcaption>
+              <figcaption><strong>Josefina Blattmann</strong><span>Head of Marketing,&nbsp;Pencil</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:-0.7deg">
               <span class="t-cursor" style="--c:#004c93;--d:-1.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Bradley</b></span>
               <blockquote>
-                <p>&ldquo;Mike&hellip; the master of turning client ideas and content briefs into engaging stories, the champion of clever copy, and <mark class="hl">the guy who always found just the right word.</mark></p>
+                <p>&ldquo;Mike&hellip; the master of turning client ideas and content briefs into engaging stories, the champion of clever copy, and <mark class="hl">the guy who always found just the right&nbsp;word.</mark></p>
                 <p>Your talent for crafting magic with words has been an incredible asset to our team&hellip;&rdquo;</p>
               </blockquote>
               <figcaption><strong>Bradley Howland</strong><span>CEO &amp; Owner, Alkemi Collective</span></figcaption>
@@ -175,511 +177,205 @@
       </div>
     </section>
 
-    <!-- creative tech: a magazine. Each article is a page (the two agents take a
-         spread each); site.js binds them. Without it they are a plain list. -->
-    <section class="code" id="code" data-tone="night" aria-labelledby="code-title">
-      <div class="mag-stage" id="code-stage">
-        <div class="wrap mag-head">
-          <h2 class="title" id="code-title" data-rise>Creative Tech</h2>
-          <div class="mag-turn">
-            <button type="button" class="mag-prev" aria-label="Previous page"><span aria-hidden="true">&larr;</span></button>
-            <button type="button" class="mag-next" aria-label="Next page"><span aria-hidden="true">&rarr;</span></button>
+    <!-- the work: four magazines, one to a section. Each <article> is a spread, a picture
+         or two facing pages; js/magazine.js binds them so that they turn. Without it
+         they are stacked one under the other. -->
+    <section class="mz" id="code" data-tone="night" data-title="Creative tech" aria-labelledby="code-title">
+      <div class="mz-stage"><div class="mz-book">
+        <article class="sp sp-cover">
+          <div class="pic" style="--pos:60% 40%"><picture><source media="(max-width: 899px)" srcset="images/mag/creative-tech-cover-m.webp"><img src="images/mag/creative-tech-cover.webp" alt="" width="2400" height="1600"></picture></div>
+          <div class="cv"><h2 class="title" id="code-title">Creative tech</h2></div>
+        </article>
+        <article class="sp sp-page" data-name="Help Centre agent">
+          <a class="pic pg-flow" href="projects/help-centre-agent/" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="flow"><span class="flow-step"><b>1</b><span><strong>A request arrives</strong><i>&ldquo;The export button has moved.&rdquo;</i></span></span><span class="flow-step"><b>2</b><span><strong>Claude reads</strong><i>Slack, Linear, Notion, Google Drive and the live help centre</i></span></span><span class="flow-step"><b>3</b><span><strong>Claude plans</strong><i>New article or update, with exact before-and-after edits</i></span></span><span class="flow-step is-gate"><b>4</b><span><strong>A person approves</strong><i>Draft, live or no. Nothing changes until then.</i></span></span><span class="flow-step"><b>5</b><span><strong>Claude writes</strong><i>Only to Intercom. Only the lines in the plan.</i></span></span><span class="flow-step"><b>6</b><span><strong>Read back, logged</strong><i>Did the change land? Source and status are recorded.</i></span></span></span></a>
+          <div class="tx">
+            <p class="lab"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
+            <p class="kick">Help Centre agent</p>
+            <h3>Keeping a <span class="nb">fast-moving</span> product&rsquo;s help centre honest</h3>
+            <p class="copy has-cap">I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days&nbsp;to&nbsp;hours.</p>
+            <div class="gos"><a class="go" href="projects/help-centre-agent/" aria-label="Read about the Help Centre agent">Read</a></div>
           </div>
-        </div>
-        <div class="mag" id="code-mag" data-title="Creative Tech">
-
-          <article class="pg pg-feature" data-name="Help Centre agent">
-            <a class="pg-pic pg-flow" href="projects/help-centre-agent/" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="flow"><span class="flow-step"><b>1</b><span><strong>A request arrives</strong><i>&ldquo;The export button has moved.&rdquo;</i></span></span><span class="flow-step"><b>2</b><span><strong>Claude reads</strong><i>Slack, Linear, Notion, Google Drive and the live help centre</i></span></span><span class="flow-step"><b>3</b><span><strong>Claude plans</strong><i>New article or update, with exact before-and-after edits</i></span></span><span class="flow-step is-gate"><b>4</b><span><strong>A person approves</strong><i>Draft, live or no. Nothing changes until then.</i></span></span><span class="flow-step"><b>5</b><span><strong>Claude writes</strong><i>Only to Intercom. Only the lines in the plan.</i></span></span><span class="flow-step"><b>6</b><span><strong>Read back, logged</strong><i>Did the change land? Source and status are recorded.</i></span></span></span></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
-              <p class="pg-kicker">Help Centre agent</p>
-              <h3>Keeping a <span class="nb">fast-moving</span> product&rsquo;s help centre honest</h3>
-              <p class="pg-copy has-cap">I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days&nbsp;to&nbsp;hours.</p>
-              <a class="pg-go" href="projects/help-centre-agent/" aria-label="Read about the Help Centre agent">Read</a>
-            </div>
-          </article>
-
-          <article class="pg pg-feature" data-name="Release-notes agent">
-            <a class="pg-pic pg-notes" href="projects/help-centre-agent/#outcome" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="notes"><span class="nt-head"><i></i><i>Feature release notes</i><i class="is-gate">One-word human approval</i><i>Community posts</i></span><span class="nt-row" style="--i:0"><b>Mon</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:1"><b>Tue</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:2"><b>Wed</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:3"><b>Thu</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:4"><b>Fri</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span></span></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
-              <h3><span class="nb">Release-notes</span> agent</h3>
-              <p class="pg-copy has-cap">Feature release notes needed to reach Pencil&rsquo;s Community page on Gradual every weekday, without the manual work. I built a robust automated solution that turns them into posts after a one-word human approval. It&rsquo;s still in use today.</p>
-              <a class="pg-go" href="projects/help-centre-agent/#outcome" aria-label="Read about the release-notes agent">Read</a>
-            </div>
-          </article>
-
-          <article class="pg" data-name="SLUMBR">
-            <a class="pg-pic" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Drift off" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/slumbr.webp" alt="" width="1240" height="1369" style="object-position:50% 0%"></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Personal project</span></p>
-              <h3>SLUMBR</h3>
-              <p class="pg-copy">A free sleep meditation and white noise machine.</p>
-              <a class="pg-go" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Drift off: SLUMBR">Drift off</a>
-            </div>
-          </article>
-
-          <article class="pg" data-name="Afrikan Tarot">
-            <a class="pg-pic" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Read your cards" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/afrikan-tarot.webp" alt="" width="1240" height="547" style="object-position:47% 50%"></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Personal project</span></p>
-              <h3>Afrikan Tarot</h3>
-              <p class="pg-copy">Three-card readings from the Tarot of Ancient Afrika.</p>
-              <a class="pg-go" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Read your cards: Afrikan Tarot">Read your cards</a>
-            </div>
-          </article>
-
-          <article class="pg" data-name="Seven Serpents">
-            <a class="pg-pic" href="projects/seven-serpents/" data-cursor="Watch the teaser" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/seven-serpents.webp" alt="" width="1240" height="824" style="object-position:42% 50%"></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Personal project</span></p>
-              <h3>Seven Serpents</h3>
-              <p class="pg-copy">An epic dark fantasy hack-and-slash action RPG.</p>
-              <a class="pg-go" href="projects/seven-serpents/" aria-label="Watch the teaser: Seven Serpents">Watch the teaser</a>
-            </div>
-          </article>
-
-          <article class="pg" data-name="Kalymba">
-            <a class="pg-pic" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/kalymba.webp" alt="" width="900" height="600" style="object-position:50% 50%"></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Personal project</span></p>
-              <h3>Kalymba</h3>
-              <p class="pg-copy">A kalimba from another planet.</p>
-              <a class="pg-go" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Play: Kalymba">Play</a>
-            </div>
-          </article>
-
-          <article class="pg" data-name="I Am Lightning">
-            <a class="pg-pic" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/i-am-lightning.webp" alt="" width="704" height="436" style="object-position:20% 0%"></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Personal project</span></p>
-              <h3>I Am Lightning</h3>
-              <p class="pg-copy">Epic AI MegaJam 2026.</p>
-              <a class="pg-go" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener" aria-label="Play: I Am Lightning">Play</a>
-            </div>
-          </article>
-
-          <article class="pg" data-name="Magic Carpet Wizard">
-            <a class="pg-pic" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><img src="images/creative-tech/magic-carpet-wizard.webp" alt="" width="1200" height="780" style="object-position:47% 62%"></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Personal project</span></p>
-              <h3>Magic Carpet Wizard</h3>
-              <p class="pg-copy">My first ever GitHub repo to earn stars and forks. I’m extremely proud of that!</p>
-              <a class="pg-go" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener" aria-label="Play: Magic Carpet Wizard">Play</a>
-            </div>
-          </article>
-        </div>
-        <div class="wrap mag-foot">
-          <button type="button" class="mag-prev" aria-label="Previous page"><span aria-hidden="true">&larr;</span></button>
-          <p class="mag-count" aria-live="polite"></p>
-          <button type="button" class="mag-next" aria-label="Next page"><span aria-hidden="true">&rarr;</span></button>
-        </div>
-        <ol class="wrap mag-index" id="code-index" aria-label="Pages in Creative Tech"></ol>
-      </div>
+        </article>
+        <article class="sp sp-page flip" data-name="Release-notes agent">
+          <a class="pic pg-notes" href="projects/help-centre-agent/#outcome" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="notes"><span class="nt-head"><i></i><i>Feature release notes</i><i class="is-gate">One-word human approval</i><i>Community posts</i></span><span class="nt-row" style="--i:0"><b>Mon</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:1"><b>Tue</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:2"><b>Wed</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:3"><b>Thu</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:4"><b>Fri</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span></span></a>
+          <div class="tx">
+            <p class="lab"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
+            <h3><span class="nb">Release-notes</span> agent</h3>
+            <p class="copy has-cap">Feature release notes needed to reach Pencil&rsquo;s Community page on Gradual every weekday, without the manual work. I built a robust automated solution that turns them into posts after a one-word human approval. It&rsquo;s still in use today.</p>
+            <div class="gos"><a class="go" href="projects/help-centre-agent/#outcome" aria-label="Read about the release-notes agent">Read</a></div>
+          </div>
+        </article>
+        <article class="sp sp-page" data-name="SLUMBR">
+          <a class="pic" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Drift off" tabindex="-1" aria-hidden="true"><img class="ground" src="images/mag/slumbr-sky.webp" alt="" width="300" height="300"><img class="thing" src="images/mag/slumbr-app.webp" alt="" width="1274" height="1840"></a>
+          <div class="tx"><p class="lab"><span>Personal project</span></p><div class="inset is-disc" aria-hidden="true"><img src="images/mag/slumbr-dial.webp" alt="" width="485" height="485"></div><h3>SLUMBR</h3><p class="copy">A free sleep meditation and white noise machine.</p>
+            <div class="gos"><a class="go" href="https://slumbr.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Drift off: SLUMBR">Drift off</a></div></div>
+        </article>
+        <article class="sp sp-page flip" data-name="Afrikan Tarot">
+          <a class="pic" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Read your cards" tabindex="-1" aria-hidden="true"><img class="ground" src="images/mag/tarot-mat.webp" alt="" width="300" height="300"><img class="thing" src="images/mag/tarot-cards.webp" alt="" width="1800" height="1342"></a>
+          <div class="tx"><p class="lab"><span>Personal project</span></p><h3>Afrikan Tarot</h3><p class="copy">Three-card readings from the Tarot of Ancient Afrika.</p>
+            <div class="gos"><a class="go" href="https://tarot.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Read your cards: Afrikan Tarot">Read your cards</a></div></div>
+        </article>
+        <article class="sp sp-wide" data-name="Seven Serpents" style="--r:1.5;--mpos:90% 50%">
+          <a class="pic" href="projects/seven-serpents/" data-cursor="Watch the teaser" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 899px)" srcset="images/mag/seven-serpents-m.webp"><img src="images/mag/seven-serpents.webp" alt="" width="2200" height="1467"></picture></a>
+          <div class="tx"><p class="lab"><span>Personal project</span></p><h3>Seven Serpents</h3><p class="copy">An epic dark fantasy hack-and-slash action RPG.</p>
+            <div class="gos"><a class="go" href="projects/seven-serpents/" aria-label="Watch the teaser: Seven Serpents">Watch the teaser</a></div></div>
+        </article>
+        <article class="sp sp-page" data-name="Kalymba">
+          <a class="pic" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 899px)" srcset="images/mag/kalymba-m.webp"><img src="images/mag/kalymba.webp" alt="" width="1664" height="1552"></picture></a>
+          <div class="tx"><p class="lab"><span>Personal project</span></p><div class="inset is-framed" aria-hidden="true"><picture><source media="(max-width: 899px)" srcset="images/mag/kalymba-panel-m.webp"><img src="images/mag/kalymba-panel.webp" alt="" width="1700" height="988"></picture></div><h3>Kalymba</h3><p class="copy">A kalimba from another planet.</p>
+            <div class="gos"><a class="go" href="https://kalymba.mikewhyle.com/" target="_blank" rel="noopener" aria-label="Play: Kalymba">Play</a></div></div>
+        </article>
+        <article class="sp sp-wide flip is-lettered" data-name="I Am Lightning" style="--r:1.26;--pos:100% 50%">
+          <a class="pic" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 899px)" srcset="images/mag/i-am-lightning-m.webp"><img src="images/mag/i-am-lightning.webp" alt="" width="1638" height="1300"></picture></a>
+          <div class="tx"><p class="lab"><span>Personal project</span></p><div class="inset is-framed" aria-hidden="true"><picture><source media="(max-width: 899px)" srcset="images/mag/i-am-lightning-giants-m.webp"><img src="images/mag/i-am-lightning-giants.webp" alt="" width="1278" height="800"></picture></div><h3>I Am Lightning</h3><p class="copy">Epic AI MegaJam 2026.</p>
+            <div class="gos"><a class="go" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5368741" target="_blank" rel="noopener" aria-label="Play: I Am Lightning">Play</a></div></div>
+        </article>
+        <article class="sp sp-wide" data-name="Magic Carpet Wizard" style="--r:1.6;--mpos:72% 50%">
+          <a class="pic" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener" data-cursor="Play" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 899px)" srcset="images/mag/magic-carpet-wizard-m.webp"><img src="images/mag/magic-carpet-wizard.webp" alt="" width="2200" height="1375"></picture></a>
+          <div class="tx"><p class="lab"><span>Personal project</span></p><h3>Magic Carpet Wizard</h3><p class="copy">My first ever GitHub repo to earn stars and forks. I’m extremely proud of that!</p>
+            <div class="gos"><a class="go" href="https://threapchills.github.io/MagicCarpetWizard/" target="_blank" rel="noopener" aria-label="Play: Magic Carpet Wizard">Play</a></div></div>
+        </article>
+      </div></div>
     </section>
 
-    <!-- design and film: still in their old layout, in the new colours, until the next stage -->
-    <section class="screen" id="design" data-tone="night" aria-label="Design">
-      <div class="wrap">
-        <h2 class="title" data-rise>Design</h2>
-        <div class="d-grid" id="design-grid" role="list">
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/design/desert-swag/withcar.webp" data-box="img" data-cursor="View" style="--tilt:-1.1deg">
-              <img src="images/design-cards/01-withcar.webp" alt="Desert Swag" width="900" height="506">
-              <span class="d-cap"><strong>Desert Swag</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/design/desert-swag/all-tied-up-beige.webp" data-box="img" data-cursor="View" style="--tilt:-0.7deg">
-              <img src="images/design-cards/02-all-tied-up-beige.webp" alt="Desert Swag" width="900" height="996">
-              <span class="d-cap"><strong>Desert Swag</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/design/desert-swag/beige-space.webp" data-box="img" data-cursor="View" style="--tilt:1.0deg">
-              <img src="images/design-cards/03-beige-space.webp" alt="Desert Swag" width="900" height="1125">
-              <span class="d-cap"><strong>Desert Swag</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/design/desert-swag/double-view.webp" data-box="img" data-cursor="View" style="--tilt:0.9deg">
-              <img src="images/design-cards/04-double-view.webp" alt="Desert Swag" width="900" height="506">
-              <span class="d-cap"><strong>Desert Swag</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/design/desert-swag/hill-grmen-beige.webp" data-box="img" data-cursor="View" style="--tilt:0.6deg">
-              <img src="images/design-cards/05-hill-grmen-beige.webp" alt="Desert Swag" width="900" height="1125">
-              <span class="d-cap"><strong>Desert Swag</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/design/desert-swag/rearview-beige.webp" data-box="img" data-cursor="View" style="--tilt:-0.5deg">
-              <img src="images/design-cards/06-rearview-beige.webp" alt="Desert Swag" width="900" height="507">
-              <span class="d-cap"><strong>Desert Swag</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem" id="mythopoeic">
-            <div class="card d-card" style="--tilt:1.3deg">
-              <a class="d-open" href="images/mythopoeic/hero1.webp" data-box="img" data-cursor="View"><img src="images/design-cards/07-hero1.webp" alt="Mythopoeic" width="900" height="506"><span class="d-cap"><strong>Mythopoeic</strong><span>A luxury brand that never existed, conjured whole with AI.</span></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:-0.9deg">
-              <a class="d-open" href="images/design/mythmood.webp" data-box="img" data-cursor="View"><img src="images/design-cards/08-mythmood.webp" alt="Mythopoeic" width="900" height="506"><span class="d-cap"><strong>Mythopoeic</strong><span>Editorial worlds, dreamed from salt flats and moonlight.</span></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:-1.1deg">
-              <a class="d-open" href="images/design/myh.webp" data-box="img" data-cursor="View"><img src="images/design-cards/09-myh.webp" alt="Mythopoeic" width="900" height="503"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:-0.7deg">
-              <a class="d-open" href="images/mythopoeic/hero3.webp" data-box="img" data-cursor="View"><img src="images/design-cards/10-hero3.webp" alt="Mythopoeic" width="900" height="506"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:1.0deg">
-              <a class="d-open" href="images/mythopoeic/hero4.webp" data-box="img" data-cursor="View"><img src="images/design-cards/11-hero4.webp" alt="Mythopoeic" width="900" height="504"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:0.9deg">
-              <a class="d-open" href="images/design/doubleview.webp" data-box="img" data-cursor="View"><img src="images/design-cards/12-doubleview.webp" alt="Mythopoeic" width="900" height="450"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:0.6deg">
-              <a class="d-open" href="images/mythopoeic/hero6.webp" data-box="img" data-cursor="View"><img src="images/design-cards/13-hero6.webp" alt="Mythopoeic" width="900" height="592"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:-0.5deg">
-              <a class="d-open" href="images/mythopoeic/bracelet-showcase.webp" data-box="img" data-cursor="View"><img src="images/design-cards/14-bracelet-showcase.webp" alt="Mythopoeic" width="900" height="506"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:1.3deg">
-              <a class="d-open" href="images/design/mytho12.webp" data-box="img" data-cursor="View"><img src="images/design-cards/15-mytho12.webp" alt="Mythopoeic" width="900" height="503"><span class="d-cap"><strong>Mythopoeic</strong><span>Copper and labradorite: the house materials.</span></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:-0.9deg">
-              <a class="d-open" href="images/mythopoeic/necklace-showcase-1.webp" data-box="img" data-cursor="View"><img src="images/design-cards/16-necklace-showcase-1.webp" alt="Mythopoeic" width="900" height="506"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:-1.1deg">
-              <a class="d-open" href="images/mythopoeic/necklace-showcase--on-model.webp" data-box="img" data-cursor="View"><img src="images/design-cards/17-necklace-showcase--on-model.webp" alt="Mythopoeic" width="900" height="900"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:-0.7deg">
-              <a class="d-open" href="images/mythopoeic/product-showcase-all-2.webp" data-box="img" data-cursor="View"><img src="images/design-cards/18-product-showcase-all-2.webp" alt="Mythopoeic" width="900" height="725"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:1.0deg">
-              <a class="d-open" href="images/mythopoeic/product-erf---rings.webp" data-box="img" data-cursor="View"><img src="images/design-cards/19-product-erf---rings.webp" alt="Mythopoeic" width="900" height="503"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:0.9deg">
-              <a class="d-open" href="images/design/rhino-rider.webp" data-box="img" data-cursor="View"><img src="images/design-cards/20-rhino-rider.webp" alt="Mythopoeic" width="900" height="506"><span class="d-cap"><strong>Mythopoeic</strong><span>The brand extends into fauna, myth and landscape.</span></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <div class="card d-card" style="--tilt:0.6deg">
-              <a class="d-open" href="images/mythopoeic/rhino.webp" data-box="img" data-cursor="View"><img src="images/design-cards/21-rhino.webp" alt="Mythopoeic" width="900" height="506"><span class="d-cap"><strong>Mythopoeic</strong></span></a>
-              <a class="d-rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/healthtech-design0B.webp" data-box="img" data-cursor="View" style="--tilt:-0.5deg">
-              <img src="images/design-cards/22-healthtech-design0b.webp" alt="EduTalkz · TravelMedz · Twintech" width="900" height="450">
-              <span class="d-cap"><strong>EduTalkz · TravelMedz · Twintech</strong><span>Brand identities and visual systems for three healthtech startups.</span></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/healthtech-design0C.webp" data-box="img" data-cursor="View" style="--tilt:1.3deg">
-              <img src="images/design-cards/24-healthtech-design0c.webp" alt="Healthtech identities" width="900" height="1207">
-              <span class="d-cap"><strong>Healthtech identities</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/healthtech-design3.webp" data-box="img" data-cursor="View" style="--tilt:-0.9deg">
-              <img src="images/design-cards/26-healthtech-design3.webp" alt="Healthtech identities" width="900" height="1350">
-              <span class="d-cap"><strong>Healthtech identities</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/healthtech-design7.webp" data-box="img" data-cursor="View" style="--tilt:-1.1deg">
-              <img src="images/design-cards/27-healthtech-design7.webp" alt="Healthtech identities" width="900" height="504">
-              <span class="d-cap"><strong>Healthtech identities</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/healthtech-design9.webp" data-box="img" data-cursor="View" style="--tilt:-0.7deg">
-              <img src="images/design-cards/28-healthtech-design9.webp" alt="Healthtech identities" width="900" height="506">
-              <span class="d-cap"><strong>Healthtech identities</strong><span>Complex science, kept approachable; AI-first, at a fraction of the cost.</span></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/healthtech-design10.webp" data-box="img" data-cursor="View" style="--tilt:1.0deg">
-              <img src="images/design-cards/29-healthtech-design10.webp" alt="Healthtech identities" width="900" height="564">
-              <span class="d-cap"><strong>Healthtech identities</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/healthtech-design13.webp" data-box="img" data-cursor="View" style="--tilt:0.9deg">
-              <img src="images/design-cards/30-healthtech-design13.webp" alt="Healthtech identities" width="900" height="504">
-              <span class="d-cap"><strong>Healthtech identities</strong></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/design/lookbookv2.webp" data-box="img" data-cursor="View" style="--tilt:0.6deg">
-              <img src="images/design-cards/31-lookbookv2.webp" alt="Mikey · brand identity" width="900" height="1692">
-              <span class="d-cap"><strong>Mikey · brand identity</strong><span>Wordmark, monogram and mark system for the Mikey film brand.</span></span>
-            </a>
-          </div>
-          <div class="d-item" role="listitem">
-            <a class="card d-card" href="images/design/cars.webp" data-box="img" data-cursor="View" style="--tilt:-0.5deg">
-              <img src="images/design-cards/32-cars.webp" alt="Automotive" width="900" height="270">
-              <span class="d-cap"><strong>Automotive</strong><span>Concept showroom visualisation.</span></span>
-            </a>
-          </div>
-        </div>
-      </div>
+    <section class="mz" id="design" data-tone="night" data-title="Graphic design" aria-labelledby="design-title">
+      <div class="mz-stage"><div class="mz-book">
+        <article class="sp sp-cover is-light at-top" style="--pos:100% 50%">
+          <a class="pic" href="images/design/desert-swag/withcar.webp" data-box="img" data-cursor="View" aria-label="View: Desert Swag"><picture><source media="(max-width: 899px)" srcset="images/mag/d-withcar-m.webp"><img src="images/mag/x-withcar.webp" alt="Desert Swag" width="2816" height="1024"></picture></a><div class="cv"><h2 class="title" id="design-title">Graphic design</h2></div>
+        </article>
+        <article class="sp sp-garment" data-name="Desert Swag">
+          <a class="pic" href="images/design/desert-swag/hill-grmen-beige.webp" data-box="img" data-cursor="View" aria-label="View: Desert Swag"><picture><source media="(max-width: 899px)" srcset="images/mag/d-hill-grmen-beige-m.webp"><img src="images/mag/d-hill-grmen-beige.webp" alt="Desert Swag" width="1200" height="1500"></picture></a><div class="side"><div class="tx"><h3>Desert Swag</h3></div><a class="pic" href="images/design/desert-swag/rearview-beige.webp" data-box="img" data-cursor="View" aria-label="View: Desert Swag"><picture><source media="(max-width: 899px)" srcset="images/mag/d-rearview-beige-m.webp"><img src="images/mag/d-rearview-beige.webp" alt="Desert Swag" width="1592" height="896"></picture></a></div>
+        </article>
+        <article class="sp sp-board is-dark" id="mythopoeic" data-name="Mythopoeic" style="--r:1.7778;--g:#2b3134" data-r="1.7778">
+          <a class="pic" href="images/mythopoeic/hero1.webp" data-box="img" data-cursor="View" aria-label="View: Mythopoeic"><picture><source media="(max-width: 899px)" srcset="images/mag/v-hero1.webp"><img src="images/mag/x-hero1.webp" alt="Mythopoeic" width="2970" height="1080"></picture></a><div class="tx"><p class="lab"><span>Personal project</span></p><h3>Mythopoeic</h3><p class="copy">A luxury brand that never existed, conjured whole with AI.</p><a class="rel" href="#product-and-packshot-fidelity-playbook">Product and Packshot Fidelity Playbook</a></div>
+        </article>
+        <article class="sp sp-board is-dark" style="--r:1.7778;--g:#39403f" data-r="1.7778">
+          <a class="pic" href="images/design/mythmood.webp" data-box="img" data-cursor="View" aria-label="View: Mythopoeic"><picture><source media="(max-width: 899px)" srcset="images/mag/v-mythmood.webp"><img src="images/mag/x-mythmood.webp" alt="Mythopoeic" width="2970" height="1080"></picture></a><div class="tx"><p class="copy">Editorial worlds, dreamed from salt flats and moonlight.</p></div>
+        </article>
+        <article class="sp sp-board" style="--r:1.519;--g:#a9a28a" data-r="1.519">
+          <a class="pic" href="images/mythopoeic/hero6.webp" data-box="img" data-cursor="View" aria-label="View: Mythopoeic"><picture><source media="(max-width: 899px)" srcset="images/mag/v-hero6.webp"><img src="images/mag/x-hero6.webp" alt="Mythopoeic" width="3476" height="1264"></picture></a>
+        </article>
+        <article class="sp sp-board is-dark" style="--r:1.7778;--g:#1f2025" data-r="1.7778">
+          <a class="pic" href="images/mythopoeic/bracelet-showcase.webp" data-box="img" data-cursor="View" aria-label="View: Mythopoeic"><picture><source media="(max-width: 899px)" srcset="images/mag/v-bracelet-showcase.webp"><img src="images/mag/x-bracelet-showcase.webp" alt="Mythopoeic" width="2475" height="900"></picture></a>
+        </article>
+        <article class="sp sp-board is-dark" style="--r:1.7778;--g:#000000" data-r="1.7778">
+          <a class="pic" href="images/mythopoeic/necklace-showcase-1.webp" data-box="img" data-cursor="View" aria-label="View: Mythopoeic"><picture><source media="(max-width: 899px)" srcset="images/mag/v-necklace-showcase-1.webp"><img src="images/mag/x-necklace-showcase-1.webp" alt="Mythopoeic" width="2475" height="900"></picture></a>
+        </article>
+        <article class="sp sp-stones is-dark">
+          <a class="pic" href="images/mythopoeic/product-showcase-all-2.webp" data-box="img" data-cursor="View" aria-label="View: Mythopoeic"><picture><source media="(max-width: 899px)" srcset="images/mag/d-product-showcase-all-2-m.webp"><img src="images/mag/d-product-showcase-all-2.webp" alt="Mythopoeic" width="1152" height="928"></picture></a><div class="side"><div class="tx"><p class="copy">Copper and labradorite: the house materials.</p></div><a class="pic" href="images/mythopoeic/product-erf---rings.webp" data-box="img" data-cursor="View" aria-label="View: Mythopoeic"><picture><source media="(max-width: 899px)" srcset="images/mag/d-product-erf-rings-m.webp"><img src="images/mag/d-product-erf-rings.webp" alt="Mythopoeic" width="1600" height="894"></picture></a></div>
+        </article>
+        <article class="sp sp-board is-dark" style="--r:1.7778;--g:#1f3437" data-r="1.7778">
+          <a class="pic" href="images/mythopoeic/rhino.webp" data-box="img" data-cursor="View" aria-label="View: Mythopoeic"><picture><source media="(max-width: 899px)" srcset="images/mag/v-rhino.webp"><img src="images/mag/x-rhino.webp" alt="Mythopoeic" width="2475" height="900"></picture></a><div class="tx"><p class="copy">The brand extends into fauna, myth and landscape.</p></div>
+        </article>
+        <article class="sp sp-board" data-name="Healthtech" style="--r:2.0;--g:#c9c7ba" data-r="2.0">
+          <a class="pic" href="images/healthtech-design0B.webp" data-box="img" data-cursor="View" aria-label="View: EduTalkz · TravelMedz · Twintech"><picture><source media="(max-width: 899px)" srcset="images/mag/v-healthtech-design0b.webp"><img src="images/mag/x-healthtech-design0b.webp" alt="EduTalkz · TravelMedz · Twintech" width="2640" height="960"></picture></a><div class="tx"><p class="lab"><span>Client work</span></p><h3>EduTalkz · TravelMedz · Twintech</h3><p class="copy">Brand identities and visual systems for three healthtech startups.</p></div>
+        </article>
+        <article class="sp sp-twins can-split">
+          <div class="hf"><a class="pic" href="images/healthtech-design0C.webp" data-box="img" data-cursor="View" aria-label="View: Healthtech identities"><picture><source media="(max-width: 899px)" srcset="images/mag/d-healthtech-design0c-m.webp"><img src="images/mag/d-healthtech-design0c.webp" alt="Healthtech identities" width="1200" height="1609"></picture></a></div><div class="hf"><a class="pic" href="images/healthtech-design3.webp" data-box="img" data-cursor="View" aria-label="View: Healthtech identities"><picture><source media="(max-width: 899px)" srcset="images/mag/d-healthtech-design3-m.webp"><img src="images/mag/d-healthtech-design3.webp" alt="Healthtech identities" width="1200" height="1800"></picture></a></div><div class="tx"><h3>Healthtech identities</h3></div>
+        </article>
+        <article class="sp sp-facing">
+          <div class="hf"><a class="pic" href="images/healthtech-design7.webp" data-box="img" data-cursor="View" aria-label="View: Healthtech identities"><picture><source media="(max-width: 899px)" srcset="images/mag/d-healthtech-design7-m.webp"><img src="images/mag/d-healthtech-design7.webp" alt="Healthtech identities" width="1920" height="1076"></picture></a><div class="tx"><p class="copy">Complex science, kept approachable; AI-first, at a fraction of the cost.</p></div></div><div class="hf"><a class="pic is-whole" href="images/healthtech-design13.webp" data-box="img" data-cursor="View" aria-label="View: Healthtech identities"><picture><source media="(max-width: 899px)" srcset="images/mag/d-healthtech-design13-m.webp"><img src="images/mag/d-healthtech-design13.webp" alt="Healthtech identities" width="1920" height="1076"></picture></a></div>
+        </article>
+        <article class="sp sp-mono" data-name="Mikey">
+          <div class="pic mark" aria-hidden="true"><img src="images/mag/mikey-monogram.webp" alt="" width="564" height="568"></div><div class="tx"><p class="lab"><span>Personal project</span></p><h3>Mikey · brand identity</h3><p class="copy">Wordmark, monogram and mark system for the Mikey film brand.</p></div><a class="pic book is-whole" href="images/design/lookbookv2.webp" data-box="img" data-cursor="View" aria-label="View: Mikey · brand identity"><picture><source media="(max-width: 899px)" srcset="images/mag/d-lookbookv2-m.webp"><img src="images/mag/d-lookbookv2.webp" alt="Mikey · brand identity" width="1200" height="2256"></picture></a>
+        </article>
+      </div></div>
     </section>
 
-    <section class="screen" id="film" data-tone="night" aria-label="Film">
-      <div class="rail" id="film-rail" aria-label="The films">
-        <div class="rail-stage">
-          <div class="rail-track" id="film-track">
-            <div class="rail-intro">
-              <h2 class="title" data-rise>The films</h2>
-              <p class="rail-sub">09 films</p>
-            </div>
-            <a class="film" href="projects/wishfish/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/wishfish.webp" data-loop="wishfish"></video></span><span class="film-title">WishFish</span><span class="film-tag">Short film</span></a>
-            <a class="film" href="projects/kalimba/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/kalimba.webp" data-loop="kalimba"></video></span><span class="film-title">Kalimba</span><span class="film-tag">The Brandtech Group GenAI Film Competition</span></a>
-            <a class="film" href="projects/mikey/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mikey.webp" data-loop="mikey"></video></span><span class="film-title">Mikey</span><span class="film-tag">Spec film</span></a>
-            <a class="film" href="projects/ramses/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ramses.webp" data-loop="ramses"></video></span><span class="film-title">Ramses</span><span class="film-tag">Runway 2026 Film Competition</span></a>
-            <a class="film" href="projects/mythopoeic/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mythopoeic.webp" data-loop="mythopoeic"></video></span><span class="film-title">Mythopoeic</span><span class="film-tag">Spec ad</span></a>
-            <a class="film" href="projects/nobody-wears-it-better/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/nobody-wears-it-better.webp" data-loop="nobody-wears-it-better"></video></span><span class="film-title">Nobody Wears It Better</span><span class="film-tag">Spec / Mikey</span></a>
-            <a class="film" href="https://www.youtube.com/watch?v=JgBicFpTIDM" target="_blank" rel="noopener" data-cursor="Watch"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/vast-island.webp" data-loop="vast-island"></video></span><span class="film-title">Vast Island</span><span class="film-tag">Trailer</span></a>
-            <a class="film" href="projects/ice-tea/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ice-tea.webp" data-loop="ice-tea"></video></span><span class="film-title">Ice Tea</span><span class="film-tag">Personal / Creative Concept</span></a>
-            <a class="film" href="projects/tale-of-twins/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/tale-of-twins.webp" data-loop="tale-of-twins"></video></span><span class="film-title">Tale of Twins</span><span class="film-tag">Personal / For Fun</span></a>
-          </div>
-          <div class="rail-progress" aria-hidden="true"><span id="film-progress"></span></div>
-        </div>
-      </div>
-
+    <section class="mz" id="film" data-tone="night" data-title="AI filmmaking" aria-labelledby="film-title">
+      <div class="mz-stage"><div class="mz-book">
+        <article class="sp sp-cover at-top" style="--pos:58% 30%">
+          <div class="pic"><picture><source media="(max-width: 899px)" srcset="images/mag/f-nobody-wears-it-better-m.webp"><img src="images/mag/f-nobody-wears-it-better.webp" alt="" width="1920" height="1080"></picture></div><div class="cv"><h2 class="title" id="film-title">AI filmmaking</h2></div>
+        </article>
+        <article class="sp sp-film is-dark" data-name="Kalimba">
+          <a class="pic" href="projects/kalimba/" data-cursor="Open" tabindex="-1" aria-hidden="true"><img class="blur" src="images/mag/f-kalimba-b.webp" alt="" width="320" height="180"><picture><source media="(max-width: 899px)" srcset="images/mag/f-kalimba-m.webp"><img class="still" src="images/mag/f-kalimba.webp" alt="" width="1920" height="1080"></picture><video muted loop playsinline preload="auto" data-loop="kalimba"></video></a>
+          <div class="tx"><p class="lab"><span>The Brandtech Group GenAI Film Competition</span></p><h3>Kalimba</h3><div class="gos"><a class="go" href="projects/kalimba/" aria-label="Open: Kalimba">Open</a></div></div>
+        </article>
+        <article class="sp sp-film is-dark" data-name="Wish Fish">
+          <a class="pic" href="projects/wishfish/" data-cursor="Open" tabindex="-1" aria-hidden="true"><img class="blur" src="images/mag/f-wishfish-b.webp" alt="" width="320" height="180"><picture><source media="(max-width: 899px)" srcset="images/mag/f-wishfish-m.webp"><img class="still" src="images/mag/f-wishfish.webp" alt="" width="960" height="540"></picture><video muted loop playsinline preload="auto" data-loop="wishfish"></video></a>
+          <div class="tx"><p class="lab"><span>Short film</span></p><h3>Wish Fish</h3><div class="gos"><a class="go" href="projects/wishfish/" aria-label="Open: Wish Fish">Open</a></div></div>
+        </article>
+        <article class="sp sp-film is-dark" data-name="Mikey">
+          <a class="pic" href="projects/mikey/" data-cursor="Open" tabindex="-1" aria-hidden="true"><img class="blur" src="images/mag/f-mikey-b.webp" alt="" width="320" height="180"><picture><source media="(max-width: 899px)" srcset="images/mag/f-mikey-m.webp"><img class="still" src="images/mag/f-mikey.webp" alt="" width="1280" height="720"></picture><video muted loop playsinline preload="auto" data-loop="mikey"></video></a>
+          <div class="tx"><p class="lab"><span>Spec film</span></p><h3>Mikey</h3><div class="gos"><a class="go" href="projects/mikey/" aria-label="Open: Mikey">Open</a></div></div>
+        </article>
+        <article class="sp sp-film is-dark" data-name="Ramses">
+          <a class="pic" href="projects/ramses/" data-cursor="Open" tabindex="-1" aria-hidden="true"><img class="blur" src="images/mag/f-ramses-b.webp" alt="" width="320" height="180"><picture><source media="(max-width: 899px)" srcset="images/mag/f-ramses-m.webp"><img class="still" src="images/mag/f-ramses.webp" alt="" width="1920" height="1080"></picture><video muted loop playsinline preload="auto" data-loop="ramses"></video></a>
+          <div class="tx"><p class="lab"><span>Runway 2026 Film Competition</span></p><h3>Ramses</h3><div class="gos"><a class="go" href="projects/ramses/" aria-label="Open: Ramses">Open</a></div></div>
+        </article>
+        <article class="sp sp-film is-dark" data-name="Mythopoeic">
+          <a class="pic" href="projects/mythopoeic/" data-cursor="Open" tabindex="-1" aria-hidden="true"><img class="blur" src="images/mag/f-mythopoeic-b.webp" alt="" width="320" height="180"><picture><source media="(max-width: 899px)" srcset="images/mag/f-mythopoeic-m.webp"><img class="still" src="images/mag/f-mythopoeic.webp" alt="" width="1920" height="1080"></picture><video muted loop playsinline preload="auto" data-loop="mythopoeic"></video></a>
+          <div class="tx"><p class="lab"><span>Spec ad</span></p><h3>Mythopoeic</h3><div class="gos"><a class="go" href="projects/mythopoeic/" aria-label="Open: Mythopoeic">Open</a></div></div>
+        </article>
+        <article class="sp sp-film is-dark" data-name="Nobody Wears It Better">
+          <a class="pic" href="projects/nobody-wears-it-better/" data-cursor="Open" tabindex="-1" aria-hidden="true"><img class="blur" src="images/mag/f-nobody-wears-it-better-b.webp" alt="" width="320" height="180"><picture><source media="(max-width: 899px)" srcset="images/mag/f-nobody-wears-it-better-m.webp"><img class="still" src="images/mag/f-nobody-wears-it-better.webp" alt="" width="1920" height="1080"></picture><video muted loop playsinline preload="auto" data-loop="nobody-wears-it-better"></video></a>
+          <div class="tx"><p class="lab"><span>Spec / Mikey</span></p><h3>Nobody Wears It Better</h3><div class="gos"><a class="go" href="projects/nobody-wears-it-better/" aria-label="Open: Nobody Wears It Better">Open</a></div></div>
+        </article>
+        <article class="sp sp-film is-dark" data-name="Vast Island">
+          <a class="pic" href="https://www.youtube.com/watch?v=JgBicFpTIDM" target="_blank" rel="noopener" data-cursor="Watch" tabindex="-1" aria-hidden="true"><img class="blur" src="images/mag/f-vast-island-b.webp" alt="" width="320" height="180"><picture><source media="(max-width: 899px)" srcset="images/mag/f-vast-island-m.webp"><img class="still" src="images/mag/f-vast-island.webp" alt="" width="1280" height="720"></picture><video muted loop playsinline preload="auto" data-loop="vast-island"></video></a>
+          <div class="tx"><p class="lab"><span>Trailer</span></p><h3>Vast Island</h3><div class="gos"><a class="go" href="https://www.youtube.com/watch?v=JgBicFpTIDM" target="_blank" rel="noopener" aria-label="Watch: Vast Island">Watch</a></div></div>
+        </article>
+      </div></div>
     </section>
 
-    <!-- the writing: one card per piece, the piece's own words on its face -->
-    <section class="work" id="writing" aria-labelledby="work-title">
-      <div class="wrap">
-        <p class="eyebrow">20 pieces</p>
-        <h2 class="title title-xl" id="work-title" data-rise>Writing</h2>
-      </div>
-      <div class="pubs" aria-label="Published in">
-        <p class="pubs-label">Published in</p>
-        <div class="pubs-window">
-          <ul class="pubs-track" data-marquee>
-            <li>Sunday Times</li><li>Engineering News</li><li>IOL Business Report</li><li>Gadget</li><li>Bizcommunity</li><li>iAfrica</li><li>Good Things Guy</li><li>Hospitality Marketplace</li><li>Essential Flavours</li><li>Galore SA</li>
-          </ul>
-        </div>
-      </div>
-      <div class="wrap">
-        <div class="filters" role="group" aria-label="Filter by format">
-          <button type="button" data-filter="all" aria-pressed="true">All<span>20</span></button>
-          <button type="button" data-filter="pencil" aria-pressed="false">Pencil<span>5</span></button>
-          <button type="button" data-filter="pov" aria-pressed="false">Points of view<span>4</span></button>
-          <button type="button" data-filter="oped" aria-pressed="false">Ghostwritten op-eds<span>4</span></button>
-          <button type="button" data-filter="press" aria-pressed="false">Press releases<span>5</span></button>
-          <button type="button" data-filter="feature" aria-pressed="false">Features<span>2</span></button>
-        </div>
-        <div class="w-grid" id="work-grid" role="list">
-          <div class="w-item" role="listitem" id="seedance-in-pencil" data-group="pencil">
-            <a class="card w-card" href="https://community.trypencil.com/public/blogs/seedance-in-pencil-2026-12-03" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:-1.1deg;--c:#004c93">
-              <span class="t-cursor" style="--d:0.0s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
-              <div class="w-top"><span class="w-format">Pencil Community</span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
-              <div class="w-cover"><img src="images/writing-covers/seedance-in-pencil.webp" alt="" width="1200" height="675"></div>
-              <div class="w-passage"><p>Once you try these models you may find it difficult to go back to any other video model you’ve used before. They’re that good!</p></div>
-              <div class="w-foot"><strong class="w-title">Seedance in Pencil</strong><span class="w-meta">1,100+ views in its first few weeks.</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="pencil-prompting-playbook" data-group="pencil">
-            <div class="card w-card has-two" data-href="https://community.trypencil.com/public/blogs/pencil-prompting-playbook-2026-04-07" data-away="1" data-cursor="Read" style="--tilt:0.9deg;--c:#5f7600">
-              <span class="t-cursor" style="--d:5.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
-              <div class="w-top"><span class="w-format">Pencil Community</span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
-              <div class="w-cover"><img src="images/writing-covers/pencil-prompting-playbook.webp" alt="" width="1200" height="675"></div>
-              <div class="w-passage"><p>Tools change. Models are replaced. Interfaces are redesigned. <mark class="hl">The ability to prompt any single tool is the least important skill you can develop.</mark></p></div>
-              <div class="w-foot"><strong class="w-title">Pencil Prompting Playbook</strong><span class="w-gos"><a class="w-go" href="https://community.trypencil.com/public/blogs/pencil-prompting-playbook-2026-04-07" target="_blank" rel="noopener">Read</a><a class="w-go w-go-alt" href="playbooks/Pencil-Prompting-Playbook-April-2026.pdf" download="Pencil-Prompting-Playbook-April-2026.pdf" aria-label="Download Pencil Prompting Playbook, PDF">Download <small>PDF, 12 MB</small></a></span></div>
+    <section class="mz" id="writing" data-tone="night" data-title="Writing" aria-labelledby="writing-title">
+      <div class="mz-stage"><div class="mz-book">
+        <article class="sp sp-cover cv-words is-dark">
+          <div class="cv">
+            <h2 class="title" id="writing-title">Writing</h2>
+            <div class="pubs-in"><p>Published in</p>
+              <ul><li>Sunday Times</li><li>Engineering News</li><li>IOL Business Report</li><li>Gadget</li><li>Bizcommunity</li><li>iAfrica</li><li>Good Things Guy</li><li>Hospitality Marketplace</li><li>Essential Flavours</li><li>Galore SA</li></ul>
             </div>
           </div>
-          <div class="w-item" role="listitem" id="product-and-packshot-fidelity-playbook" data-group="pencil">
-            <div class="card w-card has-two" data-href="https://community.trypencil.com/public/blogs/product-and-packshot-fidelity-playbook-2026-04-07" data-away="1" data-cursor="Read" style="--tilt:1.3deg;--c:#00284d">
-              <span class="t-cursor" style="--d:3.6s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Pencil</b></span>
-              <div class="w-top"><span class="w-format">Pencil Community</span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
-              <div class="w-cover"><img src="images/writing-covers/product-and-packshot-fidelity-playbook.webp" alt="" width="1200" height="675"></div>
-              <div class="w-passage"><p><mark class="hl">The product is the source of truth.</mark> Colours, labels, typography, proportions, surface detail.</p></div>
-              <div class="w-foot"><strong class="w-title">Product and Packshot Fidelity Playbook</strong><span class="w-gos"><a class="w-go" href="https://community.trypencil.com/public/blogs/product-and-packshot-fidelity-playbook-2026-04-07" target="_blank" rel="noopener">Read</a><a class="w-go w-go-alt" href="playbooks/Pencil-Product-Placement-Playbook-2026.pdf" download="Pencil-Product-Placement-Playbook-2026.pdf" aria-label="Download Product and Packshot Fidelity Playbook, PDF">Download <small>PDF, 17 MB</small></a><a class="w-go w-go-alt" href="#mythopoeic">Mythopoeic</a></span></div>
-            </div>
-          </div>
-          <div class="w-item" role="listitem" id="the-news-drop" data-group="pencil">
-            <a class="card w-card" href="news-drop/" data-cursor="Read" style="--tilt:-0.7deg;--c:#004c93">
-              <span class="t-cursor" style="--d:1.9s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>LinkedIn</b></span>
-              <div class="w-top"><span class="w-format"></span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
-              <div class="w-passage"><p>Pencil’s weekly AI news update.</p></div>
-              <div class="w-foot"><strong class="w-title">The News Drop</strong><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="the-ai-detector-dilemma" data-group="pov">
-            <a class="card w-card" href="https://gadget.co.za/aidetector36t/" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:0.6deg;--c:#5f7600">
-              <span class="t-cursor" style="--d:0.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Gadget</b></span>
-              <div class="w-top"><span class="w-format">Opinion feature</span><span class="w-client">Own byline</span></div>
-              <div class="w-passage"><p>Using an AI detector to catch a modern LLM is <mark class="hl">like sending a 1990s-era MS Office Paperclip Helper to fight a T1000</mark> from the Terminator movies. The LLM is a trillion-parameter model trained on supercomputer clusters; the detector is a thin classifier guessing from shallow patterns.</p></div>
-              <div class="w-foot"><strong class="w-title">The AI detector dilemma</strong><span class="w-meta">Gadget, October 2025</span><span class="w-go">Read on Gadget</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="multiplayer-pencil" data-group="pencil">
-            <div class="card w-card" style="--tilt:-0.9deg;--c:#00284d">
-              <span class="t-cursor" style="--d:5.5s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>LinkedIn</b></span>
-              <div class="w-top"><span class="w-format">Social caption</span><span class="w-client"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></div>
-              <div class="w-passage"><p>Multiplayer Pencil.</p><p>AI-infused marketing mind meld loading.</p><p>The limitless possibility-space of AI-enabled creation can feel bewildering. <mark class="hl">Don’t fly in solo.</mark> Bring your creative crew along on the AI journey.</p><p>Book a Demo today!</p></div>
-              <div class="w-foot"><strong class="w-title">Multiplayer Pencil</strong><span class="w-meta">LinkedIn, 2026</span></div>
-            </div>
-          </div>
-          <div class="w-item" role="listitem" id="reimagining-mining-and-climate" data-group="oped">
-            <a class="card w-card" href="writing/reimagining-mining-and-climate/" data-cursor="Read" style="--tilt:1.0deg;--c:#004c93">
-              <span class="t-cursor" style="--d:3.8s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Sunday Times</b></span>
-              <div class="w-top"><span class="w-format">Ghostwritten op-ed</span><span class="w-client"><img src="images/clients/kearney.webp" alt="Kearney" width="178" height="22"></span></div>
-              <div class="w-passage"><p>In Africa, there are foundational elements of social and economic development, which are equally if not more important than the energy transition. … From a South African perspective, coal remains a critical commodity to help us reliably navigate the energy transition – <mark class="hl">we cannot simply switch it off.</mark></p></div>
-              <div class="w-foot"><strong class="w-title">Reimagining mining and climate</strong><span class="w-meta">Sunday Times, February 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="blood-books-and-bots" data-group="pov">
-            <a class="card w-card" href="writing/blood-books-and-bots/" data-cursor="Read" style="--tilt:-0.5deg;--c:#5f7600">
-              <span class="t-cursor" style="--d:2.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Mike</b></span>
-              <div class="w-top"><span class="w-format">Essay</span><span class="w-client">Own byline</span></div>
-              <div class="w-passage"><p>AI is not cheating. AI is not moral decay. It’s not a moral virtue either. It’s technology. It’s a tool. <mark class="hl">AI is the new brush.</mark> The new pen, the new keyboard, and the new camera.</p></div>
-              <div class="w-foot"><strong class="w-title">Blood, Books and Bots</strong><span class="w-meta">2025</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="esther-mahlangu-retrospective" data-group="press">
-            <a class="card w-card" href="writing/esther-mahlangu-retrospective/" data-cursor="Read" style="--tilt:-1.1deg;--c:#00284d">
-              <span class="t-cursor" style="--d:0.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Iziko Museums</b></span>
-              <div class="w-top"><span class="w-format">Press release</span><span class="w-client">Iziko Museums of South Africa</span></div>
-              <div class="w-passage"><p>Transcending the boundaries of canvas and mural, Mahlangu’s work displays <mark class="hl">an inimitable fluency across diverse mediums</mark>, from small, treasured keepsakes to vast public installations and murals.</p></div>
-              <div class="w-foot"><strong class="w-title">“Then I Knew I Was Good at Painting”</strong><span class="w-meta">Iziko Museums, January 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="what-in-the-smr" data-group="pov">
-            <a class="card w-card" href="writing/what-in-the-smr/" data-cursor="Read" style="--tilt:0.9deg;--c:#004c93">
-              <span class="t-cursor" style="--d:5.7s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Deep Atomic</b></span>
-              <div class="w-top"><span class="w-format">Explainer</span><span class="w-client">Deep Atomic</span></div>
-              <div class="w-passage"><p>Generative AI and the digital economy are advancing at breakneck pace, but looming energy shortfalls could thwart Big Tech’s best-laid plans for expansion. The worldwide race for reliable, clean energy has become <mark class="hl">a high-stakes game where digital progress and climate survival hang in the balance.</mark></p></div>
-              <div class="w-foot"><strong class="w-title">“What in the SMR…?!”</strong><span class="w-meta">Deep Atomic, 2025</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="baby-rose-sa-swimstar" data-group="press">
-            <a class="card w-card" href="writing/baby-rose-sa-swimstar/" data-cursor="Read" style="--tilt:1.3deg;--c:#5f7600">
-              <span class="t-cursor" style="--d:4.0s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Good Things Guy</b></span>
-              <div class="w-top"><span class="w-format">Human-interest press release</span><span class="w-client"><img src="images/clients/virgin-active.webp" alt="Virgin Active" width="87" height="42"></span></div>
-              <div class="w-passage"><p>Her infectious joy and indefatigable spirit are inspirational. <mark class="hl">The ripples of her laughter and the splashes of her tiny hands</mark> vividly remind us that there is always hope, even in the darkest moments of despair.</p></div>
-              <div class="w-foot"><strong class="w-title">Baby Rose: SA swimstar</strong><span class="w-meta">Good Things Guy, March 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="a-symphony-of-solutions" data-group="oped">
-            <a class="card w-card" href="writing/a-symphony-of-solutions/" data-cursor="Read" style="--tilt:-0.7deg;--c:#00284d">
-              <span class="t-cursor" style="--d:2.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Engineering News</b></span>
-              <div class="w-top"><span class="w-format">Ghostwritten op-ed</span><span class="w-client"><img src="images/clients/scatec.webp" alt="Scatec" width="132" height="27"></span></div>
-              <div class="w-passage"><p>The government must grapple with <mark class="hl">a complex balancing act</mark>, reconciling the urgent need for energy security in the face of some of the world’s worst loadshedding, with the need to secure long-term sustainability.</p></div>
-              <div class="w-foot"><strong class="w-title">A symphony of solutions</strong><span class="w-meta">Engineering News, May 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="risen-from-the-sea" data-group="feature">
-            <a class="card w-card" href="writing/risen-from-the-sea/" data-cursor="Read" style="--tilt:0.6deg;--c:#004c93">
-              <span class="t-cursor" style="--d:0.6s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Galore SA</b></span>
-              <div class="w-top"><span class="w-format">Destination feature</span><span class="w-client"><img src="images/clients/table-mountain-aerial-cableway.webp" alt="Table Mountain Aerial Cableway" width="84" height="43"></span></div>
-              <div class="w-passage"><p>Imagine gazing out at a sunset that cascades over the ocean, viewed from the summit of a majestic flat-topped peak that has stood as witness to the passage of time for hundreds of millions of years. <mark class="hl">This is Table Mountain.</mark></p></div>
-              <div class="w-foot"><strong class="w-title">Risen from the sea</strong><span class="w-meta">Galore SA, April 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="why-you-cant-trust-grok-4s-benchmarks" data-group="pov">
-            <a class="card w-card" href="https://gadget.co.za/grok4sal78f/" target="_blank" rel="noopener" data-cursor="Read" style="--tilt:-0.9deg;--c:#5f7600">
-              <span class="t-cursor" style="--d:5.9s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Gadget</b></span>
-              <div class="w-top"><span class="w-format">Opinion feature</span><span class="w-client">Own byline</span></div>
-              <div class="w-passage"><p>On paper, this suggests Musk’s creation might be one of the most powerful AI models yet developed. <mark class="hl">In practice, however</mark>, the announcement has been met with significant skepticism from the AI community and users alike.</p></div>
-              <div class="w-foot"><strong class="w-title">Why you can’t trust Grok 4’s benchmarks</strong><span class="w-meta">Gadget, July 2025</span><span class="w-go">Read on Gadget</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="changing-the-beat-of-hospitality" data-group="oped">
-            <a class="card w-card" href="writing/changing-the-beat-of-hospitality/" data-cursor="Read" style="--tilt:1.0deg;--c:#00284d">
-              <span class="t-cursor" style="--d:4.2s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Hospitality Marketplace</b></span>
-              <div class="w-top"><span class="w-format">Ghostwritten op-ed</span><span class="w-client"><img src="images/clients/radisson-red.webp" alt="Radisson RED" width="56" height="52"></span></div>
-              <div class="w-passage"><p>Such are the dreary narratives of yesteryear, but it’s time to throw those out, <mark class="hl">like so many soiled linens.</mark> Enter 2023, the year of good news.</p></div>
-              <div class="w-foot"><strong class="w-title">Changing the beat of hospitality</strong><span class="w-meta">Hospitality Marketplace, 2023</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="africa-health-2024-cape-town" data-group="press">
-            <a class="card w-card" href="writing/africa-health-2024-cape-town/" data-cursor="Read" style="--tilt:-0.5deg;--c:#004c93">
-              <span class="t-cursor" style="--d:2.5s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Bizcommunity</b></span>
-              <div class="w-top"><span class="w-format">Press release</span><span class="w-client"><img src="images/clients/africa-health.webp" alt="Africa Health" width="97" height="37"></span></div>
-              <div class="w-passage"><p>Now, in a significant shift, Africa Health 2024 is set to be hosted in Cape Town, following previous years’ events in Johannesburg. This marks <mark class="hl">the first time the conference will be held in the Mother City.</mark></p></div>
-              <div class="w-foot"><strong class="w-title">Africa Health 2024 relocates to Cape Town</strong><span class="w-meta">Bizcommunity, 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="chef-andre-hill" data-group="feature">
-            <a class="card w-card" href="writing/chef-andre-hill/" data-cursor="Read" style="--tilt:-1.1deg;--c:#5f7600">
-              <span class="t-cursor" style="--d:0.8s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>FoodBlogCT</b></span>
-              <div class="w-top"><span class="w-format">Profile feature</span><span class="w-client"><img src="images/clients/radisson-red.webp" alt="Radisson RED" width="56" height="52"></span></div>
-              <div class="w-passage"><p>From home-cooked Cape Malay flavours to the world’s finest tables, Andre Hill’s journey reminds us that <mark class="hl">food transcends boundaries.</mark></p></div>
-              <div class="w-foot"><strong class="w-title">Chef Andre Hill celebrates the flavours of Cape Town</strong><span class="w-meta">FoodBlogCT, April 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="sapvia-localisation-study" data-group="oped">
-            <a class="card w-card" href="writing/sapvia-localisation-study/" data-cursor="Read" style="--tilt:0.9deg;--c:#00284d">
-              <span class="t-cursor" style="--d:6.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>IOL Business Report</b></span>
-              <div class="w-top"><span class="w-format">Ghostwritten op-ed</span><span class="w-client">SAPVIA</span></div>
-              <div class="w-passage"><p>If we’re not careful, it’s the people of South Africa looking to make their households resilient against load shedding, who could ultimately bear the additional costs. … <mark class="hl">The catch-22 is not intractable.</mark></p></div>
-              <div class="w-foot"><strong class="w-title">SAPVIA shares insights from localisation study</strong><span class="w-meta">IOL Business Report, 2023</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="pioneering-progress" data-group="press">
-            <a class="card w-card" href="writing/pioneering-progress/" data-cursor="Read" style="--tilt:1.3deg;--c:#004c93">
-              <span class="t-cursor" style="--d:4.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Africa Science News</b></span>
-              <div class="w-top"><span class="w-format">Press release</span><span class="w-client"><img src="images/clients/africa-health.webp" alt="Africa Health" width="97" height="37"></span></div>
-              <div class="w-passage"><p>As the continent grapples with the rising burden of cancer, the intersection of oncology and radiology emerges as a complex landscape where <mark class="hl">cutting-edge advancements contend with pressing issues of accessibility</mark>, affordability, and healthcare system economics.</p></div>
-              <div class="w-foot"><strong class="w-title">Pioneering progress</strong><span class="w-meta">Africa Science News, August 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-          <div class="w-item" role="listitem" id="committed-to-conservation" data-group="press">
-            <a class="card w-card" href="writing/committed-to-conservation/" data-cursor="Read" style="--tilt:-0.7deg;--c:#5f7600">
-              <span class="t-cursor" style="--d:2.7s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Business Link</b></span>
-              <div class="w-top"><span class="w-format">Press release</span><span class="w-client"><img src="images/clients/table-mountain-aerial-cableway.webp" alt="Table Mountain Aerial Cableway" width="84" height="43"></span></div>
-              <div class="w-passage"><p>Maintaining this sanctuary in its pristine natural state over the past nine decades – as the city below expanded into the bustling metropolis we know and love today – is <mark class="hl">a remarkable feat of long-term conservation</mark> and sustainable tourism.</p></div>
-              <div class="w-foot"><strong class="w-title">Committed to conservation</strong><span class="w-meta">Business Link, May 2024</span><span class="w-go">Read</span></div>
-            </a>
-          </div>
-        </div>
-      </div>
+        </article>
+        <article class="sp sp-top" id="pencil-prompting-playbook" data-name="Pencil">
+          <a class="pic" href="https://community.trypencil.com/public/blogs/pencil-prompting-playbook-2026-04-07" target="_blank" rel="noopener" data-cursor="Read" tabindex="-1" aria-hidden="true"><img src="images/writing-covers/pencil-prompting-playbook.webp" alt="" width="1200" height="675"></a>
+          <div class="say is-brief"><p>Tools change. Models are replaced. Interfaces are redesigned. <mark class="hl">The ability to prompt any single tool is the least important skill you can develop.</mark></p></div>
+          <div class="tx"><p class="lab"><span>Pencil Community</span><span class="by"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></p><h3>Pencil Prompting Playbook</h3><p class="meta">1,100+ views.</p><div class="gos"><a class="go" href="https://community.trypencil.com/public/blogs/pencil-prompting-playbook-2026-04-07" target="_blank" rel="noopener" aria-label="Read: Pencil Prompting Playbook">Read</a><a class="go alt down" href="playbooks/Pencil-Prompting-Playbook-April-2026.pdf" download="Pencil-Prompting-Playbook-April-2026.pdf" aria-label="Download: Pencil Prompting Playbook">Download</a></div></div>
+        </article>
+        <article class="sp sp-top flip" id="product-and-packshot-fidelity-playbook">
+          <a class="pic" href="https://community.trypencil.com/public/blogs/product-and-packshot-fidelity-playbook-2026-04-07" target="_blank" rel="noopener" data-cursor="Read" tabindex="-1" aria-hidden="true"><img src="images/writing-covers/product-and-packshot-fidelity-playbook.webp" alt="" width="1200" height="675"></a>
+          <div class="say is-brief"><p><mark class="hl">The product is the source of truth.</mark> Colours, labels, typography, proportions, surface detail.</p></div>
+          <div class="tx"><p class="lab"><span>Pencil Community</span><span class="by"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></p><h3>Product and Packshot Fidelity Playbook</h3><div class="gos"><a class="go" href="https://community.trypencil.com/public/blogs/product-and-packshot-fidelity-playbook-2026-04-07" target="_blank" rel="noopener" aria-label="Read: Product and Packshot Fidelity Playbook">Read</a><a class="go alt down" href="playbooks/Pencil-Product-Placement-Playbook-2026.pdf" download="Pencil-Product-Placement-Playbook-2026.pdf" aria-label="Download: Product and Packshot Fidelity Playbook">Download</a></div><a class="rel" href="#mythopoeic">Mythopoeic</a></div>
+        </article>
+        <article class="sp sp-top" id="seedance-in-pencil">
+          <a class="pic" href="https://community.trypencil.com/public/blogs/seedance-in-pencil-2026-12-03" target="_blank" rel="noopener" data-cursor="Read" tabindex="-1" aria-hidden="true"><img src="images/writing-covers/seedance-in-pencil.webp" alt="" width="1200" height="675"></a>
+          <div class="say is-brief"><p>Once you try these models you may find it difficult to go back to any other video model you’ve used before. They’re that good!</p></div>
+          <div class="tx"><p class="lab"><span>Pencil Community</span><span class="by"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></p><h3>Seedance in Pencil</h3><div class="gos"><a class="go" href="https://community.trypencil.com/public/blogs/seedance-in-pencil-2026-12-03" target="_blank" rel="noopener" aria-label="Read: Seedance in Pencil">Read</a></div></div>
+        </article>
+        <article class="sp sp-duo can-split">
+          <div class="hf is-dark" id="the-news-drop" style="--g:#004c93"><div class="tx"><p class="lab"><i></i><span class="by">Pencil</span></p><div class="say is-short"><p>Pencil’s weekly AI news update.</p></div><div class="foot"><h3>The News Drop</h3><div class="gos"><a class="go" href="news-drop/" aria-label="Read: The News Drop">Read</a></div></div></div></div>
+          <div class="hf" id="multiplayer-pencil" style="--g:#ffffff"><div class="tx"><p class="lab"><span>Social caption</span><span class="by"><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></span></p><div class="say"><p>Multiplayer Pencil.</p><p>AI-infused marketing mind meld loading.</p><p>The limitless possibility-space of AI-enabled creation can feel bewildering. <mark class="hl">Don’t fly in solo.</mark> Bring your creative crew along on the AI journey.</p><p>Book a Demo today!</p></div><div class="foot"><h3>Multiplayer Pencil</h3><p class="meta">LinkedIn, 2026</p></div></div></div>
+        </article>
+        <article class="sp sp-duo can-split" data-name="Points of view">
+          <div class="hf" id="the-ai-detector-dilemma" style="--g:#ffffff"><div class="tx"><p class="lab"><span>Opinion feature</span><span class="by">Own byline</span></p><div class="say"><p>Using an AI detector to catch a modern LLM is <mark class="hl">like sending a 1990s-era MS Office Paperclip Helper to fight a T1000</mark> from the Terminator movies. The LLM is a trillion-parameter model trained on supercomputer clusters; the detector is a thin classifier guessing from shallow patterns.</p></div><div class="foot"><h3>The AI detector dilemma</h3><p class="meta">Gadget, October 2025</p><div class="gos"><a class="go" href="https://gadget.co.za/aidetector36t/" target="_blank" rel="noopener" aria-label="Read on Gadget: The AI detector dilemma">Read on Gadget</a></div></div></div></div>
+          <div class="hf is-dark" id="blood-books-and-bots" style="--g:#00284d"><div class="tx"><p class="lab"><span>Essay</span><span class="by">Own byline</span></p><div class="say is-brief"><p>AI is not cheating. AI is not moral decay. It’s not a moral virtue either. It’s technology. It’s a tool. <mark class="hl">AI is the new brush.</mark> The new pen, the new keyboard, and the new camera.</p></div><div class="foot"><h3>Blood, Books and Bots</h3><p class="meta">2025</p><div class="gos"><a class="go" href="writing/blood-books-and-bots/" aria-label="Read: Blood, Books and Bots">Read</a></div></div></div></div>
+        </article>
+        <article class="sp sp-duo can-split">
+          <div class="hf" id="what-in-the-smr" style="--g:#eef4fa"><div class="tx"><p class="lab"><span>Explainer</span><span class="by">Deep Atomic</span></p><div class="say"><p>Generative AI and the digital economy are advancing at breakneck pace, but looming energy shortfalls could thwart Big Tech’s best-laid plans for expansion. The worldwide race for reliable, clean energy has become <mark class="hl">a high-stakes game where digital progress and climate survival hang in the balance.</mark></p></div><div class="foot"><h3>“What in the SMR…?!”</h3><p class="meta">Deep Atomic, 2025</p><div class="gos"><a class="go" href="writing/what-in-the-smr/" aria-label="Read: “What in the SMR…?!”">Read</a></div></div></div></div>
+          <div class="hf is-dark" id="why-you-cant-trust-grok-4s-benchmarks" style="--g:#5f7600"><div class="tx"><p class="lab"><span>Opinion feature</span><span class="by">Own byline</span></p><div class="say"><p>On paper, this suggests Musk’s creation might be one of the most powerful AI models yet developed. <mark class="hl">In practice, however</mark>, the announcement has been met with significant skepticism from the AI community and users alike.</p></div><div class="foot"><h3>Why you can’t trust Grok 4’s benchmarks</h3><p class="meta">Gadget, July 2025</p><div class="gos"><a class="go" href="https://gadget.co.za/grok4sal78f/" target="_blank" rel="noopener" aria-label="Read on Gadget: Why you can’t trust Grok 4’s benchmarks">Read on Gadget</a></div></div></div></div>
+        </article>
+        <article class="sp sp-duo can-split" data-name="Ghostwritten op-eds">
+          <div class="hf is-dark" id="reimagining-mining-and-climate" style="--g:#00284d"><div class="tx"><p class="lab"><span>Ghostwritten op-ed</span><span class="by">Kearney</span></p><div class="say"><p>In Africa, there are foundational elements of social and economic development, which are equally if not more important than the energy transition. … From a South African perspective, coal remains a critical commodity to help us reliably navigate the energy transition – <mark class="hl">we cannot simply switch it off.</mark></p></div><div class="foot"><h3>Reimagining mining and climate</h3><p class="meta">Sunday Times, February 2024</p><div class="gos"><a class="go" href="writing/reimagining-mining-and-climate/" aria-label="Read: Reimagining mining and climate">Read</a></div></div></div></div>
+          <div class="hf" id="a-symphony-of-solutions" style="--g:#eef4fa"><div class="tx"><p class="lab"><span>Ghostwritten op-ed</span><span class="by"><img src="images/clients/scatec.webp" alt="Scatec" width="132" height="27"></span></p><div class="say"><p>The government must grapple with <mark class="hl">a complex balancing act</mark>, reconciling the urgent need for energy security in the face of some of the world’s worst loadshedding, with the need to secure long-term sustainability.</p></div><div class="foot"><h3>A symphony of solutions</h3><p class="meta">Engineering News, May 2024</p><div class="gos"><a class="go" href="writing/a-symphony-of-solutions/" aria-label="Read: A symphony of solutions">Read</a></div></div></div></div>
+        </article>
+        <article class="sp sp-duo can-split">
+          <div class="hf" id="changing-the-beat-of-hospitality" style="--g:#ffffff"><div class="tx"><p class="lab"><span>Ghostwritten op-ed</span><span class="by"><img src="images/clients/radisson-red.webp" alt="Radisson RED" width="56" height="52"></span></p><div class="say is-brief"><p>Such are the dreary narratives of yesteryear, but it’s time to throw those out, <mark class="hl">like so many soiled linens.</mark> Enter 2023, the year of good news.</p></div><div class="foot"><h3>Changing the beat of hospitality</h3><p class="meta">Hospitality Marketplace, 2023</p><div class="gos"><a class="go" href="writing/changing-the-beat-of-hospitality/" aria-label="Read: Changing the beat of hospitality">Read</a></div></div></div></div>
+          <div class="hf is-dark" id="sapvia-localisation-study" style="--g:#004c93"><div class="tx"><p class="lab"><span>Ghostwritten op-ed</span><span class="by">SAPVIA</span></p><div class="say"><p>If we’re not careful, it’s the people of South Africa looking to make their households resilient against load shedding, who could ultimately bear the additional costs. … <mark class="hl">The catch-22 is not intractable.</mark></p></div><div class="foot"><h3>SAPVIA shares insights from localisation study</h3><p class="meta">IOL Business Report, 2023</p><div class="gos"><a class="go" href="writing/sapvia-localisation-study/" aria-label="Read: SAPVIA shares insights from localisation study">Read</a></div></div></div></div>
+        </article>
+        <article class="sp sp-duo can-split" data-name="Press releases">
+          <div class="hf is-dark" id="esther-mahlangu-retrospective" style="--g:#004c93"><div class="tx"><p class="lab"><span>Press release</span><span class="by">Iziko Museums of South Africa</span></p><div class="say"><p>Transcending the boundaries of canvas and mural, Mahlangu’s work displays <mark class="hl">an inimitable fluency across diverse mediums</mark>, from small, treasured keepsakes to vast public installations and murals.</p></div><div class="foot"><h3>“Then I Knew I Was Good at Painting”</h3><p class="meta">Iziko Museums, January 2024</p><div class="gos"><a class="go" href="writing/esther-mahlangu-retrospective/" aria-label="Read: “Then I Knew I Was Good at Painting”">Read</a></div></div></div></div>
+          <div class="hf" id="baby-rose-sa-swimstar" style="--g:#ffffff"><div class="tx"><p class="lab"><span>Human-interest press release</span><span class="by"><img src="images/clients/virgin-active.webp" alt="Virgin Active" width="87" height="42"></span></p><div class="say"><p>Her infectious joy and indefatigable spirit are inspirational. <mark class="hl">The ripples of her laughter and the splashes of her tiny hands</mark> vividly remind us that there is always hope, even in the darkest moments of despair.</p></div><div class="foot"><h3>Baby Rose: SA swimstar</h3><p class="meta">Good Things Guy, March 2024</p><div class="gos"><a class="go" href="writing/baby-rose-sa-swimstar/" aria-label="Read: Baby Rose: SA swimstar">Read</a></div></div></div></div>
+        </article>
+        <article class="sp sp-duo can-split">
+          <div class="hf" id="pioneering-progress" style="--g:#ffffff"><div class="tx"><p class="lab"><span>Press release</span><span class="by"><img src="images/clients/africa-health.webp" alt="Africa Health" width="97" height="37"></span></p><div class="say"><p>As the continent grapples with the rising burden of cancer, the intersection of oncology and radiology emerges as a complex landscape where <mark class="hl">cutting-edge advancements contend with pressing issues of accessibility</mark>, affordability, and healthcare system economics.</p></div><div class="foot"><h3>Pioneering progress</h3><p class="meta">Africa Science News, August 2024</p><div class="gos"><a class="go" href="writing/pioneering-progress/" aria-label="Read: Pioneering progress">Read</a></div></div></div></div>
+          <div class="hf is-dark" id="committed-to-conservation" style="--g:#00284d"><div class="tx"><p class="lab"><span>Press release</span><span class="by">Table Mountain Aerial Cableway</span></p><div class="say"><p>Maintaining this sanctuary in its pristine natural state over the past nine decades – as the city below expanded into the bustling metropolis we know and love today – is <mark class="hl">a remarkable feat of long-term conservation</mark> and sustainable tourism.</p></div><div class="foot"><h3>Committed to conservation</h3><p class="meta">Business Link, May 2024</p><div class="gos"><a class="go" href="writing/committed-to-conservation/" aria-label="Read: Committed to conservation">Read</a></div></div></div></div>
+        </article>
+        <article class="sp sp-duo can-split" data-name="Features">
+          <div class="hf" id="risen-from-the-sea" style="--g:#eef4fa"><div class="tx"><p class="lab"><span>Destination feature</span><span class="by"><img src="images/clients/table-mountain-aerial-cableway.webp" alt="Table Mountain Aerial Cableway" width="84" height="43"></span></p><div class="say"><p>Imagine gazing out at a sunset that cascades over the ocean, viewed from the summit of a majestic flat-topped peak that has stood as witness to the passage of time for hundreds of millions of years. <mark class="hl">This is Table Mountain.</mark></p></div><div class="foot"><h3>Risen from the sea</h3><p class="meta">Galore SA, April 2024</p><div class="gos"><a class="go" href="writing/risen-from-the-sea/" aria-label="Read: Risen from the sea">Read</a></div></div></div></div>
+          <div class="hf is-dark" id="chef-andre-hill" style="--g:#5f7600"><div class="tx"><p class="lab"><span>Profile feature</span><span class="by">Radisson RED</span></p><div class="say is-brief"><p>From home-cooked Cape Malay flavours to the world’s finest tables, Andre Hill’s journey reminds us that <mark class="hl">food transcends boundaries.</mark></p></div><div class="foot"><h3>Chef Andre Hill celebrates the flavours of Cape Town</h3><p class="meta">FoodBlogCT, April 2024</p><div class="gos"><a class="go" href="writing/chef-andre-hill/" aria-label="Read: Chef Andre Hill celebrates the flavours of Cape Town">Read</a></div></div></div></div>
+        </article>
+      </div></div>
     </section>
 
     <section class="screen screen-reel" id="showreel" data-tone="night" aria-label="Showreel">
@@ -790,6 +486,7 @@
           <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://www.instagram.com/iii.mikey/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" href="https://www.youtube.com/@michaelwhyle4516" target="_blank" rel="noopener">YouTube</a>
         </div>
         <p class="contact-credit">Made with the help of Claude<br>&copy; 2027 Mike Whyle</p>
       </div>
@@ -898,6 +595,7 @@
   <script src="js/vendor/gsap.min.js?v=3" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3" defer></script>
   <script src="js/vendor/lenis.min.js?v=3" defer></script>
+  <script src="js/magazine.js?v=20270101a" defer></script>
   <script src="js/site.js?v=20270101a" defer></script>
 </body>
 </html>

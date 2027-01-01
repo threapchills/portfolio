@@ -18,7 +18,8 @@
   <link rel="preload" href="assets/fonts/cabin-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fanwood-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v={{V}}">
-  <noscript><style>html.is-loading .loader { display: none; } html.is-loading body { height: auto; overflow: visible; } .is-loading .top { opacity: 1; position: absolute; } .top-menu { display: none; } .mag-turn { display: none; }</style></noscript>
+  <link rel="stylesheet" href="css/magazine.css?v={{V}}">
+  <noscript><style>html.is-loading .loader { display: none; } html.is-loading body { height: auto; overflow: visible; } .is-loading .top { opacity: 1; position: absolute; } .top-menu { display: none; }</style></noscript>
 </head>
 <body class="home">
 
@@ -32,6 +33,7 @@
   <a class="skip" href="#code">Skip to the work</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Viewer" hidden><button class="box-close" id="box-close" type="button">Close</button><div class="box-stage" id="box-stage"></div></div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
   <div class="cur" id="cur" aria-hidden="true"><div class="cur-disc"><span></span></div></div>
 
   <header class="top on-sky" id="top">
@@ -122,16 +124,16 @@
                 <p>&ldquo;Mike&rsquo;s an excellent writer with a clear and knowledgeable passion for all things AI&hellip;</p>
                 <p>Mike&rsquo;s output is fantastic and increasingly wide-ranging - the quality is always great&hellip;<br>Moreover, he&rsquo;s a fast worker who is <mark class="hl">able to distill complex subject matter to simple outputs.</mark>&rdquo;</p>
               </blockquote>
-              <figcaption><strong>Tim Bowers</strong><span>Head of Education &amp; Enablement, Pencil</span></figcaption>
+              <figcaption><strong>Tim Bowers</strong><span>Head of Education &amp; Enablement,&nbsp;Pencil</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:0.9deg">
               <span class="t-cursor" style="--c:#5f7600;--d:-2.4s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Nic</b></span>
-              <blockquote><p>&ldquo;Mike&rsquo;s <mark class="hl">strategic thinking and content writing</mark> are top notch.&rdquo;</p></blockquote>
-              <figcaption><strong>Nic Latouf</strong><span>Serial Entrepreneur &amp; Founder, Lekker Network</span></figcaption>
+              <blockquote><p>&ldquo;Mike&rsquo;s <mark class="hl">strategic thinking and content writing</mark> are top&nbsp;notch.&rdquo;</p></blockquote>
+              <figcaption><strong>Nic Latouf</strong><span>Serial Entrepreneur &amp; Founder, Lekker&nbsp;Network</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:-1.3deg">
               <span class="t-cursor" style="--c:#00284d;--d:-4.1s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Elb&eacute;</b></span>
-              <blockquote><p>&ldquo;Mike&rsquo;s work was <mark class="hl">exceptionally insightful</mark> and his deliverables are always of excellent quality.&rdquo;</p></blockquote>
+              <blockquote><p>&ldquo;Mike&rsquo;s work was <mark class="hl">exceptionally insightful</mark> and his deliverables are always of excellent&nbsp;quality.&rdquo;</p></blockquote>
               <figcaption><strong>Elb&eacute; Smith</strong><span>CEO, TQ Group</span></figcaption>
             </figure>
           </div>
@@ -141,14 +143,14 @@
               <blockquote>
                 <p>&ldquo;You know Pencil better than anyone on the team. That knowledge shows in everything you write, and it&rsquo;s why support, CS and product bring their documentation gaps straight to you&hellip;</p>
                 <p>You found an ingenious way to solve [the challenge of keeping the help centre up to date]: you designed an AI pipeline that connects Slack, Intercom, Linear and Notion, with you reviewing every change&hellip;</p>
-                <p>You&rsquo;ve also <mark class="hl">grown from using AI tools well to building systems with them</mark>, and you keep a close eye on the industry. That combination is rare and great.&rdquo;</p>
+                <p>You&rsquo;ve also <mark class="hl">grown from using AI tools well to building systems with them</mark>, and you keep a close eye on the industry. That combination is rare and&nbsp;great.&rdquo;</p>
               </blockquote>
-              <figcaption><strong>Josefina Blattmann</strong><span>Head of Marketing, Pencil</span></figcaption>
+              <figcaption><strong>Josefina Blattmann</strong><span>Head of Marketing,&nbsp;Pencil</span></figcaption>
             </figure>
             <figure class="card t-card" style="--tilt:-0.7deg">
               <span class="t-cursor" style="--c:#004c93;--d:-1.3s" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1l13.2 7.4-6.1 1.5-3 5.7z"/></svg><b>Bradley</b></span>
               <blockquote>
-                <p>&ldquo;Mike&hellip; the master of turning client ideas and content briefs into engaging stories, the champion of clever copy, and <mark class="hl">the guy who always found just the right word.</mark></p>
+                <p>&ldquo;Mike&hellip; the master of turning client ideas and content briefs into engaging stories, the champion of clever copy, and <mark class="hl">the guy who always found just the right&nbsp;word.</mark></p>
                 <p>Your talent for crafting magic with words has been an incredible asset to our team&hellip;&rdquo;</p>
               </blockquote>
               <figcaption><strong>Bradley Howland</strong><span>CEO &amp; Owner, Alkemi Collective</span></figcaption>
@@ -175,107 +177,62 @@
       </div>
     </section>
 
-    <!-- creative tech: a magazine. Each article is a page (the two agents take a
-         spread each); site.js binds them. Without it they are a plain list. -->
-    <section class="code" id="code" data-tone="night" aria-labelledby="code-title">
-      <div class="mag-stage" id="code-stage">
-        <div class="wrap mag-head">
-          <h2 class="title" id="code-title" data-rise>Creative Tech</h2>
-          <div class="mag-turn">
-            <button type="button" class="mag-prev" aria-label="Previous page"><span aria-hidden="true">&larr;</span></button>
-            <button type="button" class="mag-next" aria-label="Next page"><span aria-hidden="true">&rarr;</span></button>
+    <!-- the work: four magazines, one to a section. Each <article> is a spread, a picture
+         or two facing pages; js/magazine.js binds them so that they turn. Without it
+         they are stacked one under the other. -->
+    <section class="mz" id="code" data-tone="night" data-title="Creative tech" aria-labelledby="code-title">
+      <div class="mz-stage"><div class="mz-book">
+        <article class="sp sp-cover">
+          <div class="pic" style="--pos:60% 40%">{{CT_COVER}}</div>
+          <div class="cv"><h2 class="title" id="code-title">Creative tech</h2></div>
+        </article>
+        <article class="sp sp-page" data-name="Help Centre agent">
+          <a class="pic pg-flow" href="projects/help-centre-agent/" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="flow"><span class="flow-step"><b>1</b><span><strong>A request arrives</strong><i>&ldquo;The export button has moved.&rdquo;</i></span></span><span class="flow-step"><b>2</b><span><strong>Claude reads</strong><i>Slack, Linear, Notion, Google Drive and the live help centre</i></span></span><span class="flow-step"><b>3</b><span><strong>Claude plans</strong><i>New article or update, with exact before-and-after edits</i></span></span><span class="flow-step is-gate"><b>4</b><span><strong>A person approves</strong><i>Draft, live or no. Nothing changes until then.</i></span></span><span class="flow-step"><b>5</b><span><strong>Claude writes</strong><i>Only to Intercom. Only the lines in the plan.</i></span></span><span class="flow-step"><b>6</b><span><strong>Read back, logged</strong><i>Did the change land? Source and status are recorded.</i></span></span></span></a>
+          <div class="tx">
+            <p class="lab"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
+            <p class="kick">Help Centre agent</p>
+            <h3>Keeping a <span class="nb">fast-moving</span> product&rsquo;s help centre honest</h3>
+            <p class="copy has-cap">I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days&nbsp;to&nbsp;hours.</p>
+            <div class="gos"><a class="go" href="projects/help-centre-agent/" aria-label="Read about the Help Centre agent">Read</a></div>
           </div>
-        </div>
-        <div class="mag" id="code-mag" data-title="Creative Tech">
-
-          <article class="pg pg-feature" data-name="Help Centre agent">
-            <a class="pg-pic pg-flow" href="projects/help-centre-agent/" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="flow"><span class="flow-step"><b>1</b><span><strong>A request arrives</strong><i>&ldquo;The export button has moved.&rdquo;</i></span></span><span class="flow-step"><b>2</b><span><strong>Claude reads</strong><i>Slack, Linear, Notion, Google Drive and the live help centre</i></span></span><span class="flow-step"><b>3</b><span><strong>Claude plans</strong><i>New article or update, with exact before-and-after edits</i></span></span><span class="flow-step is-gate"><b>4</b><span><strong>A person approves</strong><i>Draft, live or no. Nothing changes until then.</i></span></span><span class="flow-step"><b>5</b><span><strong>Claude writes</strong><i>Only to Intercom. Only the lines in the plan.</i></span></span><span class="flow-step"><b>6</b><span><strong>Read back, logged</strong><i>Did the change land? Source and status are recorded.</i></span></span></span></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
-              <p class="pg-kicker">Help Centre agent</p>
-              <h3>Keeping a <span class="nb">fast-moving</span> product&rsquo;s help centre honest</h3>
-              <p class="pg-copy has-cap">I built an agentic pipeline that kept Pencil&rsquo;s help centre, and the AI support agent answering from it, in step with a product shipping weekly. Claude reads Slack, Linear and Notion, plans surgical edits, and writes to Intercom only after a human approves. From June: 45 new articles, 75-plus updates, 15 retired, urgent fixes cut from three days&nbsp;to&nbsp;hours.</p>
-              <a class="pg-go" href="projects/help-centre-agent/" aria-label="Read about the Help Centre agent">Read</a>
-            </div>
-          </article>
-
-          <article class="pg pg-feature" data-name="Release-notes agent">
-            <a class="pg-pic pg-notes" href="projects/help-centre-agent/#outcome" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="notes"><span class="nt-head"><i></i><i>Feature release notes</i><i class="is-gate">One-word human approval</i><i>Community posts</i></span><span class="nt-row" style="--i:0"><b>Mon</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:1"><b>Tue</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:2"><b>Wed</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:3"><b>Thu</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:4"><b>Fri</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span></span></a>
-            <div class="pg-txt">
-              <p class="pg-label"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
-              <h3><span class="nb">Release-notes</span> agent</h3>
-              <p class="pg-copy has-cap">Feature release notes needed to reach Pencil&rsquo;s Community page on Gradual every weekday, without the manual work. I built a robust automated solution that turns them into posts after a one-word human approval. It&rsquo;s still in use today.</p>
-              <a class="pg-go" href="projects/help-centre-agent/#outcome" aria-label="Read about the release-notes agent">Read</a>
-            </div>
-          </article>
-
-{{PAGES}}
-        </div>
-        <div class="wrap mag-foot">
-          <button type="button" class="mag-prev" aria-label="Previous page"><span aria-hidden="true">&larr;</span></button>
-          <p class="mag-count" aria-live="polite"></p>
-          <button type="button" class="mag-next" aria-label="Next page"><span aria-hidden="true">&rarr;</span></button>
-        </div>
-        <ol class="wrap mag-index" id="code-index" aria-label="Pages in Creative Tech"></ol>
-      </div>
-    </section>
-
-    <!-- design and film: still in their old layout, in the new colours, until the next stage -->
-    <section class="screen" id="design" data-tone="night" aria-label="Design">
-      <div class="wrap">
-        <h2 class="title" data-rise>Design</h2>
-        <div class="d-grid" id="design-grid" role="list">
-{{BOARDS}}
-        </div>
-      </div>
-    </section>
-
-    <section class="screen" id="film" data-tone="night" aria-label="Film">
-      <div class="rail" id="film-rail" aria-label="The films">
-        <div class="rail-stage">
-          <div class="rail-track" id="film-track">
-            <div class="rail-intro">
-              <h2 class="title" data-rise>The films</h2>
-              <p class="rail-sub">09 films</p>
-            </div>
-            <a class="film" href="projects/wishfish/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/wishfish.webp" data-loop="wishfish"></video></span><span class="film-title">WishFish</span><span class="film-tag">Short film</span></a>
-            <a class="film" href="projects/kalimba/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/kalimba.webp" data-loop="kalimba"></video></span><span class="film-title">Kalimba</span><span class="film-tag">The Brandtech Group GenAI Film Competition</span></a>
-            <a class="film" href="projects/mikey/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mikey.webp" data-loop="mikey"></video></span><span class="film-title">Mikey</span><span class="film-tag">Spec film</span></a>
-            <a class="film" href="projects/ramses/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ramses.webp" data-loop="ramses"></video></span><span class="film-title">Ramses</span><span class="film-tag">Runway 2026 Film Competition</span></a>
-            <a class="film" href="projects/mythopoeic/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/mythopoeic.webp" data-loop="mythopoeic"></video></span><span class="film-title">Mythopoeic</span><span class="film-tag">Spec ad</span></a>
-            <a class="film" href="projects/nobody-wears-it-better/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/nobody-wears-it-better.webp" data-loop="nobody-wears-it-better"></video></span><span class="film-title">Nobody Wears It Better</span><span class="film-tag">Spec / Mikey</span></a>
-            <a class="film" href="https://www.youtube.com/watch?v=JgBicFpTIDM" target="_blank" rel="noopener" data-cursor="Watch"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/vast-island.webp" data-loop="vast-island"></video></span><span class="film-title">Vast Island</span><span class="film-tag">Trailer</span></a>
-            <a class="film" href="projects/ice-tea/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/ice-tea.webp" data-loop="ice-tea"></video></span><span class="film-title">Ice Tea</span><span class="film-tag">Personal / Creative Concept</span></a>
-            <a class="film" href="projects/tale-of-twins/" data-cursor="Open"><span class="film-frame"><video muted loop playsinline preload="auto" poster="images/posters/tale-of-twins.webp" data-loop="tale-of-twins"></video></span><span class="film-title">Tale of Twins</span><span class="film-tag">Personal / For Fun</span></a>
+        </article>
+        <article class="sp sp-page flip" data-name="Release-notes agent">
+          <a class="pic pg-notes" href="projects/help-centre-agent/#outcome" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="notes"><span class="nt-head"><i></i><i>Feature release notes</i><i class="is-gate">One-word human approval</i><i>Community posts</i></span><span class="nt-row" style="--i:0"><b>Mon</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:1"><b>Tue</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:2"><b>Wed</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:3"><b>Thu</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span><span class="nt-row" style="--i:4"><b>Fri</b><span class="nt-doc"><svg viewBox="0 0 64 76"><rect x="1" y="1" width="62" height="74" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><path d="M13 19h40M13 33h32M13 47h40M13 61h22" stroke="#BCD0E5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-yes"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2F4A1F" stroke="#A3C614" stroke-width="2.5"/><path d="M19 33l9 10 18-21" fill="none" stroke="#DDEB9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nt-post"><svg viewBox="0 0 90 74"><rect x="1" y="1" width="88" height="72" rx="6" fill="#003d78" stroke="#80A8CF" stroke-width="1.5"/><rect x="11" y="11" width="68" height="24" rx="3" fill="#80A8CF"/><path d="M11 47h68M11 60h44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span></span></span></a>
+          <div class="tx">
+            <p class="lab"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
+            <h3><span class="nb">Release-notes</span> agent</h3>
+            <p class="copy has-cap">Feature release notes needed to reach Pencil&rsquo;s Community page on Gradual every weekday, without the manual work. I built a robust automated solution that turns them into posts after a one-word human approval. It&rsquo;s still in use today.</p>
+            <div class="gos"><a class="go" href="projects/help-centre-agent/#outcome" aria-label="Read about the release-notes agent">Read</a></div>
           </div>
-          <div class="rail-progress" aria-hidden="true"><span id="film-progress"></span></div>
-        </div>
-      </div>
-
+        </article>
+{{CT}}
+      </div></div>
     </section>
 
-    <!-- the writing: one card per piece, the piece's own words on its face -->
-    <section class="work" id="writing" aria-labelledby="work-title">
-      <div class="wrap">
-        <p class="eyebrow">{{COUNT}} pieces</p>
-        <h2 class="title title-xl" id="work-title" data-rise>Writing</h2>
-      </div>
-      <div class="pubs" aria-label="Published in">
-        <p class="pubs-label">Published in</p>
-        <div class="pubs-window">
-          <ul class="pubs-track" data-marquee>
-            <li>Sunday Times</li><li>Engineering News</li><li>IOL Business Report</li><li>Gadget</li><li>Bizcommunity</li><li>iAfrica</li><li>Good Things Guy</li><li>Hospitality Marketplace</li><li>Essential Flavours</li><li>Galore SA</li>
-          </ul>
-        </div>
-      </div>
-      <div class="wrap">
-        <div class="filters" role="group" aria-label="Filter by format">
-{{FILTERS}}
-        </div>
-        <div class="w-grid" id="work-grid" role="list">
-{{CARDS}}
-        </div>
-      </div>
+    <section class="mz" id="design" data-tone="night" data-title="Graphic design" aria-labelledby="design-title">
+      <div class="mz-stage"><div class="mz-book">
+{{DESIGN}}
+      </div></div>
+    </section>
+
+    <section class="mz" id="film" data-tone="night" data-title="AI filmmaking" aria-labelledby="film-title">
+      <div class="mz-stage"><div class="mz-book">
+{{FILM}}
+      </div></div>
+    </section>
+
+    <section class="mz" id="writing" data-tone="night" data-title="Writing" aria-labelledby="writing-title">
+      <div class="mz-stage"><div class="mz-book">
+        <article class="sp sp-cover cv-words is-dark">
+          <div class="cv">
+            <h2 class="title" id="writing-title">Writing</h2>
+            <div class="pubs-in"><p>Published in</p>
+              <ul><li>Sunday Times</li><li>Engineering News</li><li>IOL Business Report</li><li>Gadget</li><li>Bizcommunity</li><li>iAfrica</li><li>Good Things Guy</li><li>Hospitality Marketplace</li><li>Essential Flavours</li><li>Galore SA</li></ul>
+            </div>
+          </div>
+        </article>
+{{WRITING}}
+      </div></div>
     </section>
 
     <section class="screen screen-reel" id="showreel" data-tone="night" aria-label="Showreel">
@@ -386,6 +343,7 @@
           <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://www.instagram.com/iii.mikey/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" href="https://www.youtube.com/@michaelwhyle4516" target="_blank" rel="noopener">YouTube</a>
         </div>
         <p class="contact-credit">Made with the help of Claude<br>&copy; 2027 Mike Whyle</p>
       </div>
@@ -404,6 +362,7 @@
   <script src="js/vendor/gsap.min.js?v=3" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3" defer></script>
   <script src="js/vendor/lenis.min.js?v=3" defer></script>
+  <script src="js/magazine.js?v={{V}}" defer></script>
   <script src="js/site.js?v={{V}}" defer></script>
 </body>
 </html>
