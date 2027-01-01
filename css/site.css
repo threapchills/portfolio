@@ -396,13 +396,15 @@ html.is-loading body { height: 100svh; overflow: hidden; }
    ============================================================ */
 main > .hero { padding: 0; z-index: 1; background: var(--sky); color: #fff; }
 .hero-stage { position: relative; overflow: hidden; background: var(--sky); }
-.hero-scene { position: relative; min-height: 100svh; padding-bottom: calc(var(--land-h) * 0.86 + var(--s5)); }
+.hero-scene { position: relative; min-height: 100svh; padding-bottom: calc(var(--land-h) * 0.91 + var(--s5)); }
 /* the PSD's own gradient, held darker behind the name and lighter behind the
    copy; site.js sets the four stops to where those actually fall */
 .hero-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #004b93 0, #00529a var(--k1, 30%), #0072bd var(--k2, 38%), #009be9 var(--k3, 47%), #00aaf9 var(--k4, 62%)); }
 .hero-sun { position: absolute; left: 0; top: 0; width: 90vmax; height: 90vmax; margin: -45vmax 0 0 -45vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), rgba(190, 232, 255, 0.07) 45%, transparent); opacity: 0; pointer-events: none; }
 .hero-view { position: absolute; inset: auto 0 0 0; height: var(--land-h); pointer-events: none; }
 .hero-land, .hero-mike { position: absolute; left: -1vw; bottom: calc(var(--land-h) * -0.05); width: var(--land-w); max-width: none; height: auto; }
+/* his T-shirt is the last sliver of the photo, so he stands exactly on the edge of the frame; the land runs on a little below it */
+.hero-mike { bottom: 0; transform-origin: 31.7% 100%; }
 .hero-mark { position: absolute; left: var(--hx); bottom: 7%; width: clamp(7rem, 11vw, 13rem); height: auto; }
 .hero-body { position: relative; padding: var(--name-top) var(--hx) 0; }
 .hero-name { font-size: 1rem; line-height: 0; }
@@ -639,7 +641,9 @@ main > .contact { padding-bottom: 0; }
   .hero-copy, .hero-box { grid-column: 1; grid-row: auto; max-width: 36rem; }
   .hero-copy { font-size: 1.45rem; }
   .hero-box span { font-size: 1.3rem; }
-  .hero-scene { padding-bottom: calc(var(--land-h) * 0.86 + var(--s6)); }
+  /* the white sheet laps over the foot of the scene, so he stands on top of that */
+  .hero-mike { bottom: calc(var(--s5) - 2px); }
+  .hero-scene { padding-bottom: calc(var(--land-h) * 0.91 + var(--s6) + var(--s5)); }
   main > .results { margin-top: calc(-1 * var(--s5)); }
   .results-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
   .mag { grid-template-columns: minmax(0, 1fr); }

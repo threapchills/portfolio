@@ -159,7 +159,7 @@
       ready.then(() => gsap.to([row.children], { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12, delay: 0.15 }));
 
       if (staged) {
-        let pan = 0, raise = 0, run = 0, over = 0;
+        let pan = 0, run = 0, over = 0, far = { y: 0, scale: 1 }, near = { y: 0, scale: 1 }, landFrom = 0;
         const measure = () => {
           const H = innerHeight;
           const whole = Math.max(0, scene.offsetHeight - H);
@@ -167,29 +167,33 @@
           pan = Math.min(whole, Math.max(0, $('#hero-words').offsetTop - 64 - 28));
           over = whole - pan;
           run = Math.round(pan + H * 0.62);
-          // at rest his hat already stands over the bottom edge; the scene then settles to its true horizon
-          const landH = land.offsetHeight, hat = scene.offsetHeight - landH * 0.95 + landH * 0.105;
-          const floor = row.offsetTop + row.offsetHeight + H * 0.1;
-          raise = clamp(hat - Math.max(H * 0.6, floor), 0, pan * 0.85 + 40);
+          // he always stands on the bottom edge, T-shirt showing. A wide, short screen has less room between the words and
+          // that edge, so he stands further off there, and comes closer as the words above him clear
+          const landH = land.offsetHeight, tall = mike.offsetHeight * 0.885;      // from the crown of his hat to the foot of the photo
+          const stand = (top, y) => { const room = H - top - Math.max(26, H * 0.038), scale = clamp(room / tall, 0.58, 1); return { scale, y: y + Math.max(0, tall * scale - room) }; };
+          far = stand(row.offsetTop + row.offsetHeight, -whole);
+          near = stand($('#hero-words').offsetTop + heroBox.offsetHeight - pan, -over);
+          landFrom = landH * 0.1 - whole;
           hero.style.setProperty('--hero-len', `${run + 2 * H}px`);
         };
         measure();
         const build = () => gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: () => '+=' + run, scrub: 0.5, invalidateOnRefresh: true } })
-          .fromTo(scene, { y: 0 }, { y: () => -pan, duration: 62, ease: 'sine.inOut' }, 6)
-          .fromTo(land, { y: () => -raise }, { y: 0, duration: 62, ease: 'sine.inOut' }, 6)
-          .fromTo(mike, { y: () => -raise + 16 }, { y: 0, duration: 70, ease: 'sine.inOut' }, 4)
+          .fromTo(scene, { y: 0 }, { y: () => -pan, duration: 54, ease: 'sine.inOut' }, 6)
+          .fromTo(land, { y: () => landFrom }, { y: () => -over, duration: 54, ease: 'sine.inOut' }, 6)
+          .fromTo(mike, { y: () => far.y }, { y: () => near.y, duration: 54, ease: 'sine.inOut' }, 6)
+          .fromTo(mike, { scale: () => far.scale }, { scale: () => near.scale, duration: 54, ease: 'sine.inOut' }, 22)
           .to(glyphs, { y: (i) => -60 - (i % 3) * 90, duration: 50, ease: 'sine.in', stagger: 1.5 }, 14)
           .to([row.children], { autoAlpha: 0, duration: 12, stagger: 2 }, 42)
           .fromTo(leadWords, veil, { ...clear, duration: 9, stagger: 26 / leadWords.length, ease: 'power2.out' }, 1)
           .fromTo(secondWords, veil, { ...clear, duration: 9, stagger: 14 / secondWords.length, ease: 'power2.out' }, 36)
-          .fromTo(heroBox, { autoAlpha: 0, scale: 0.72, rotation: -7, y: 90 }, { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: 17, ease: 'back.out(1.5)' }, 50)
+          .fromTo(heroBox, { autoAlpha: 0, scale: 0.72, rotation: -7, x: -110 }, { autoAlpha: 1, scale: 1, rotation: 0, x: 0, duration: 17, ease: 'back.out(1.5)' }, 50)
           .fromTo(boxHead, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 8, ease: 'power2.out' }, 62)
           .fromTo(boxText, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 10, ease: 'power2.out' }, 67)
           .fromTo(mark, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: () => -over, duration: 10, ease: 'power2.out' }, 74)
           .to({}, { duration: 12 }, 88);
         build();
         ScrollTrigger.addEventListener('refreshInit', () => { paintSky(); measure(); });
-        const rest = () => { if (scrollY < 4) { gsap.set(land, { y: -raise }); gsap.set(mike, { y: -raise + 16 }); } };
+        const rest = () => { if (scrollY < 4) { gsap.set(land, { y: landFrom }); gsap.set(mike, far); } };
         rest(); ScrollTrigger.addEventListener('refresh', rest);
         // and as the white sheet is drawn up, he leans back a little from it
         gsap.to('.hero-view', { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '.results', start: 'top bottom', end: 'top top', scrub: true } });
