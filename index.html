@@ -381,15 +381,8 @@
     <section class="screen screen-reel" id="showreel" data-tone="night" aria-label="Showreel">
       <div class="wrap">
         <div class="reel" id="reel">
-        <span class="reel-stills" aria-hidden="true">
-          <img src="images/showreel/still-2.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-1.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-3.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-4.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-5.webp" alt="" width="1600" height="900">
-          <img src="images/showreel/still-6.webp" alt="" width="1600" height="900">
-        </span>
-          <video class="reel-loop" id="reel-loop" src="showreel/mike-whyle-showreel-2026.mp4" muted loop playsinline preload="auto" poster="images/showreel/still-2.webp" aria-hidden="true"></video>
+          <img class="reel-still" src="images/showreel/still-2.webp" alt="" width="1600" height="900">
+          <video class="reel-loop" id="reel-loop" src="showreel/mike-whyle-showreel-2026.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
           <button class="reel-poster" id="reel-play" type="button" aria-label="Play the showreel, with sound" data-cursor="Play">
           </button>
         </div>
@@ -397,12 +390,11 @@
       </div>
     </section>
 
-    <section class="services" id="services" aria-labelledby="services-title">
+    <section class="services" id="services" data-tone="sky" aria-labelledby="services-title">
       <div class="wrap">
         <h2 class="title" id="services-title" data-rise>Services offered</h2>
-        <div class="service-grid">
-          <div class="service-col">
-          <details class="service" style="order:1">
+        <div class="service-grid" id="service-grid">
+          <details class="service">
             <summary>AI &amp; new media content solutions</summary>
             <ul>
               <li>AI integration, prompt engineering and automation orchestration.</li>
@@ -412,33 +404,7 @@
               <li>AI for marketing: benchmarking existing campaign assets against AI re-creations, with cost-benefit analysis.</li>
             </ul>
           </details>
-          <details class="service" style="order:3">
-            <summary>Workshops, training &amp; facilitation</summary>
-            <ul>
-              <li>Writing for impact: internal team workshops to help your team hone the craft of writing.</li>
-              <li>AI for content creators: intro to AI-augmented storytelling for creatives and digital marketers.</li>
-            </ul>
-          </details>
-          <details class="service" style="order:5">
-            <summary>Thought leadership &amp; editorial consulting</summary>
-            <ul>
-              <li>Ghost-writing for executives and founders.</li>
-              <li>Editorial planning, content calendars, campaign story arcs.</li>
-              <li>Research distillation and positioning papers.</li>
-              <li>Corporate storytelling, narrative reframing, media placement.</li>
-            </ul>
-          </details>
-          <details class="service" style="order:7">
-            <summary>Digital publishing &amp; platform support</summary>
-            <ul>
-              <li>Websites: strategy; UX; building and maintenance; continuous or once-off web content creation; CMS oversight.</li>
-              <li>Analytics reporting aligned to content goals.</li>
-              <li>Platform-specific social media content and campaigns with integrated multimedia storytelling.</li>
-            </ul>
-          </details>
-          </div>
-          <div class="service-col">
-          <details class="service" style="order:2">
+          <details class="service">
             <summary>Creative production &amp; storytelling</summary>
             <ul>
               <li>Multimedia scripting: audio, voice, video and motion.</li>
@@ -447,7 +413,14 @@
               <li>Visual narrative design using both AI and traditional tools.</li>
             </ul>
           </details>
-          <details class="service" style="order:4">
+          <details class="service">
+            <summary>Workshops, training &amp; facilitation</summary>
+            <ul>
+              <li>Writing for impact: internal team workshops to help your team hone the craft of writing.</li>
+              <li>AI for content creators: intro to AI-augmented storytelling for creatives and digital marketers.</li>
+            </ul>
+          </details>
+          <details class="service">
             <summary>Strategic content development</summary>
             <ul>
               <li>Long- and short-form writing: articles, blogs, op-eds, newsletters.</li>
@@ -456,7 +429,16 @@
               <li>Brand tone of voice, messaging architecture, content playbooks.</li>
             </ul>
           </details>
-          <details class="service" style="order:6">
+          <details class="service">
+            <summary>Thought leadership &amp; editorial consulting</summary>
+            <ul>
+              <li>Ghost-writing for executives and founders.</li>
+              <li>Editorial planning, content calendars, campaign story arcs.</li>
+              <li>Research distillation and positioning papers.</li>
+              <li>Corporate storytelling, narrative reframing, media placement.</li>
+            </ul>
+          </details>
+          <details class="service">
             <summary>Technical and specialised writing</summary>
             <ul>
               <li>Energy sector specialised communications.</li>
@@ -465,7 +447,15 @@
               <li>Official documents, submissions, business presentations and reports.</li>
             </ul>
           </details>
-          <details class="service" style="order:8">
+          <details class="service">
+            <summary>Digital publishing &amp; platform support</summary>
+            <ul>
+              <li>Websites: strategy; UX; building and maintenance; continuous or once-off web content creation; CMS oversight.</li>
+              <li>Analytics reporting aligned to content goals.</li>
+              <li>Platform-specific social media content and campaigns with integrated multimedia storytelling.</li>
+            </ul>
+          </details>
+          <details class="service">
             <summary>Brand strategy &amp; narrative alignment</summary>
             <ul>
               <li>Communication strategy for startups and mission-driven brands.</li>
@@ -473,7 +463,6 @@
               <li>Narrative consulting and ghost-writing for complex or technical subject matter.</li>
             </ul>
           </details>
-          </div>
         </div>
       </div>
     </section>

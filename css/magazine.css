@@ -164,6 +164,20 @@ main > .mz { padding: 0; background: #001f3d; }
 .mz-book.is-bound .sp:not(.is-woken) .hl { background-size: 0% 3px; }
 .hf.is-dark .hl, .is-dark .hl { background-image: linear-gradient(#a9cb1c, #a9cb1c); }
 
+/* ---- nothing that is read ever runs across the fold ---- */
+@media (min-width: 900px) {
+  .sp-cover.is-light .cv { justify-self: end; width: calc(var(--W) - var(--mid)); padding-left: calc(var(--pad) * 0.6); padding-right: 0; }
+  .sp-cover.is-light .title { max-width: none; white-space: nowrap; font-size: clamp(3.2rem, min(calc(var(--W) * 0.074), calc(var(--H) * 0.17)), 9.5rem); }
+  .sp-cover.at-top:not(.is-light) .title { font-size: clamp(3.4rem, min(calc(var(--W) * 0.082), calc(var(--H) * 0.18)), 10rem); }
+  .pubs-in ul { max-width: calc(var(--mid) - var(--pad) * 1.7); }
+  .sp-top .say p { max-width: calc(var(--mid) - var(--pad) * 1.7); }
+  .sp-top.flip .say { padding-left: max(var(--pad), calc(var(--mid) - var(--W) + var(--ph) * 1.7778 + var(--pad) * 0.7)); }
+  .sp-garment .side .tx { padding-left: max(var(--pad), calc(var(--mid) - min(calc(var(--H) * 0.8), calc(var(--W) * 0.46)) + var(--pad) * 0.7)); }
+  .sp-twins .hf { display: grid; }
+  .sp-wide:not(.flip) .tx, .sp-board.is-side .tx { padding-left: var(--pad); }
+  .sp-wide.flip .tx { padding-right: var(--pad); }
+}
+
 /* the sheet that comes down between two far places on the page */
 .veil { position: fixed; inset: 0; z-index: 55; display: none; background: var(--sky); }
 
@@ -211,7 +225,7 @@ main > .mz { padding: 0; background: #001f3d; }
 .mz-turn button:hover:not(:disabled) { background: var(--green); }
 .mz-turn button:disabled { opacity: 0.35; cursor: default; }
 .mz-bar :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-@media (min-width: 1600px) { .mz-bar { padding-inline: calc(4.2vw - 2px); } }
+@media (min-width: 900px) { .mz-bar { padding-inline: clamp(1.5rem, 4.2vw, 5rem); } }
 @media (max-width: 1420px) { .mz-index { gap: 1.1rem; } }
 @media (max-width: 1240px) {
   .mz-name { display: none; }
@@ -305,7 +319,8 @@ main > .mz { padding: 0; background: #001f3d; }
   .sp-stones .side .pic { order: 2; flex: none; width: 100%; aspect-ratio: 1600 / 894; }
   .sp-twins { background: #b4d4ce; }
   .sp-twins .hf { display: flex; flex: 1 1 0; background: none; } .sp-twins .hf .pic { flex: 1; }
-  .sp-twins .hf:first-child .pic img { object-position: 50% 100%; }
+  .sp-twins .hf:first-child { background: #fff; }
+  .sp-twins .hf:first-child .pic img { object-fit: contain; object-position: 50% 0; }
   .sp-twins .hf + .hf .pic img { object-fit: cover; object-position: 50% 70%; }
   .sp-twins .tx { background: #fff; }
   .has-mz .sp-twins[data-part="1"] .tx { display: none; }

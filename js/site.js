@@ -457,20 +457,47 @@
     document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
   }
 
-  /* ---- services open and close with some give ---- */
-  for (const d of $$('.service')) {
-    const summary = $('summary', d), body = $('ul', d);
-    summary.addEventListener('click', (e) => {
-      if (!motion) return;
-      e.preventDefault();
-      if (!d.open) {
-        d.open = true;
-        gsap.fromTo(body, { height: 0, autoAlpha: 0 }, { height: 'auto', autoAlpha: 1, duration: 0.6, ease: 'power3.out', clearProps: 'height', onComplete: () => ScrollTrigger.refresh() });
-        gsap.from($$('li', body), { y: 14, autoAlpha: 0, duration: 0.5, ease: 'power3.out', stagger: 0.05, delay: 0.08 });
-      } else {
-        gsap.to(body, { height: 0, autoAlpha: 0, duration: 0.4, ease: 'power3.inOut', onComplete: () => { d.open = false; gsap.set(body, { clearProps: 'all' }); ScrollTrigger.refresh(); } });
-      }
-    });
+  /* ---- services: on a wide screen one page that turns to the chosen name; on a phone each opens in place ---- */
+  const sg = $('#service-grid'), services = $$('.service');
+  if (sg) {
+    const wide = matchMedia('(min-width: 960px)');
+    let desk = false, turning = null, hint;
+    const show = (d, still) => {
+      if (d.open && !d.classList.contains('is-going')) return;
+      if (turning) turning.progress(1);      // quick hands: the last turn lands before the next begins
+      const was = services.find((x) => x.open && x !== d);
+      d.open = true;
+      if (!was) return;
+      if (!motion || still) { was.open = false; return; }
+      const old = $('ul', was);
+      old.classList.add('is-off'); was.classList.add('is-going');
+      turning = gsap.timeline({ onComplete: () => { turning = null; was.open = false; was.classList.remove('is-going'); old.classList.remove('is-off'); gsap.set([old, $$('li', d)], { clearProps: 'all' }); } })
+        .to(old, { rotationY: -96, duration: 0.62, ease: 'power2.in' })
+        .fromTo($$('li', d), { x: 22, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out', stagger: 0.05 }, 0.3);
+    };
+    const lay = () => {
+      desk = wide.matches; sg.classList.toggle('is-desk', desk);
+      if (turning) turning.progress(1);
+      services.forEach((d, i) => { d.open = desk && i === 0; gsap.set($('ul', d), { clearProps: 'all' }); });
+    };
+    for (const d of services) {
+      const summary = $('summary', d), body = $('ul', d);
+      // a pause on a name is enough; passing over one on the way to the page is not
+      summary.addEventListener('pointerenter', (e) => { if (desk && e.pointerType === 'mouse') { clearTimeout(hint); hint = setTimeout(() => show(d), 170); } });
+      summary.addEventListener('pointerleave', () => clearTimeout(hint));
+      summary.addEventListener('click', (e) => {
+        if (desk) { e.preventDefault(); clearTimeout(hint); show(d); return; }
+        if (!motion) return;
+        e.preventDefault();
+        if (!d.open) {
+          d.open = true;
+          gsap.fromTo(body, { height: 0, autoAlpha: 0 }, { height: 'auto', autoAlpha: 1, duration: 0.6, ease: 'power3.out', clearProps: 'height', onComplete: () => ScrollTrigger.refresh() });
+        } else {
+          gsap.to(body, { height: 0, autoAlpha: 0, duration: 0.4, ease: 'power3.inOut', onComplete: () => { d.open = false; gsap.set(body, { clearProps: 'all' }); ScrollTrigger.refresh(); } });
+        }
+      });
+    }
+    lay(); wide.addEventListener('change', () => { lay(); if (motion) ScrollTrigger.refresh(); });
   }
 
   /* ---- the showreel: a silent loop at the top, until it is played with sound ---- */
@@ -478,20 +505,18 @@
   const reel = $('#reel'), reelLoop = $('#reel-loop'), play = $('#reel-play');
   if (reelLoop) {
     reelLoop.addEventListener('playing', () => reel.classList.add('is-live'));
-    // the silent loop must keep turning: restart it if a browser lets it end or pauses it
+    // it runs only while it can be seen: a film playing out of sight still works the graphics card.
+    // in view it must keep turning, so it is started again if a browser lets it end or pauses it
+    let seen = false;
     const silent = () => !calm && reelLoop.isConnected && reelLoop.muted && !reel.classList.contains('is-playing');
-    const again = () => { if (silent() && reelLoop.paused) { const p = reelLoop.play(); if (p && p.catch) p.catch(() => {}); } };
+    const again = () => { if (seen && silent() && reelLoop.paused) { const p = reelLoop.play(); if (p && p.catch) p.catch(() => {}); } };
     reelLoop.addEventListener('ended', () => { if (silent()) { reelLoop.currentTime = 0; again(); } });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
     addEventListener('pageshow', again);
-    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { if (es[0].isIntersecting) again(); }).observe(reel);
+    reelLoop.addEventListener('canplay', again);
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen) again(); else $$('video', reel).forEach((v) => v.pause()); }).observe(reel);
     if (calm) reelLoop.removeAttribute('loop');
-    ready.then(() => {
-      if (calm || reel.classList.contains('is-playing')) return;
-      try { reelLoop.currentTime = 0; } catch (err) { /* not seekable yet */ }
-      const p = reelLoop.play();
-      if (p && p.catch) p.catch(() => {});      // refused (power saving): the stills keep turning
-    });
+    ready.then(again);
   }
   const reelLabel = $('#reel-label');
   if (reelLabel && play) reelLabel.addEventListener('click', () => play.isConnected && play.click());
@@ -508,7 +533,6 @@
       reel.replaceChildren(v);
     } else {
       play.remove();
-      $('.reel-stills', reel) && $('.reel-stills', reel).remove();
       v.removeAttribute('aria-hidden');
     }
     v.muted = false; v.loop = false; v.controls = true;
@@ -549,7 +573,8 @@
     ready.then(() => ScrollTrigger.create({ trigger: bye, start: 'top 82%', once: true, onEnter: () => gsap.timeline()
       .to('.goodbye-mike', { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1.6, ease: 'power3.out' })
       .to('.goodbye-mark', { autoAlpha: 1, y: 0, rotation: 0, duration: 0.9, ease: 'power3.out' }, 0.7) }));
-    gsap.fromTo('#reel', { scale: 0.82, autoAlpha: 0.2 }, { scale: 1, autoAlpha: 1, ease: 'power2.out', scrollTrigger: { trigger: '#showreel', start: 'top 92%', end: 'top 30%', scrub: 0.5 } });
+    // the services arrive one after another
+    ready.then(() => ScrollTrigger.create({ trigger: '#service-grid', start: 'top 80%', once: true, onEnter: () => gsap.from('.service summary', { y: 26, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05, clearProps: 'all' }) }));
   }
 
   /* ---- the header takes the tone of whatever is under it ---- */
@@ -559,6 +584,7 @@
     const here = toned.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= 62 && r.bottom > 62; }).pop();
     // the hero holds still underneath while the white sheet is drawn over it
     const sheet = $('#results').getBoundingClientRect();
+    top.classList.toggle('is-mz', !!here && here.classList.contains('mz'));
     const next = here && !(here.id === 'intro' && sheet.top <= 62) ? here.dataset.tone : '';
     if (next === tone) return;
     tone = next;
@@ -584,7 +610,7 @@
      the top of the page is still the top. */
   if (motion && hero) {
     const main = $('main');
-    const dawn = document.createElement('div'); dawn.className = 'dawn'; dawn.setAttribute('aria-hidden', 'true');
+    const dawn = document.createElement('div'); dawn.className = 'dawn'; dawn.dataset.tone = 'night'; dawn.setAttribute('aria-hidden', 'true');
     const again = document.createElement('div'); again.className = 'again'; again.id = 'again'; again.dataset.tone = 'sky'; again.setAttribute('aria-hidden', 'true'); again.inert = true;
     const copy = () => {
       const stage = $('.hero-stage', hero).cloneNode(true);
@@ -592,7 +618,7 @@
       dress(stage); again.replaceChildren(stage);
     };
     ready.then(() => {
-      main.append(dawn, again); toned.push(again);
+      main.append(dawn, again); toned.push(dawn, again);
       // after the buttons have arrived, so that the copy has them too
       setTimeout(copy, 1700); copy(); ScrollTrigger.refresh();
       ScrollTrigger.addEventListener('refresh', copy);
