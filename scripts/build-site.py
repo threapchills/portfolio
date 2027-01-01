@@ -150,19 +150,6 @@ for d in CT:
           </article>''')
 
 
-def drawing(name, view=None, prefix=""):
-    """An SVG inlined into the page; its ids get a prefix, so two can share a page."""
-    svg = (ROOT / "images" / "creative-tech" / name).read_text(encoding="utf-8").strip()
-    svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
-    svg = re.sub(r' xmlns:c2pa="[^"]*"', "", svg)
-    if prefix:
-        svg = re.sub(r'\bid="', f'id="{prefix}', svg)
-        svg = svg.replace("url(#", f"url(#{prefix}").replace('aria-labelledby="dt dd"', f'aria-labelledby="{prefix}dt {prefix}dd"')
-    if view:    # a close-up: show only this part of the drawing
-        svg = re.sub(r'viewBox="[^"]*"', f'viewBox="{view}" preserveAspectRatio="xMidYMid slice"', svg, count=1)
-    return svg
-
-
 filters = [f'          <button type="button" data-filter="all" aria-pressed="true">All<span>{len(PIECES)}</span></button>']
 for g in GROUPS:
     n = sum(1 for p in PIECES if p["group"] == g["id"])
@@ -178,8 +165,6 @@ for key, value in {
     "{{BOARDS}}": "\n".join(boards),
     "{{NAME}}": (ROOT / "templates" / "name.html").read_text(encoding="utf-8").strip(),
     "{{PAGES}}": "\n\n".join(pages_html),
-    "{{DIAGRAM}}": drawing("help-centre-agent-diagram-tall.svg", view="-48 424 656 654", prefix="hc-"),
-    "{{NOTES}}": drawing("release-notes.svg"),
     "{{CV_KB}}": str(round((ROOT / "cv" / "Mike-Whyle-CV.pdf").stat().st_size / 1024)),
     "{{LOADER}}": (ROOT / "templates" / "loader.js").read_text(encoding="utf-8").strip(),
 }.items():

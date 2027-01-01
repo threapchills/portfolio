@@ -64,7 +64,8 @@
     if (id && !target && window.__showAll) { window.__showAll(); target = document.getElementById(id); }
     if (!target) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(target, { offset: target.matches('.hero, .code') ? 0 : -56, duration: 1.4 });
+    if (id === 'code' && window.__mag && window.__mag.seekTo) window.__mag.seekTo(1, false, 1.7);     // past the cover, to the first open page
+    else if (lenis) lenis.scrollTo(target, { offset: target.matches('.hero, .code') ? 0 : -56, duration: 1.4 });
     else target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', '#' + id);
   });
@@ -146,7 +147,7 @@
     const [lead, second] = $$('#hero-copy p');
     const boxHead = $('strong', heroBox), boxText = $('span', heroBox);
     const row = $('.hero-row');
-    const staged = motion && innerWidth >= 900 && innerHeight >= 520;
+    const staged = motion && innerWidth >= 960 && innerHeight >= 520;
     root.classList.toggle('has-stage', staged);
     let refit = paintSky;
 
@@ -193,13 +194,15 @@
         // and as the white sheet is drawn up, he leans back a little from it
         gsap.to('.hero-view', { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '.results', start: 'top bottom', end: 'top top', scrub: true } });
       } else {
-        // narrower: the page simply scrolls, and each part arrives as it is reached
-        const on = (el, a = 'top 90%', b = 'top 52%') => ({ trigger: el, start: a, end: b, scrub: 0.5 });
-        gsap.fromTo(leadWords, veil, { ...clear, ease: 'power2.out', stagger: 0.06, scrollTrigger: on(lead) });
-        gsap.fromTo(secondWords, veil, { ...clear, ease: 'power2.out', stagger: 0.06, scrollTrigger: on(second) });
-        gsap.timeline({ scrollTrigger: on(heroBox, 'top 94%', 'top 56%') })
-          .fromTo(heroBox, { autoAlpha: 0, scale: 0.8, rotation: -5, y: 70 }, { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: 1, ease: 'back.out(1.4)' })
-          .fromTo([boxHead, boxText], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.2 }, 0.6);
+        // narrower: the page simply scrolls. Each part plays through once when it is reached, so nothing is ever left half drawn
+        gsap.set([leadWords, secondWords], veil);
+        gsap.set(heroBox, { autoAlpha: 0, scale: 0.86, rotation: -4, y: 50 }); gsap.set([boxHead, boxText], { autoAlpha: 0, y: 16 });
+        const say = (w) => gsap.timeline({ paused: true }).to(w, { ...clear, duration: 0.7, ease: 'power2.out', stagger: 0.022 });
+        const arrive = (el, wait, tl) => ready.then(() => ScrollTrigger.create({ trigger: el, start: 'top 94%', once: true, onEnter: () => gsap.delayedCall(scrollY < 4 ? wait : 0, () => tl.play()) }));
+        arrive(lead, 0.5, say(leadWords)); arrive(second, 0.9, say(secondWords));
+        arrive(heroBox, 1.2, gsap.timeline({ paused: true })
+          .to(heroBox, { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: 0.9, ease: 'back.out(1.5)' })
+          .to([boxHead, boxText], { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.14 }, 0.35));
         gsap.fromTo([land, mike], { y: (i) => (i ? 70 : 46) }, { y: 0, ease: 'none', scrollTrigger: { trigger: '.hero-view', start: 'top bottom', end: 'bottom bottom', scrub: 0.4 } });
         ScrollTrigger.addEventListener('refreshInit', paintSky);
       }
@@ -237,6 +240,7 @@
       this.el = el; this.stage = stage; this.index = index;
       this.articles = $$('.pg', el);
       this.title = el.dataset.title;
+      this.masthead = $('.title', stage);                 // closed, the cover carries the title; it passes to the page as the book opens
       this.names = this.articles.map((a) => a.dataset.name);
       this.pos = 0; this.peek = 0; this.leaves = new Map();
       this.build();
@@ -263,12 +267,6 @@
       const folio = (n) => { const p = document.createElement('p'); p.className = 'folio'; p.textContent = n; return p; };
       const take = (a) => [a.pic || (a.pic = $('.pg-pic', a)), a.txt || (a.txt = $('.pg-txt', a))];
       this.spreads = []; this.at = [];
-      for (const a of this.articles) { const d = $('svg', a.pic || a); if (!d) continue;
-        d.dataset.view = d.dataset.view || d.getAttribute('viewBox');
-        // a phone has room for one step of the diagram, so it gets the one that matters: a person approves
-        d.setAttribute('viewBox', this.single && !d.closest('.pg-notes') ? '-26 622 612 258' : d.dataset.view);
-        d.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-      }
       if (this.single) {
         this.spreads.push({ l: null, r: null });            // no cover on a phone: the first page is the first thing seen
         this.articles.forEach((a, i) => { const [pic, txt] = take(a); this.at.push(i + 1); this.spreads.push({ l: null, r: face([pic, txt, folio(i + 1)], 'r', a.classList.contains('pg-feature') ? '' : 'is-pair') }); });
@@ -293,18 +291,18 @@
       this.render();
     }
     size() {
-      const el = this.stage, page = innerWidth - 2 * parseFloat(getComputedStyle($('#results .wrap')).paddingLeft);
+      const el = this.stage, foot = $('.mag-foot', el), page = innerWidth - 2 * parseFloat(getComputedStyle($('#results .wrap')).paddingLeft);
       if (this.single) {
         const w = page;
         el.style.setProperty('--mw', `${w}px`);
-        el.style.setProperty('--pic-h', `${Math.round(w * 0.43)}px`);
+        el.style.setProperty('--pic-h', `${Math.round(Math.max(w * 0.43, 204))}px`);
         // every page is as tall as the fullest one, so nothing below it jumps
         let h = 0;
         for (const { r } of this.spreads) if (r) { r.style.cssText = 'position:relative;inset:auto;height:auto'; h = Math.max(h, r.offsetHeight); r.style.cssText = ''; }
         el.style.setProperty('--mh', `${Math.ceil(h)}px`);
       } else {
         const cs = getComputedStyle(this.stage);
-        const room = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2 * parseFloat(cs.rowGap) - $('.mag-head', this.stage).offsetHeight - (this.index ? this.index.offsetHeight : 0);
+        const room = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2 * parseFloat(cs.rowGap) - $('.mag-head', this.stage).offsetHeight - (foot.offsetHeight ? foot.offsetHeight + parseFloat(cs.rowGap) : 0) - (this.index ? this.index.offsetHeight : 0);
         const wide = page;
         let h = clamp(room, 400, 800), w = wide / h < 2.3 ? wide : h * 2.1;
         // a page must hold its words: widen or heighten until the fullest one fits
@@ -390,7 +388,7 @@
       this.R.cast.style.opacity = (lift * (t < 0.5 ? 1 : 0.75)).toFixed(3);
       this.L.cast.style.opacity = (this.spreads[k].l && t > 0.3 ? lift * 0.9 : 0).toFixed(3);
       // closed, the cover sits in the middle; as it opens the book makes room for its other half
-      if (!this.single) { const o = clamp(p, 0, 1); this.book.style.transform = `translateX(${(-25 * (1 - o * o * (3 - 2 * o))).toFixed(3)}%)`; }
+      if (!this.single) { const o = clamp(p, 0, 1); this.masthead.style.opacity = smooth(0.45, 0.95, o).toFixed(3); this.book.style.transform = `translateX(${(-25 * (1 - o * o * (3 - 2 * o))).toFixed(3)}%)`; }
       this.mark(Math.round(clamp(this.pos, 1, this.last)));
     }
     mark(s) {
@@ -401,9 +399,10 @@
         now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
         if (now && this.single && this.index.scrollWidth > this.index.clientWidth) this.index.scrollTo({ left: b.offsetLeft - 24, behavior: 'smooth' });
       });
-      const [prev, next] = [$('.mag-prev', this.stage), $('.mag-next', this.stage)];
-      if (prev) prev.disabled = s <= 1;
-      if (next) next.disabled = s >= this.last;
+      $$('.mag-prev', this.stage).forEach((b) => { b.disabled = s <= 1; });
+      $$('.mag-next', this.stage).forEach((b) => { b.disabled = s >= this.last; });
+      $('.mag-count', this.stage).textContent = `${this.at.indexOf(s) + 1} of ${this.names.length}`;
+      this.el.classList.toggle('is-last', s >= this.last);
       // cut the next leaves while nothing is moving, so a turn never waits for them
       const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
       for (const k of [s, s - 1]) if (k >= (this.single ? 1 : 0) && k < this.last) idle(() => this.w && this.leaf(k));
@@ -420,8 +419,9 @@
     listen() {
       const { el, stage, index } = this;
       if (index) index.replaceChildren(...this.names.map((n, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => this.to(this.at[i])); li.append(b); return li; }));
-      const prev = $('.mag-prev', stage), next = $('.mag-next', stage);
-      prev.addEventListener('click', () => this.go(-1)); next.addEventListener('click', () => this.go(1));
+      const prev = $('.mag-head .mag-prev', stage), next = $('.mag-head .mag-next', stage);
+      $$('.mag-prev', stage).forEach((b) => b.addEventListener('click', () => this.go(-1)));
+      $$('.mag-next', stage).forEach((b) => b.addEventListener('click', () => this.go(1)));
       // the corner lifts when the pointer comes near it
       const lift = (v) => gsap.to(this, { peek: v, duration: 0.5, ease: 'power3.out', overwrite: 'auto', onUpdate: () => this.render() });
       if (fine) {
@@ -466,18 +466,20 @@
     /* ---- the scroll turns the pages ---- */
     pin() {
       const STEP = 0.72, REST = 0.2;                      // screens of scroll per page; the part of each step a spread lies flat
-      const turns = this.last - 1, tail = 0.3;
+      const OPEN = 0.62, EARLY = 0.1;                     // the cover is seen whole, then opens, before the first page is turned
+      const turns = this.last - 1, tail = 0.3, span = OPEN + turns + tail;
       let st, opening = 0, turned = 0;
       const sync = () => { this.pos = opening + turned; this.render(); };
-      ScrollTrigger.create({ trigger: this.stage, start: 'top 72%', end: 'top 12%', scrub: true, onUpdate: (s) => { opening = s.progress; sync(); }, onRefresh: (s) => { opening = s.progress; sync(); } });
-      const read = (s) => { const q = s.progress * (turns + tail), i = Math.min(turns, Math.floor(q)); turned = i >= turns ? turns : i + clamp((q - i - REST) / (1 - 2 * REST), 0, 1); sync(); };
-      st = ScrollTrigger.create({ trigger: this.stage, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * STEP * (turns + tail)), invalidateOnRefresh: true, onUpdate: read, onRefresh: read });
-      const where = (pos) => { const v = clamp(pos - 1, 0, turns), i = Math.min(turns - 1, Math.floor(v)), f = v - i; const q = f === 0 ? i + 0.04 : f === 1 ? i + 1.04 : i + REST + f * (1 - 2 * REST); return st.start + ((st.end - st.start) * q) / (turns + tail); };
-      this.seekTo = (pos, now) => {
-        const y = where(pos), far = Math.abs(pos - this.pos);
-        if (lenis) lenis.scrollTo(y, now ? { immediate: true } : { duration: clamp(0.7 + far * 0.45, 0.7, 2), easing: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) });
+      const lid = (s) => { opening = s.progress; sync(); };
+      ScrollTrigger.create({ trigger: this.stage, start: `top ${EARLY * 100}%`, end: () => '+=' + Math.round(innerHeight * (EARLY + STEP * (OPEN - 0.06))), onUpdate: lid, onRefresh: lid });
+      const read = (s) => { const q = Math.max(0, s.progress * span - OPEN), i = Math.min(turns, Math.floor(q)); turned = i >= turns ? turns : i + clamp((q - i - REST) / (1 - 2 * REST), 0, 1); sync(); };
+      st = ScrollTrigger.create({ trigger: this.stage, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * STEP * span), invalidateOnRefresh: true, onUpdate: read, onRefresh: read });
+      const where = (pos) => { const v = clamp(pos - 1, 0, turns), i = Math.min(turns - 1, Math.floor(v)), f = v - i; const q = f === 0 ? i + 0.04 : f === 1 ? i + 1.04 : i + REST + f * (1 - 2 * REST); return st.start + ((st.end - st.start) * (OPEN + q)) / span; };
+      const travel = (y, now, far, time) => {
+        if (lenis) lenis.scrollTo(y, now ? { immediate: true } : { duration: time || clamp(0.7 + far * 0.45, 0.7, 2), easing: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) });
         else scrollTo({ top: y, behavior: now ? 'auto' : 'smooth' });
       };
+      this.seekTo = (pos, now, time) => travel(where(pos), now, Math.abs(pos - this.pos), time);
       // never leave a page standing in the air: when the scroll stops, it falls the way it was going
       let idle, dir = 1, was = scrollY;
       addEventListener('scroll', () => {
@@ -485,6 +487,7 @@
         clearTimeout(idle);
         idle = setTimeout(() => {
           if (!st.isActive || this.el.classList.contains('is-drag')) return;
+          if (opening > 0.04 && opening < 0.97) { dir > 0 ? this.seekTo(1) : travel(st.start - innerHeight * EARLY, false, 1); return; }
           const t = turned - Math.floor(turned);
           if (t < 0.001) return;
           this.seekTo(1 + Math.floor(turned) + ((dir > 0 ? t > 0.22 : t > 0.78) ? 1 : 0));
@@ -500,7 +503,7 @@
     mag.listen(); mag.here = 0;
     mag.size(); mag.render();
     if (fine && innerWidth >= 900 && $('#code-stage').offsetHeight <= innerHeight + 2) mag.pin();   // only when the whole book fits on the screen
-    else if (!mag.single) ScrollTrigger.create({ trigger: codeMag, start: 'top 70%', once: true, onEnter: () => mag.to(1) });
+    else if (!mag.single) ScrollTrigger.create({ trigger: codeMag, start: 'center 66%', once: true, onEnter: () => mag.to(1) });
     window.__mag = mag;
     ready.then(() => { mag.size(); mag.render(); });
     document.fonts && document.fonts.ready.then(() => { mag.size(); mag.render(); });
@@ -567,10 +570,15 @@
     const side = i % 2 ? 1 : -1;
     const tilt = parseFloat(getComputedStyle(card).getPropertyValue('--tilt')) || 0;
     card.style.rotate = 'none';
-    gsap.fromTo(card,
-      { y: 150, rotation: side * 10, scale: 0.9, autoAlpha: 0 },
-      { y: 0, rotation: tilt, scale: 1, autoAlpha: 1, ease: 'power2.out',
-        scrollTrigger: { trigger, start: 'top 98%', end: 'top 58%', scrub: 0.7 } });
+    if (innerWidth < 900) {
+      gsap.set(card, { y: 56, rotation: side * 4, scale: 0.97, autoAlpha: 0 });
+      ready.then(() => ScrollTrigger.create({ trigger, start: 'top 94%', once: true, onEnter: () => gsap.to(card, { y: 0, rotation: tilt, scale: 1, autoAlpha: 1, duration: 0.85, ease: 'power3.out' }) }));
+      return;
+    }
+    // solid almost at once: only the movement is tied to the scroll, so a card is never read through
+    gsap.timeline({ scrollTrigger: { trigger, start: 'top 98%', end: 'top 62%', scrub: 0.6 } })
+      .fromTo(card, { y: 150, rotation: side * 10, scale: 0.9 }, { y: 0, rotation: tilt, scale: 1, ease: 'power2.out', duration: 1 }, 0)
+      .fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', duration: 0.22 }, 0);
   };
 
   $$('.t-card').forEach((card, i) => {
@@ -720,16 +728,18 @@
     document.documentElement.classList.add('has-cur');
     const x = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3.out' });
     const y = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3.out' });
-    addEventListener('pointermove', (e) => {
-      x(e.clientX); y(e.clientY);
-      const el = e.target.closest ? e.target.closest('[data-cursor]') : null;
+    let px = -1, py = -1, asked = false;
+    const name = (target) => {
+      const el = target && target.closest ? target.closest('[data-cursor]') : null;
       cur.classList.toggle('is-on', !!el);
       cur.classList.toggle('is-play', !!el && el.id === 'reel-play');
       if (el) {
         cur.firstElementChild.firstElementChild.textContent = el.dataset.cursor;
         cur.classList.toggle('on-night', !!el.closest('[data-tone]'));
       }
-    }, { passive: true });
+    };
+    addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; x(px); y(py); name(e.target); }, { passive: true });
+    addEventListener('scroll', () => { if (asked || px < 0) return; asked = true; requestAnimationFrame(() => { asked = false; name(document.elementFromPoint(px, py)); }); }, { passive: true });
     document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
   }
 
@@ -830,6 +840,12 @@
   }
 
   if (motion) {
+    // the last thing on the page: he comes up out of the dark, then signs it
+    const bye = $('#goodbye');
+    gsap.set('.goodbye-mike', { autoAlpha: 0, yPercent: 12, scale: 0.94 }); gsap.set('.goodbye-mark', { autoAlpha: 0, y: 24, rotation: -6 });
+    ready.then(() => ScrollTrigger.create({ trigger: bye, start: 'top 82%', once: true, onEnter: () => gsap.timeline()
+      .to('.goodbye-mike', { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1.6, ease: 'power3.out' })
+      .to('.goodbye-mark', { autoAlpha: 1, y: 0, rotation: 0, duration: 0.9, ease: 'power3.out' }, 0.7) }));
     gsap.fromTo('#reel', { scale: 0.82, autoAlpha: 0.2 }, { scale: 1, autoAlpha: 1, ease: 'power2.out', scrollTrigger: { trigger: '#showreel', start: 'top 92%', end: 'top 30%', scrub: 0.5 } });
 
     const rail = $('#film-rail'), stage = $('.rail-stage'), track = $('#film-track'), progress = $('#film-progress');
@@ -852,10 +868,10 @@
   const toned = $$('main > [data-tone]');
   let tone = 'sky';
   const readTone = () => {
-    const here = toned.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; }).pop();
+    const here = toned.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= 62 && r.bottom > 62; }).pop();
     // the hero holds still underneath while the white sheet is drawn over it
     const sheet = $('#results').getBoundingClientRect();
-    const next = here && !(here.id === 'intro' && sheet.top <= 34) ? here.dataset.tone : '';
+    const next = here && !(here.id === 'intro' && sheet.top <= 62) ? here.dataset.tone : '';
     if (next === tone) return;
     tone = next;
     top.classList.toggle('on-sky', tone === 'sky'); top.classList.toggle('on-night', tone === 'night');
@@ -870,7 +886,7 @@
     menu.addEventListener('click', () => set(!root.classList.contains('menu-open')));
     $$('#top-nav a').forEach((a) => a.addEventListener('click', () => set(false)));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); menu.focus(); } });
-    addEventListener('resize', () => { if (innerWidth > 1100 && root.classList.contains('menu-open')) set(false); });
+    addEventListener('resize', () => { if (innerWidth > 1180 && root.classList.contains('menu-open')) set(false); });
   }
 
   /* ---- the nav marks the section in view ---- */
@@ -883,7 +899,7 @@
       for (const e of entries) e.isIntersecting ? inView.add(e.target) : inView.delete(e.target);
       const here = places.filter((el) => inView.has(el)).pop();
       links.forEach((a) => a.classList.toggle('is-here', !!here && byId.get(here.id) === a));
-    }, { rootMargin: '-45% 0px -50% 0px' });
+    }, { rootMargin: '-28% 0px -67% 0px' });
     places.forEach((el) => spy.observe(el));
   }
 
@@ -896,7 +912,8 @@
       ScrollTrigger.refresh();
       // arriving with an address like #writing: go there once everything is measured
       const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-      if (target) lenis ? lenis.scrollTo(target, { offset: target.matches('.hero, .code') ? 0 : -56, immediate: true }) : target.scrollIntoView();
+      if (target && target.id === 'code' && window.__mag && window.__mag.seekTo) window.__mag.seekTo(1, true);
+      else if (target) lenis ? lenis.scrollTo(target, { offset: target.matches('.hero, .code') ? 0 : -56, immediate: true }) : target.scrollIntoView();
     }));
   }
 })();
