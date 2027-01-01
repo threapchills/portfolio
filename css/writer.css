@@ -260,6 +260,10 @@ section { position: relative; padding-block: clamp(4.5rem, 13vh, 9rem); }
 .has-two { cursor: pointer; }
 .w-gos { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; }
 .w-gos .w-go { text-decoration: none; color: inherit; }
+.w-go small { margin-left: 0.25em; font-size: 0.94em; opacity: 0.75; }
+/* with several ways out, the title keeps its own line and the buttons stand beneath it */
+.has-two .w-foot { grid-template-columns: minmax(0, 1fr); row-gap: 0.9rem; }
+.has-two .w-gos { grid-column: 1; grid-row: auto; justify-content: flex-start; }
 .w-card.has-two:hover .w-go { background: none; color: inherit; border-color: rgba(28, 17, 4, 0.3); }
 .w-card.has-two .w-go:hover, .w-card.has-two .w-go:focus-visible { background: var(--ink); color: var(--paper-hi); border-color: var(--ink); }
 
@@ -418,8 +422,6 @@ section { position: relative; padding-block: clamp(4.5rem, 13vh, 9rem); }
   .d-cap strong { font-size: 0.56rem; letter-spacing: 0.18em; }
   .d-cap span { font-size: 1rem; }
   .d-rel { margin-inline: 0.35rem; font-size: 0.68rem; }
-  .has-two .w-foot { grid-template-columns: minmax(0, 1fr); row-gap: 0.9rem; }
-  .has-two .w-gos { grid-column: 1; grid-row: auto; justify-content: flex-start; }
   .service-grid { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
   .service-col { display: contents; }
   .t-cursor { right: 0.4rem; }
