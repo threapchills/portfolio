@@ -65,7 +65,8 @@
   const veil = $('#veil');
   const scrollToY = (y, { now, time } = {}) => {
     if (!lenis) scrollTo({ top: y, behavior: now || calm ? 'auto' : 'smooth' });
-    else if (now) lenis.scrollTo(y, { immediate: true, force: true });
+    // Lenis measures the page a moment late; behind the loading screen it still thinks the page is one screen tall
+    else if (now) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); }
     else lenis.scrollTo(y, { duration: time || 1.2, easing: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) });
   };
   const goTo = (target, now) => {

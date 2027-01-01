@@ -65,7 +65,12 @@
       const set = (k, v) => this.book.style.setProperty(k, v);
       set('--W', `${this.w}px`); set('--H', `${this.h}px`); set('--mid', `${this.mid || this.w / 2}px`);
       // where there is room beside a picture its caption stands there; otherwise it runs underneath
-      for (const el of this.spreads) if (el.dataset.r) el.classList.toggle('is-side', !this.single && this.w / this.h >= Number(el.dataset.r) + 0.24);
+      // (and where the page is narrower than the picture, the picture keeps its whole width and the page shows above and below)
+      for (const el of this.spreads) if (el.dataset.r) {
+        const r = Number(el.dataset.r), page = this.w / this.h;
+        el.classList.toggle('is-side', !this.single && page >= r + 0.24);
+        el.classList.toggle('is-low', !this.single && page < r - 0.02);
+      }
       this.drop();
       this.fit();
       this.drawn = null; this.sync(true);

@@ -112,6 +112,9 @@ main > .mz { padding: 0; background: #001f3d; }
 .sp-board.is-side .tx h3 { margin-top: auto; font-size: max(1.5rem, calc(clamp(1.9rem, min(calc(var(--W) * 0.031), calc(var(--H) * 0.07)), 4rem) * var(--k))); }
 .sp-board.is-side .tx .copy:first-child { margin-top: auto; }
 .sp-board.is-side .tx .copy { flex: none; font-size: max(1.16rem, calc(clamp(1.3rem, calc(var(--W) * 0.0148), 1.8rem) * var(--k))); }
+.sp-board.is-low { grid-template-rows: calc(var(--W) / var(--r)) minmax(0, 1fr); }
+.sp-board.is-low .pic:only-child { grid-row: 1 / -1; align-self: center; height: calc(var(--W) / var(--r)); }
+.sp-board.is-low .tx { padding-block: 0.3rem; align-content: center; }
 .rel { font: 600 1.05rem/1.3 var(--head); color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
 .rel:hover { text-decoration-color: currentColor; }
 
@@ -184,7 +187,7 @@ main > .mz { padding: 0; background: #001f3d; }
 /* ============================================================
    bound
    ============================================================ */
-.has-mz .mz-stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; padding-top: 4rem; overflow: clip; }
+.has-mz .mz-stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: 100svh; padding-top: 4rem; overflow: clip; }
 .has-mz .is-pinned > .mz-stage { position: sticky; top: 0; }
 .has-mz .mz-book { overflow: clip; perspective: calc(var(--W) * 1.75); background: #001f3d; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .mz-book.is-drag, .mz-book.is-drag * { cursor: grabbing !important; }
@@ -355,6 +358,18 @@ main > .mz { padding: 0; background: #001f3d; }
   .mz-index { display: none; }
   .mz-name { display: block; margin-right: auto; }
   .mz-bar { gap: 1rem; padding-inline: var(--gutter); }
+}
+@media (min-width: 621px) and (max-width: 899px) {
+  /* an upright tablet: wider pages, so the pictures give way before the words do */
+  .sp-board .tx h3 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+  .sp-board .tx .copy { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+  .sp-board[style*="2.0"] .pic img { object-position: 50% 44%; }
+  .sp-garment > .pic img { object-position: 50% 6%; }
+  .sp-facing .hf .pic { width: 100%; aspect-ratio: auto; height: calc(var(--H) * 0.38); }
+  .sp-facing .hf .pic img { object-fit: contain; }
+  .sp-facing .hf:first-child { background: #fff; }
+  .sp-facing .copy, .sp-stones .copy { font-size: 2.1rem; }
+  .sp-wide.is-lettered .inset { display: none; }
 }
 @media (max-width: 620px) {
   /* there is room for the heart of it: a person approves before anything is written */
