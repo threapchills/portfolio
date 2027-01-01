@@ -107,10 +107,10 @@ I tried to craft something symbolic and layered: a philosophical allegory that l
     index: "04",
     title: "Mythopoeic",
     category: "Graphic Design",
-    type: "Spec Ad",
+    type: "Made for Pencil",
     skills: ["Graphic Design", "AI Prompting", "Brand Building", "Visual Storytelling"],
     tagline: "A speculative jewellery brand demonstrating the power of AI for advertising and visual identity.",
-    description: `A fake jewellery brand built entirely with AI tools, commissioned to showcase what AI-powered advertising, branding, and visual storytelling can achieve at the highest end of the market. The result: a fully realised luxury identity; editorial imagery, product visualisation, campaign assets indistinguishable from what a full crew and major production budget would deliver.`,
+    description: `A fake jewellery brand built entirely with AI tools, commissioned by Pencil to showcase what AI-powered advertising, branding, and visual storytelling can achieve at the highest end of the market. The result: a fully realised luxury identity; editorial imagery, product visualisation, campaign assets indistinguishable from what a full crew and major production budget would deliver.`,
     heroVideo: "../../video/mythopoeic-hero.mp4",
     heroFallback: "../../images/mythopoeic/hero1.webp",
     gallery: [
@@ -140,24 +140,44 @@ I tried to craft something symbolic and layered: a philosophical allegory that l
   {
     id: "healthtech",
     index: "05",
-    title: "EduTalkz · TravelMedz · Twintech",
+    title: "EduTalkz · Twintech · TravelMedz",
     category: "Graphic Design",
     type: "Client",
     skills: ["Brand Building", "Graphic Design", "Visual Storytelling", "Copywriting"],
-    tagline: "Brand identity and visual systems for three healthtech startups.",
-    description: `Recent design work across three healthtech clients at various stages of growth. Each brand required a distinct visual language: accessible edtech, clinical travel medicine, speculative digital twin technology. The unifying thread is rapid ideation and results with AI, for unprecedented quality and speed at a fraction of traditional costs. The key to making it work is a design sensibility that makes complex ideas feel approachable without dumbing them down.`,
+    tagline: "Logos, lookbooks, websites and words for three startups.",
+    description: `EduTalkz is an online learning platform for South Africa’s teachers. They needed a logo, a lookbook and website copy. The logo, the designs and most of the words are live today.
+
+Twintech makes digital twins for shops, hospitals and other complex buildings. They needed everything: I made the brand, the logos, the entire website, the pitch decks and the explainers.
+
+TravelMedz offered medical kits and doctors on call, for travellers. They needed a look of their own: I made a lookbook, a mood board and a set of design assets.`,
     heroImage: "../../images/healthtech-design0B.webp",
     gallery: [
-      "../../images/healthtech-design0C.webp",
-      "../../images/healthtech-design2.webp",
-      "../../images/healthtech-design3.webp",
-      "../../images/healthtech-design7.webp",
-      "../../images/healthtech-design9.webp",
-      "../../images/healthtech-design6.webp",
-      "../../images/healthtech-design10.webp",
-      "../../images/healthtech-design13.webp"
+      "../../images/design/full/edu-desk.webp",
+      "../../images/design/full/edu-fork.webp",
+      "../../images/design/full/edu-cairn.webp",
+      "../../images/design/full/edu-hive.webp",
+      "../../images/design/full/edu-huddle.webp",
+      "../../images/design/full/tt-site.webp",
+      "../../images/design/full/tt-cover.webp",
+      "../../images/design/full/tt-market.webp",
+      "../../images/design/full/tt-brain.webp",
+      "../../images/design/full/tt-evolution.webp",
+      "../../images/design/full/tt-store.webp",
+      "../../images/design/full/tt-revolutions.webp",
+      "../../images/design/full/tm-beach.webp",
+      "../../images/design/full/tm-laptop.webp",
+      "../../images/design/full/tm-globe.webp",
+      "../../images/design/full/tm-care.webp",
+      "../../images/design/full/tm-peace.webp",
+      "../../images/design/full/tm-kit.webp",
+      "../../images/design/full/tm-need.webp",
+      "../../images/design/full/medtalkz-qr.webp",
+      "../../images/design/full/healthtech-design3.webp"
     ],
-    links: []
+    links: [
+      { label: "Visit EduTalkz", url: "https://www.edutalkz.com/", primary: true },
+      { label: "Visit Twintech", url: "https://twintech.co.za/", primary: true }
+    ]
   },
   {
     id: "ice-tea",

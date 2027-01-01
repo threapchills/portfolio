@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "content" / "writing"
-V = "20270102b"          # bump when anything in css/ or js/ changes
+V = "20270103a"          # bump when anything in css/ or js/ changes
 
 data = json.loads((SRC / "index.json").read_text(encoding="utf-8"))
 GROUPS, PIECES, LOGOS = data["groups"], data["pieces"], data["logos"]
@@ -128,7 +128,8 @@ def board(key, show="d", cls="", phone=None):
 def words(d):
     h = f'<h3>{esc(d["name"], quote=False)}</h3>' if d.get("name") else ""
     p = f'<p class="copy">{esc(d["text"], quote=False)}</p>' if d.get("text") else ""
-    r = f'<a class="rel" href="{d["related"]["href"]}"{away(d["related"]["href"])} aria-label="{esc(d["related"]["label"])}: {esc(d["name"])}">{esc(d["related"]["label"])}</a>' if d.get("related") else ""
+    rels = d.get("related") or []
+    r = "".join(f'<a class="rel" href="{x["href"]}"{away(x["href"])} aria-label="{esc(x["label"])}: {esc(d["name"])}">{esc(x["label"])}</a>' for x in (rels if isinstance(rels, list) else [rels]))
     return label(d) + h + p + r
 
 
@@ -140,6 +141,15 @@ def design_spread(d):
     if k == "board":
         tx = f'<div class="tx">{words(d)}</div>' if words(d) else ""
         return sp("board" + dark, board(bs[0], "x", phone=f"v-{bs[0]}") + tx, f'--r:{d["r"]};--g:{d["ground"]}', more=f' data-r="{d["r"]}"', **more)
+    if k == "client":
+        mark = f'<div class="inset is-mark" aria-hidden="true">{img(d["mark"])}</div>'
+        go = f'<div class="gos"><a class="go" href="{d["href"]}"{away(d["href"])} aria-label="{esc(d["go"])}: {esc(d["name"])}">{esc(d["go"])}</a></div>' if d.get("href") else ""
+        return sp("client" + (" flip" if d.get("flip") else ""), f'<div class="art">{"".join(board(x) for x in bs)}</div><div class="tx">{label(d)}{mark}<h3>{esc(d["name"])}</h3><p class="copy">{esc(d["text"], quote=False)}</p>{go}</div>', **more)
+    if k == "wall":
+        # on a phone six wide designs become two pages of three
+        n = len(bs) // 2 if d["shape"] > 1 else len(bs)
+        halves = "".join(f'<div class="hf">{"".join(board(x) for x in bs[i:i + n])}</div>' for i in range(0, len(bs), n))
+        return sp("wall" + (" can-split" if n < len(bs) else " is-tall"), halves + f'<div class="tx">{words(d)}</div>', f'--g:{d["ground"]};--c:{d["across"]};--a:{d["shape"]};--rows:{-(-len(bs) // d["across"])}', **more)
     if k == "facing":
         return sp("facing", f'<div class="hf">{board(bs[0])}<div class="tx">{words(d)}</div></div><div class="hf">{board(bs[1], cls="is-whole")}</div>', **more)
     if k == "twins":

@@ -130,7 +130,7 @@ main > .mz { padding: 0; background: #001f3d; }
 .sp-garment h3 { font-size: clamp(2.4rem, min(calc(var(--W) * 0.06), calc(var(--H) * 0.13)), 7.4rem); line-height: 0.95; }
 .sp-stones { --g: #050606; grid-template-columns: min(calc(var(--H) * 1.2414), calc(var(--W) * 0.64)) minmax(0, 1fr); }
 .sp-stones .copy, .sp-facing .copy { font-size: max(1.2rem, calc(clamp(1.4rem, min(calc(var(--W) * 0.0235), calc(var(--H) * 0.05)), 3rem) * var(--k))); line-height: 1.22; text-wrap: balance; }
-.sp-twins { grid-template-columns: min(calc(var(--H) * 0.7458), calc(var(--W) * 0.37)) min(calc(var(--H) * 0.6667), calc(var(--W) * 0.33)) minmax(0, 1fr); }
+.sp-twins { grid-template-columns: min(calc(var(--H) * 0.6667), calc(var(--W) * 0.35)) min(calc(var(--H) * 0.6667), calc(var(--W) * 0.35)) minmax(0, 1fr); }
 .sp-twins .tx h3 { margin-top: auto; }
 .sp-facing { grid-template-columns: var(--mid) minmax(0, 1fr); }
 .sp-facing .hf { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; min-width: 0; }
@@ -138,6 +138,23 @@ main > .mz { padding: 0; background: #001f3d; }
 .sp-facing .hf:first-child .tx { justify-content: center; }
 .sp-facing .hf:last-child { grid-template-rows: minmax(0, 1fr); background: #f7f5f4; }
 .sp-facing .hf:last-child .pic img { object-position: 50% 100%; }
+/* a client: a picture page facing the story, their logo and the way to their site */
+.sp-client { grid-template-columns: var(--mid) minmax(0, 1fr); }
+.sp-client .art { display: grid; grid-template-columns: 1fr 1fr; min-width: 0; min-height: 0; }
+.sp-client .art .pic { min-height: 0; }
+.sp-client .art .pic:first-child { grid-column: 1 / -1; aspect-ratio: auto; }
+.sp-client .art:has(.pic + .pic) { grid-template-rows: minmax(0, 1.62fr) minmax(0, 1fr); }
+.sp-client .pic img { object-position: 50% 0; }
+.sp-client .pic + .pic img { object-position: 50% 50%; }
+.sp-client.flip > .art { order: 2; }
+.sp-client .lab { margin-bottom: auto; }
+.inset.is-mark { max-width: 27rem; max-height: 16rem; margin-block: auto; }
+.sp-client .inset + h3 { margin-top: 0; }
+/* a wall of designs, every one whole */
+.sp-wall { --cw: min(calc(var(--W) / var(--c)), calc((var(--H) - 5rem) * var(--a) / var(--rows))); grid-template-columns: repeat(var(--c), var(--cw)); grid-template-rows: repeat(var(--rows), calc(var(--cw) / var(--a))) minmax(0, 1fr); justify-content: center; background: var(--g); }
+.sp-wall .hf { display: contents; }
+.sp-wall .tx { grid-column: 1 / -1; justify-content: center; padding-block: 0.4rem; }
+.sp-wall .copy { max-width: none; font-size: max(1.2rem, calc(clamp(1.3rem, min(calc(var(--W) * 0.019), calc(var(--H) * 0.042)), 2.4rem) * var(--k))); line-height: 1.2; }
 .sp-mono { grid-template-columns: var(--mid) minmax(0, 1fr) min(calc(var(--H) * 0.532), calc(var(--W) * 0.26)); }
 .sp-mono .mark { background: #000; }
 .sp-mono .mark img { inset: 14%; width: 72%; height: 72%; object-fit: contain; }
@@ -330,13 +347,22 @@ main > .mz { padding: 0; background: #001f3d; }
   .sp-stones .side .pic { order: 2; flex: none; width: 100%; aspect-ratio: 1600 / 894; }
   .sp-twins { background: #b4d4ce; }
   .sp-twins .hf { display: flex; flex: 1 1 0; background: none; } .sp-twins .hf .pic { flex: 1; }
-  .sp-twins .hf:first-child { background: #fff; }
   .sp-twins .hf:first-child .pic img { object-fit: contain; object-position: 50% 0; }
   .sp-twins .hf + .hf .pic img { object-fit: cover; object-position: 50% 70%; }
   .sp-twins .tx { background: #fff; }
   .has-mz .sp-twins[data-part="1"] .tx { display: none; }
   html:not(.has-mz) .sp-twins .hf .pic { aspect-ratio: 0.7; }
   .sp-stones .copy, .sp-facing .copy { font-size: clamp(1.6rem, 6.8vw, 2.7rem); }
+  .sp-client .art { flex: 1 1 0; min-height: 12rem; }
+  .sp-client.flip > .art { order: 0; }
+  .sp-client .lab { margin-bottom: 0; }
+  .inset.is-mark { display: block; flex: none; width: 100%; max-width: 15rem; height: 4.6rem; margin-block: 0.5rem; }
+  .sp-wall .hf { display: grid; grid-template-columns: min(100vw, calc((var(--H) - 7.5rem) / 3 * var(--a))); justify-content: center; align-content: space-evenly; flex: 1 1 0; min-height: 0; background: none; }
+  .sp-wall .hf .pic { aspect-ratio: var(--a); }
+  .sp-wall.is-tall .hf { grid-template-columns: repeat(2, min(50vw, calc((var(--H) - 7.5rem) / 2 * var(--a)))); align-content: start; }
+  .sp-wall .copy { font-size: max(1.15rem, calc(clamp(1.35rem, 5.4vw, 2.2rem) * var(--k))); }
+  .has-mz .sp-wall[data-part="1"] .tx { display: none; }
+  html:not(.has-mz) .sp-wall .hf { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } html:not(.has-mz) .sp-wall.is-tall .hf { grid-template-columns: 1fr 1fr; }
   .sp-facing .hf { display: flex; flex-direction: column; flex: none; }
   .sp-facing .hf:first-child { flex: 1 1 0; }
   .sp-facing .hf:first-child .tx { flex: 1; }
@@ -387,3 +413,4 @@ main > .mz { padding: 0; background: #001f3d; }
 /* a phone on its side: the page may be taller than the screen, and simply scrolls */
 @media (max-height: 429px) { .has-mz .mz-stage { height: auto; grid-template-rows: 34rem auto; } }
 @media print { .mz-bar { display: none; } }
+@media (min-width: 600px) { .sp-twins[data-part="1"] .hf + .hf .pic img { object-fit: contain; object-position: 50% 50%; } }

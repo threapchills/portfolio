@@ -1,5 +1,5 @@
 {
-  "_note": "Magazine 2. 'boards' are the 17 boards ('full' opens in the viewer; the magazine shows images/mag/d-<key>.webp). 'spreads' are the pages, in order; a 'board' spread shows one board whole, with its own background carried on to the left in images/mag/x-<key>.webp, and its caption standing on that ('r' is the board's width over its height, 'ground' the colour round it on a phone). 'group' puts a name in the strip along the bottom. The id mythopoeic is linked to from the Product and Packshot Fidelity Playbook: keep it. Run python3 scripts/build-site.py after editing.",
+  "_note": "Magazine 2. 'boards' are the boards ('full' opens in the viewer; the magazine shows images/mag/d-<key>.webp). 'spreads' are the pages, in order; a 'board' spread shows one board whole, with its own background carried on to the left in images/mag/x-<key>.webp, and its caption standing on that ('r' is the board's width over its height, 'ground' the colour round it on a phone). Paid work comes first. 'client' is a picture page facing the story, with the client's logo ('mark') and a button to the live site; 'wall' is a page of designs, 'across' to a row, each of the given 'shape' (width over height). 'group' puts a name in the strip along the bottom. The id mythopoeic is linked to from the Product and Packshot Fidelity Playbook: keep it. Run python3 scripts/build-site.py after editing.",
   "boards": {
     "withcar": {
       "name": "Desert Swag",
@@ -46,28 +46,104 @@
       "full": "images/design/full/rhino.webp"
     },
     "healthtech-design0b": {
-      "name": "EduTalkz · TravelMedz · Twintech",
+      "name": "EduTalkz · posters",
       "full": "images/design/full/healthtech-design0b.webp"
     },
-    "healthtech-design0c": {
-      "name": "Healthtech identities",
-      "full": "images/design/full/healthtech-design0c.webp"
-    },
     "healthtech-design3": {
-      "name": "Healthtech identities",
+      "name": "MedTalkz · translations poster",
       "full": "images/design/full/healthtech-design3.webp"
-    },
-    "healthtech-design7": {
-      "name": "Healthtech identities",
-      "full": "images/design/full/healthtech-design7.webp"
-    },
-    "healthtech-design13": {
-      "name": "Healthtech identities",
-      "full": "images/design/full/healthtech-design13.webp"
     },
     "lookbookv2": {
       "name": "Mikey · brand identity",
       "full": "images/design/full/lookbookv2.webp"
+    },
+    "edu-desk": {
+      "name": "EduTalkz · the desk",
+      "full": "images/design/full/edu-desk.webp"
+    },
+    "edu-fork": {
+      "name": "EduTalkz · tuning fork",
+      "full": "images/design/full/edu-fork.webp"
+    },
+    "edu-cairn": {
+      "name": "EduTalkz · cairn",
+      "full": "images/design/full/edu-cairn.webp"
+    },
+    "edu-hive": {
+      "name": "EduTalkz · honeycomb",
+      "full": "images/design/full/edu-hive.webp"
+    },
+    "edu-huddle": {
+      "name": "EduTalkz · huddle",
+      "full": "images/design/full/edu-huddle.webp"
+    },
+    "tt-site": {
+      "name": "Twintech · the website",
+      "full": "images/design/full/tt-site.webp"
+    },
+    "tt-cover": {
+      "name": "Twintech · pitch deck cover",
+      "full": "images/design/full/tt-cover.webp"
+    },
+    "tt-market": {
+      "name": "Twintech · the market",
+      "full": "images/design/full/tt-market.webp"
+    },
+    "tt-brain": {
+      "name": "Twintech · we forgot the brain",
+      "full": "images/design/full/tt-brain.webp"
+    },
+    "tt-evolution": {
+      "name": "Twintech · built for evolution",
+      "full": "images/design/full/tt-evolution.webp"
+    },
+    "tt-store": {
+      "name": "Twintech · retail deck",
+      "full": "images/design/full/tt-store.webp"
+    },
+    "tt-revolutions": {
+      "name": "Twintech · the 7 industrial revolutions",
+      "full": "images/design/full/tt-revolutions.webp"
+    },
+    "tm-beach": {
+      "name": "TravelMedz · your partner in safe, healthy travel",
+      "full": "images/design/full/tm-beach.webp"
+    },
+    "tm-navy": {
+      "name": "TravelMedz · navy",
+      "full": "images/design/full/tm-navy.webp"
+    },
+    "tm-sand": {
+      "name": "TravelMedz · sand",
+      "full": "images/design/full/tm-sand.webp"
+    },
+    "tm-laptop": {
+      "name": "TravelMedz · travel more, worry less",
+      "full": "images/design/full/tm-laptop.webp"
+    },
+    "tm-globe": {
+      "name": "TravelMedz · globe",
+      "full": "images/design/full/tm-globe.webp"
+    },
+    "tm-care": {
+      "name": "TravelMedz · personalised care",
+      "full": "images/design/full/tm-care.webp"
+    },
+    "tm-peace": {
+      "name": "TravelMedz · peace of mind",
+      "full": "images/design/full/tm-peace.webp"
+    },
+    "tm-kit": {
+      "name": "TravelMedz · the medical kit",
+      "full": "images/design/full/tm-kit.webp"
+    },
+    "tm-need": {
+      "name": "TravelMedz · when you need it",
+      "full": "images/design/full/tm-need.webp"
+    },
+    "medtalkz-qr": {
+      "name": "MedTalkz · translations poster",
+      "full": "images/design/full/medtalkz-qr.webp"
     }
   },
   "spreads": [
@@ -79,12 +155,105 @@
       ]
     },
     {
-      "kind": "garment",
-      "group": "Desert Swag",
-      "name": "Desert Swag",
+      "kind": "client",
+      "group": "EduTalkz",
+      "name": "EduTalkz",
+      "label": "Client work",
+      "text": "An online learning platform for South Africa’s teachers. They needed a logo, a lookbook and website copy. The logo, the designs and most of the words are live today.",
+      "href": "https://www.edutalkz.com/",
+      "go": "Visit the site",
+      "mark": "edu-marks",
       "boards": [
-        "hill-grmen-beige",
-        "rearview-beige"
+        "edu-desk"
+      ]
+    },
+    {
+      "kind": "board",
+      "boards": [
+        "healthtech-design0b"
+      ],
+      "r": 2.0,
+      "ground": "#c9c7ba"
+    },
+    {
+      "kind": "wall",
+      "text": "From the lookbook: where best practice becomes common knowledge.",
+      "boards": [
+        "edu-fork",
+        "edu-cairn",
+        "edu-hive",
+        "edu-huddle"
+      ],
+      "across": 4,
+      "shape": 0.6667,
+      "ground": "#ece7dc"
+    },
+    {
+      "kind": "client",
+      "flip": true,
+      "group": "Twintech",
+      "name": "Twintech",
+      "label": "Client work",
+      "text": "Digital twins for shops, hospitals and other complex buildings. They needed everything: I made the brand, the logos, the entire website, the pitch decks and the explainers.",
+      "href": "https://twintech.co.za/",
+      "go": "Visit the site",
+      "mark": "twintech-mark",
+      "boards": [
+        "tt-site"
+      ]
+    },
+    {
+      "kind": "wall",
+      "text": "Pitch decks and explainers, all still on the Twintech site.",
+      "boards": [
+        "tt-cover",
+        "tt-market",
+        "tt-brain",
+        "tt-evolution",
+        "tt-store",
+        "tt-revolutions"
+      ],
+      "across": 3,
+      "shape": 1.7778,
+      "ground": "#dcefee"
+    },
+    {
+      "kind": "client",
+      "group": "TravelMedz",
+      "name": "TravelMedz",
+      "label": "Client work",
+      "text": "Medical kits and doctors on call, for travellers. They needed a look of their own: I made a lookbook, a mood board and a set of design assets.",
+      "mark": "travelmedz-mark",
+      "boards": [
+        "tm-beach",
+        "tm-navy",
+        "tm-sand"
+      ]
+    },
+    {
+      "kind": "wall",
+      "text": "From the lookbook: travel more, worry less.",
+      "boards": [
+        "tm-laptop",
+        "tm-globe",
+        "tm-care",
+        "tm-peace",
+        "tm-kit",
+        "tm-need"
+      ],
+      "across": 3,
+      "shape": 1.7778,
+      "ground": "#e6edf1"
+    },
+    {
+      "kind": "twins",
+      "group": "MedTalkz",
+      "name": "MedTalkz",
+      "label": "Client work",
+      "text": "Posters for a medical translation service. Complex science, kept approachable.",
+      "boards": [
+        "medtalkz-qr",
+        "healthtech-design3"
       ]
     },
     {
@@ -92,12 +261,18 @@
       "group": "Mythopoeic",
       "id": "mythopoeic",
       "name": "Mythopoeic",
-      "label": "Personal project",
-      "text": "A luxury brand that never existed, conjured whole with AI.",
-      "related": {
-        "href": "https://mythopoeic.mikewhyle.com/",
-        "label": "Visit the site"
-      },
+      "label": "Made for Pencil",
+      "text": "A luxury brand that never existed, conjured whole with AI. Made for Pencil’s Product and Packshot Fidelity Playbook.",
+      "related": [
+        {
+          "href": "#product-and-packshot-fidelity-playbook",
+          "label": "The playbook"
+        },
+        {
+          "href": "https://mythopoeic.mikewhyle.com/",
+          "label": "Visit the site"
+        }
+      ],
       "boards": [
         "hero1"
       ],
@@ -161,31 +336,12 @@
       "dark": true
     },
     {
-      "kind": "board",
-      "group": "Healthtech",
-      "name": "EduTalkz · TravelMedz · Twintech",
-      "label": "Client work",
-      "text": "Brand identities and visual systems for three healthtech startups.",
+      "kind": "garment",
+      "group": "Desert Swag",
+      "name": "Desert Swag",
       "boards": [
-        "healthtech-design0b"
-      ],
-      "r": 2.0,
-      "ground": "#c9c7ba"
-    },
-    {
-      "kind": "twins",
-      "name": "Healthtech identities",
-      "boards": [
-        "healthtech-design0c",
-        "healthtech-design3"
-      ]
-    },
-    {
-      "kind": "facing",
-      "text": "Complex science, kept approachable; AI-first, at a fraction of the cost.",
-      "boards": [
-        "healthtech-design7",
-        "healthtech-design13"
+        "hill-grmen-beige",
+        "rearview-beige"
       ]
     },
     {
