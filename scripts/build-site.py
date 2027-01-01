@@ -81,12 +81,18 @@ for i, p in enumerate(PIECES):
     if p["page"]:
         open_tag, close_tag = f'<a class="card w-card" href="writing/{p["slug"]}/" data-cursor="Read" style="{style}">', "</a>"
         foot += '<span class="w-go">Read</span></div>'
-    elif href and p.get("related"):
-        # two ways out, so the card itself is not a link; a click on its face takes the first
-        r = p["related"]
+    elif href and (p.get("related") or p.get("download")):
+        # more than one way out, so the card itself is not a link; a click on its face takes the first
         open_tag, close_tag = f'<div class="card w-card has-two" data-href="{href}" data-away="{int(away)}" data-cursor="Read" style="{style}">', "</div>"
-        foot += (f'<span class="w-gos"><a class="w-go" href="{href}"{target}>{esc(p.get("go", "Read"))}</a>'
-                 f'<a class="w-go w-go-alt" href="{r["href"]}">{esc(r["label"])}</a></span></div>')
+        outs = [f'<a class="w-go" href="{href}"{target}>{esc(p.get("go", "Read"))}</a>']
+        if p.get("download"):
+            # the Community post is open to all but its PDF is for members, so the site carries its own copy
+            pdf = ROOT / p["download"]
+            outs.append(f'<a class="w-go w-go-alt" href="{p["download"]}" download="{pdf.name}" aria-label="Download {esc(p["title"])}, PDF">Download <small>PDF, {round(pdf.stat().st_size / 1048576)} MB</small></a>')
+        if p.get("related"):
+            r = p["related"]
+            outs.append(f'<a class="w-go w-go-alt" href="{r["href"]}">{esc(r["label"])}</a>')
+        foot += f'<span class="w-gos">{"".join(outs)}</span></div>'
     elif href:
         where = p["published"].split(",")[0]
         label = p.get("go") or f"Read on {where}"
