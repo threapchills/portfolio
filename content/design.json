@@ -95,8 +95,8 @@
       "label": "Personal project",
       "text": "A luxury brand that never existed, conjured whole with AI.",
       "related": {
-        "href": "#product-and-packshot-fidelity-playbook",
-        "label": "Product and Packshot Fidelity Playbook"
+        "href": "https://mythopoeic.mikewhyle.com/",
+        "label": "Visit the site"
       },
       "boards": [
         "hero1"

@@ -125,7 +125,7 @@ def board(key, show="d", cls="", phone=None):
 def words(d):
     h = f'<h3>{esc(d["name"], quote=False)}</h3>' if d.get("name") else ""
     p = f'<p class="copy">{esc(d["text"], quote=False)}</p>' if d.get("text") else ""
-    r = f'<a class="rel" href="{d["related"]["href"]}">{esc(d["related"]["label"])}</a>' if d.get("related") else ""
+    r = f'<a class="rel" href="{d["related"]["href"]}"{away(d["related"]["href"])} aria-label="{esc(d["related"]["label"])}: {esc(d["name"])}">{esc(d["related"]["label"])}</a>' if d.get("related") else ""
     return label(d) + h + p + r
 
 

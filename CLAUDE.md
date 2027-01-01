@@ -116,10 +116,10 @@ was dropped); the noise script in `writer.js` returns early without `#noise`.
   kalymba.mikewhyle.com. Personal projects link to their own subdomains:
   tarot., slumbr., kalymba.mikewhyle.com. Those are fine; mikewhyle.com
   itself is not.
-- The Mythopoeic boards and the Product and Packshot Fidelity Playbook card
-  link to each other (`related` in both JSON files; the first Mythopoeic
-  board carries `id: mythopoeic`). A link to a writing card that a filter
-  has hidden shows all the cards first.
+- The first Mythopoeic board (`id: mythopoeic`) links out to the spec site,
+  mythopoeic.mikewhyle.com, at Mike's request (January 2027), so that the
+  design and writing magazines do not point at each other. The Product and
+  Packshot Fidelity Playbook page still links back to `#mythopoeic`.
 - Seven Serpents opens its own sub-page, `projects/seven-serpents/`, and that
   card is the only way in: nothing else links to it. The page is hand-built
   (not from `data.js`): one line of Mike's copy, the teaser
