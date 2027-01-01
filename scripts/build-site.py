@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "content" / "writing"
-V = "20270101a"          # bump when anything in css/ or js/ changes
+V = "20270102a"          # bump when anything in css/ or js/ changes
 
 data = json.loads((SRC / "index.json").read_text(encoding="utf-8"))
 GROUPS, PIECES, LOGOS = data["groups"], data["pieces"], data["logos"]
@@ -251,46 +251,41 @@ PIECE = '''<!DOCTYPE html>
   <meta property="og:image" content="https://portfolio.mikewhyle.com/assets/brand/og-portfolio.jpg">
   <link rel="canonical" href="https://portfolio.mikewhyle.com/writing/{slug}/">
   <link rel="icon" href="../../favicon.png" type="image/png">
-  <meta name="theme-color" content="#ece7db">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/writer.css?v={v}">
+  <meta name="theme-color" content="#00284d">
+  <link rel="stylesheet" href="../../css/pages.css?v={v}">
 </head>
-<body class="piece-page">
+<body class="page">
   <a class="skip" href="#piece">Skip to the piece</a>
-  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-  <header class="top">
-    <a class="top-name" href="../../">Mike Whyle</a>
-    <nav class="top-nav" aria-label="Site">
-      <a href="../../#writing">Writing</a>
-      <a class="top-cv" href="../../cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <span aria-hidden="true">&darr;</span></a>
-    </nav>
+  <header class="pg-top">
+    <a class="pg-name" href="../../">Mike Whyle</a>
+    <nav class="pg-links" aria-label="Site"><a href="../../#code">Creative tech</a><a href="../../#design">Design</a><a href="../../#film">Film</a><a class="is-here" href="../../#writing">Writing</a><a href="../../#services">Services</a></nav>
+    <a class="pg-contact" href="../../#contact">Contact</a>
   </header>
   <main>
-    <article id="piece" class="piece">
-      <header class="piece-head">
-        <h1 class="piece-title">{title}</h1>{dek}{credit}
-        <dl class="cells">
-          <div><dt>Format</dt><dd>{format}</dd></div>
-          <div><dt>Client</dt><dd>{client}</dd></div>
-          <div><dt>Published</dt><dd>{published}</dd></div>
-        </dl>
-      </header>
+    <article id="piece">
+      <a class="back" href="../../#writing">Back to writing</a>
+      <h1>{title}</h1>{dek}{credit}
+      <dl class="cells">
+        <div><dt>Format</dt><dd>{format}</dd></div>
+        <div><dt>Client</dt><dd>{client}</dd></div>
+        <div><dt>Published</dt><dd>{published}</dd></div>
+      </dl>
       <div class="prose">
 {body}
       </div>
-      <footer class="piece-foot">{original}
-        <div class="actions">
-          <a class="btn btn-ink" href="../../#writing">All writing</a>
-          <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
-          <a class="btn" href="../../cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">CV <small>PDF</small></a>
-        </div>
+      <div class="end">{original}
+        <div class="goes"><a class="go" href="../../#writing">All writing</a><a class="go alt" href="mailto:mikewhyle@gmail.com">Email</a></div>
         <a class="next" href="../{next_slug}/"><small>Next</small><b>{next_title}</b></a>
-      </footer>
+      </div>
     </article>
   </main>
-  <script src="../../js/writer.js?v={v}" defer></script>
+  <footer class="pg-foot">
+    <p>&copy; 2027 Mike Whyle</p>
+    <a href="https://wa.me/27616554726" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:mikewhyle@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
+    <img src="../../assets/hero/mikey-mark.webp" alt="" width="621" height="320">
+  </footer>
 </body>
 </html>
 '''
@@ -298,11 +293,11 @@ PIECE = '''<!DOCTYPE html>
 pages = [p for p in PIECES if p["page"]]
 for i, p in enumerate(pages):
     nxt = pages[(i + 1) % len(pages)]
-    dek = f'\n        <p class="piece-dek">{esc(p["dek"], quote=False)}</p>' if p.get("dek") else ""
-    credit = f'\n        <p class="piece-credit">{esc(p["credit"], quote=False)}</p>' if p.get("credit") else ""
+    dek = f'\n        <p class="lead">{esc(p["dek"], quote=False)}</p>' if p.get("dek") else ""
+    credit = f'\n        <p class="credit">{esc(p["credit"], quote=False)}</p>' if p.get("credit") else ""
     original = ""
     if p.get("original"):
-        original = f'\n        <p>Read the published version in <a class="plain" href="{esc(p["original"])}" target="_blank" rel="noopener">{esc(p["original_label"])}</a>.</p>'
+        original = f'\n        <p>Read the published version in <a href="{esc(p["original"])}" target="_blank" rel="noopener">{esc(p["original_label"])}</a>.</p>'
     page = PIECE.format(
         file=p["file"], slug=p["slug"], v=V,
         title=esc(p["title"], quote=False), title_plain=esc(p["title"].strip("“”")),
@@ -327,7 +322,7 @@ for i, p in enumerate(pages):
   <link rel="canonical" href="https://portfolio.mikewhyle.com/#writing">
   <meta http-equiv="refresh" content="0; url=../#writing">
   <link rel="icon" href="../favicon.png" type="image/png">
-  <style>html { background: #ece7db; } body { margin: 0; color: #1c1104; font-family: Georgia, serif; }</style>
+  <style>html { background: #00284d; } body { margin: 0; color: #fff; font-family: Georgia, serif; }</style>
   <script>location.replace('../#writing');</script>
 </head>
 <body>

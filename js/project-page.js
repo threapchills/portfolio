@@ -21,18 +21,10 @@ function toDriveEmbed(url) {
 function initProjectPage(projectId) {
   const p = PROJECTS.find(x => x.id === projectId);
   if (!p) return;
+  // where the page sits on the home page now
+  const back = { 'GenAI Filmmaking': ['film', 'film'], 'Graphic Design': ['design', 'design'], 'Writing': ['writing', 'writing'] }[p.category] || ['code', 'creative tech'];
+  const kind = { 'GenAI Filmmaking': 'AI filmmaking', 'Graphic Design': 'Graphic design', 'Vibe-Coding': 'Creative tech' }[p.category] || p.category;
 
-  /* ── Nav ─────────────────────────────────────────────────── */
-  const nav = document.getElementById('main-nav');
-  const navLinks = document.getElementById('nav-links');
-  PROJECTS.forEach(proj => {
-    const li = document.createElement('li');
-    li.innerHTML = `<a href="../../projects/${proj.id}/"${proj.id === projectId ? ' class="active"' : ''}>${proj.title}</a>`;
-    navLinks.appendChild(li);
-  });
-
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
-  window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ── Hero ────────────────────────────────────────────────── */
   const hero = document.getElementById('project-hero');
@@ -76,7 +68,7 @@ function initProjectPage(projectId) {
   const heroContent = document.createElement('div');
   heroContent.className = 'project-hero-content';
   heroContent.innerHTML = `
-    <span class="project-hero-num">${p.index} / ${p.category}</span>
+    <span class="project-hero-num">${kind}</span>
     <h1 class="project-hero-title">${p.title}</h1>`;
   hero.appendChild(heroContent);
 
@@ -96,13 +88,13 @@ function initProjectPage(projectId) {
     </div>` : '';
 
   body.innerHTML = `
-    <a href="../../" class="back-link">All Projects</a>
+    <a href="../../#${back[0]}" class="back-link">Back to ${back[1]}</a>
     <div class="project-intro">
       <div class="project-description">${descParagraphs}</div>
       <aside class="project-sidebar">
         <div class="sidebar-block">
           <div class="sidebar-label">Category</div>
-          <div class="sidebar-value">${p.category}</div>
+          <div class="sidebar-value">${kind}</div>
         </div>
         <div class="sidebar-block">
           <div class="sidebar-label">Type</div>

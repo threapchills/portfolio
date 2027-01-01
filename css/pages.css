@@ -71,9 +71,10 @@ img, video { display: block; max-width: 100%; }
 .cells dd img { width: auto; max-width: 9rem; max-height: 2rem; object-fit: contain; }
 
 .prose { max-width: 36rem; margin: clamp(2.4rem, 6vh, 4rem) auto 0; }
-.prose > * + * { margin-top: 1.1em; }
+.page .prose > * + * { margin-top: 1.1em; }
 .prose h2, .case h2 { color: var(--primary); font: 600 clamp(1.6rem, 2.8vw, 2.1rem)/1.15 var(--head); text-wrap: balance; }
-.prose h2 { margin-top: 1.8em; }
+.page .prose > h2 { margin-top: 1.8em; }
+.page .prose > h2 + * { margin-top: 0.7em; }
 .page .prose ul, .case ul { border-left: 3px solid var(--accent); padding-left: 1.3rem; }
 .prose li + li, .case li + li { margin-top: 0.7em; }
 .hl { background: linear-gradient(transparent 62%, rgba(134, 166, 0, 0.34) 62%); color: inherit; }
@@ -137,6 +138,8 @@ html:has(.room) { background: #00284d; scrollbar-color: #80a8cf #00284d; }
 .room .project-body { max-width: none; padding-inline: var(--gutter); }
 .room .back-link { font: 600 1rem/1.2 var(--head); letter-spacing: 0; text-transform: none; color: #fff; }
 .room .project-description, .room .project-description p, .room .mikey-essay p { font: 400 1.3rem/1.55 var(--read); color: #fff; opacity: 1; }
+.room .project-description p + p { margin-top: 1.1em; }
+.room .ss-play span { font: 600 1.1rem/1 var(--head); letter-spacing: 0; text-transform: none; }
 .room .section-label, .room .sidebar-label { font: 500 1rem/1.3 var(--head); letter-spacing: 0; text-transform: none; color: #ddeb9e; }
 .room .sidebar-value, .room .skill-item { font: 500 1.05rem/1.4 var(--head); letter-spacing: 0; color: #fff; }
 .room .btn { min-height: 3rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 100px; font: 600 1rem/1.2 var(--head); letter-spacing: 0; text-transform: none; }

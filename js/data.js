@@ -7,7 +7,7 @@ const PROJECTS = [
 {
   "id": "wishfish",
   "index": "14",
-  "title": "WishFish",
+  "title": "Wish Fish",
   "category": "GenAI Filmmaking",
   "type": "Short film",
   "skills": [
