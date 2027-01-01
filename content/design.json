@@ -3,71 +3,71 @@
   "boards": {
     "withcar": {
       "name": "Desert Swag",
-      "full": "images/design/desert-swag/withcar.webp"
+      "full": "images/design/full/withcar.webp"
     },
     "hill-grmen-beige": {
       "name": "Desert Swag",
-      "full": "images/design/desert-swag/hill-grmen-beige.webp"
+      "full": "images/design/full/hill-grmen-beige.webp"
     },
     "rearview-beige": {
       "name": "Desert Swag",
-      "full": "images/design/desert-swag/rearview-beige.webp"
+      "full": "images/design/full/rearview-beige.webp"
     },
     "hero1": {
       "name": "Mythopoeic",
-      "full": "images/mythopoeic/hero1.webp"
+      "full": "images/design/full/hero1.webp"
     },
     "mythmood": {
       "name": "Mythopoeic",
-      "full": "images/design/mythmood.webp"
+      "full": "images/design/full/mythmood.webp"
     },
     "hero6": {
       "name": "Mythopoeic",
-      "full": "images/mythopoeic/hero6.webp"
+      "full": "images/design/full/hero6.webp"
     },
     "bracelet-showcase": {
       "name": "Mythopoeic",
-      "full": "images/mythopoeic/bracelet-showcase.webp"
+      "full": "images/design/full/bracelet-showcase.webp"
     },
     "necklace-showcase-1": {
       "name": "Mythopoeic",
-      "full": "images/mythopoeic/necklace-showcase-1.webp"
+      "full": "images/design/full/necklace-showcase-1.webp"
     },
     "product-showcase-all-2": {
       "name": "Mythopoeic",
-      "full": "images/mythopoeic/product-showcase-all-2.webp"
+      "full": "images/design/full/product-showcase-all-2.webp"
     },
     "product-erf-rings": {
       "name": "Mythopoeic",
-      "full": "images/mythopoeic/product-erf---rings.webp"
+      "full": "images/design/full/product-erf-rings.webp"
     },
     "rhino": {
       "name": "Mythopoeic",
-      "full": "images/mythopoeic/rhino.webp"
+      "full": "images/design/full/rhino.webp"
     },
     "healthtech-design0b": {
       "name": "EduTalkz · TravelMedz · Twintech",
-      "full": "images/healthtech-design0B.webp"
+      "full": "images/design/full/healthtech-design0b.webp"
     },
     "healthtech-design0c": {
       "name": "Healthtech identities",
-      "full": "images/healthtech-design0C.webp"
+      "full": "images/design/full/healthtech-design0c.webp"
     },
     "healthtech-design3": {
       "name": "Healthtech identities",
-      "full": "images/healthtech-design3.webp"
+      "full": "images/design/full/healthtech-design3.webp"
     },
     "healthtech-design7": {
       "name": "Healthtech identities",
-      "full": "images/healthtech-design7.webp"
+      "full": "images/design/full/healthtech-design7.webp"
     },
     "healthtech-design13": {
       "name": "Healthtech identities",
-      "full": "images/healthtech-design13.webp"
+      "full": "images/design/full/healthtech-design13.webp"
     },
     "lookbookv2": {
       "name": "Mikey · brand identity",
-      "full": "images/design/lookbookv2.webp"
+      "full": "images/design/full/lookbookv2.webp"
     }
   },
   "spreads": [

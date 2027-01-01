@@ -78,9 +78,11 @@ def img(name, alt="", phone=None, cls=""):
     w, h = size(MAG / f"{name}.webp")
     phone = phone or f"{name}-m"
     tag = f'<img{f' class="{cls}"' if cls else ""} src="images/mag/{name}.webp" alt="{esc(alt)}" width="{w}" height="{h}">'
-    if (MAG / f"{phone}.webp").exists():
-        return f'<picture><source media="(max-width: 899px)" srcset="images/mag/{phone}.webp">{tag}</picture>'
-    return tag
+    # phones get the small copy; fine or very wide screens get the large one (-l), so nothing is stretched past its own size
+    more = f'<source media="(max-width: 899px)" srcset="images/mag/{phone}.webp">' if (MAG / f"{phone}.webp").exists() else ""
+    if (MAG / f"{name}-l.webp").exists():
+        more += f'<source media="(min-resolution: 1.2dppx), (min-width: 1900px)" srcset="images/mag/{name}-l.webp">'
+    return f"<picture>{more}{tag}</picture>" if more else tag
 
 
 def away(href):
