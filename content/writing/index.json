@@ -144,11 +144,11 @@
       "group": "press",
       "format": "Press release",
       "client": "Iziko Museums of South Africa",
-      "published": "iAfrica, February 2024",
+      "published": "Iziko Museums, January 2024",
       "file": "esther-mahlangu-retrospective.txt",
-      "original": "https://iafrica.com/iziko-museums-of-south-africa-presents-then-i-knew-i-was-good-at-painting-esther-mahlangu-a-retrospective/",
-      "original_label": "iAfrica",
-      "tag": "iAfrica",
+      "original": "https://www.iziko.org.za/news/iziko-museums-of-south-africa-presentsthen-i-knew-i-was-good-at-painting-esthermahlangu-a-retrospective/",
+      "original_label": "Iziko Museums",
+      "tag": "Iziko Museums",
       "passage": "Transcending the boundaries of canvas and mural, Mahlangu’s work displays [[an inimitable fluency across diverse mediums]], from small, treasured keepsakes to vast public installations and murals."
     },
     {
@@ -255,12 +255,12 @@
       "format": "Profile feature",
       "client": "Radisson RED",
       "logo": "radisson-red",
-      "published": "Essential Flavours, 2024",
+      "published": "FoodBlogCT, April 2024",
       "file": "chef-andre-hill.txt",
       "credit": "Co-authored with Marisa Calvert.",
-      "original": "https://essentialflavours.co.za/essentials/chef-talk/chef-andre-hill-celebrates-the-flavours-of-cape-town/",
-      "original_label": "Essential Flavours",
-      "tag": "Essential Flavours",
+      "original": "https://www.food-blog.co.za/chef-andre-hill-at-radisson-red-cape-town-celebrates-the-flavours-of-cape-town/",
+      "original_label": "FoodBlogCT",
+      "tag": "FoodBlogCT",
       "passage": "From home-cooked Cape Malay flavours to the world’s finest tables, Andre Hill’s journey reminds us that [[food transcends boundaries.]]"
     },
     {
@@ -286,11 +286,11 @@
       "format": "Press release",
       "client": "Africa Health",
       "logo": "africa-health",
-      "published": "iAfrica, October 2024",
+      "published": "Africa Science News, August 2024",
       "file": "pioneering-progress.txt",
-      "original": "https://iafrica.com/pioneering-progress-amid-resource-constraints-in-african-radiology-and-oncology/",
-      "original_label": "iAfrica",
-      "tag": "iAfrica",
+      "original": "https://africasciencenews.org/2024/08/15/pioneering-progress-amid-resource-constraints-in-african-radiology-and-oncology/",
+      "original_label": "Africa Science News",
+      "tag": "Africa Science News",
       "passage": "As the continent grapples with the rising burden of cancer, the intersection of oncology and radiology emerges as a complex landscape where [[cutting-edge advancements contend with pressing issues of accessibility]], affordability, and healthcare system economics."
     },
     {
