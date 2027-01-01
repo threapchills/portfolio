@@ -165,7 +165,6 @@ for key, value in {
     "{{BOARDS}}": "\n".join(boards),
     "{{NAME}}": (ROOT / "templates" / "name.html").read_text(encoding="utf-8").strip(),
     "{{PAGES}}": "\n\n".join(pages_html),
-    "{{CV_KB}}": str(round((ROOT / "cv" / "Mike-Whyle-CV.pdf").stat().st_size / 1024)),
     "{{LOADER}}": (ROOT / "templates" / "loader.js").read_text(encoding="utf-8").strip(),
 }.items():
     home = home.replace(key, value)

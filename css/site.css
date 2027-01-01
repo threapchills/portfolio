@@ -363,8 +363,8 @@ main > section[data-tone="night"] { background: var(--navy); color: #fff; }
 .top-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.35rem; height: 3px; border-radius: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--ease); }
 .top-nav a:hover::after, .top-nav a.is-here::after { transform: scaleX(1); }
 .top-ends { display: flex; align-items: center; gap: var(--s2); }
-.top-cv, .top-menu { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; padding: 0 1.1rem; border: 2px solid currentColor; border-radius: 100px; font: 600 1rem/1 var(--head); text-decoration: none; color: inherit; background: none; cursor: pointer; transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
-.top-cv:hover, .top-menu:hover { background: var(--green); border-color: #fff; color: #fff; }
+.top-contact, .top-menu { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; padding: 0 1.1rem; border: 2px solid currentColor; border-radius: 100px; font: 600 1rem/1 var(--head); text-decoration: none; color: inherit; background: none; cursor: pointer; transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.top-contact:hover, .top-menu:hover { background: var(--green); border-color: #fff; color: #fff; }
 .top-menu { display: none; }
 
 /* ============================================================
