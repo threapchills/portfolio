@@ -36,6 +36,12 @@ top (`#again`, `turnOver` in `js/site.js`).
 - `js/site.js`, `css/site.css`: everything else. GSAP, ScrollTrigger and Lenis
   are in `js/vendor/`. Call `lenis.resize()` before an instant jump.
 - The Release-notes agent has no sub-page, so it links nowhere.
+- Only the showreel has a pointer that follows the mouse. In Creative tech, Film and Writing the
+  green buttons are the only links; pictures are links in Design alone, where they open full size.
+- The book must never clip its overflow: Chrome then drops the foot of a turning page, in steps.
+  A film's page is copied for the curl without its film, and a film starts once its page is flat.
+- Sub-pages share one motion file, `js/pages.js` (with the vendored GSAP, ScrollTrigger and Lenis),
+  loaded last. Without it, or with reduced motion, every page stands still and complete.
 - The first Mythopoeic board links to mythopoeic.mikewhyle.com, at Mike's
   request. His own subdomains are fine; mikewhyle.com and tqai. are not.
 - Colours: #004b93 sky, #004C93, #86A600, #80A8CF, #00284D; #5f7600 behind

@@ -367,10 +367,12 @@ main > .proof { padding-top: var(--s7); }
 .contact-title { color: var(--soft); font-weight: 400; font-size: clamp(3rem, 7.6vw, 7.2rem); letter-spacing: -0.03em; }
 .contact-credit { margin-top: var(--s5); font-size: 1rem; color: #bcd0e5; }
 main > .contact { padding-bottom: 0; }
-/* his navy jersey runs into the navy of the page, so he needs no frame */
-.goodbye { position: relative; width: min(38rem, 100vw, max(48svh, 21rem)); margin: var(--s4) auto 0; }
-.goodbye-mike { width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 47% 50% at 51% 50%, #000 52%, rgba(0, 0, 0, 0.55) 72%, transparent 98%); mask-image: radial-gradient(ellipse 47% 50% at 51% 50%, #000 52%, rgba(0, 0, 0, 0.55) 72%, transparent 98%); }
-.goodbye-mark { position: absolute; left: 50%; bottom: 3%; width: 30%; height: auto; margin-left: -15%; }
+/* he fills the last screen, cut out of his background, in front of a soft white moon. The jersey is navy, so its foot melts into the page */
+.goodbye { position: relative; width: min(100vw, 62rem, 96svh); aspect-ratio: 1 / 1.13; margin: 0 auto; }
+.goodbye-glow { position: absolute; left: 50%; top: 45%; width: min(100vw, 118%); aspect-ratio: 1; margin-left: calc(min(100vw, 118%) / -2); transform: translateY(-50%); border-radius: 50%; background: radial-gradient(closest-side, #fff 30%, rgba(238, 246, 255, 0.9) 50%, rgba(170, 203, 236, 0.46) 72%, rgba(128, 168, 207, 0.14) 88%, transparent); }
+.goodbye picture { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 84%, transparent 100%); mask-image: linear-gradient(#000 84%, transparent 100%); }
+.goodbye-mike { position: absolute; left: 4%; top: 2%; width: 92%; height: auto; }
+.goodbye-mark { position: absolute; left: 50%; bottom: 4%; width: 27%; height: auto; margin-left: -13.5%; }
 
 /* ============================================================
    narrower screens: the same order, one column
@@ -438,7 +440,8 @@ main > .contact { display: flex; flex-direction: column; min-height: 100svh; pad
 .contact-title { font-size: clamp(2.7rem, min(7.6vw, 13svh), 7.2rem); }
 .contact .actions { margin-top: clamp(1rem, 3svh, 2rem); }
 .contact-credit { margin-top: clamp(1rem, 3svh, 2rem); }
-.goodbye { width: min(38rem, 100vw, max(41svh, 14rem)); margin-top: clamp(0.5rem, 2svh, 1.5rem); margin-bottom: auto; }
+.goodbye { margin-top: clamp(1rem, 5svh, 3.5rem); }
+main > .contact { overflow-x: clip; }
 
 /* his T-shirt never melts into the white sheet */
 main > .results { box-shadow: 0 -14px 44px rgba(0, 30, 62, 0.28); }

@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "content" / "writing"
-V = "20270102a"          # bump when anything in css/ or js/ changes
+V = "20270102b"          # bump when anything in css/ or js/ changes
 
 data = json.loads((SRC / "index.json").read_text(encoding="utf-8"))
 GROUPS, PIECES, LOGOS = data["groups"], data["pieces"], data["logos"]
@@ -101,13 +101,14 @@ def label(d):
 # ---- magazine 1: creative tech ----
 def ct_spread(d):
     href, go = d["href"], esc(d["go"])
-    face = f'href="{href}"{away(href)} data-cursor="{go}" tabindex="-1" aria-hidden="true"'
     style = ";".join(f"--{k}:{d[k]}" for k in ("r", "pos", "mpos") if d.get(k))
     kind = ("wide" if d["layout"] == "wide" else "page") + (" flip" if d.get("flip") else "") + (" is-lettered" if d.get("lettered") else "")
     inner = img(d["ground"], cls="ground") + img(d["thing"], cls="thing") if d["layout"] == "set" else img(d["img"])
     inset = f'<div class="inset is-{d["inset_kind"]}" aria-hidden="true">{img(d["inset"])}</div>' if d.get("inset") else ""
-    return sp(kind, f'''<a class="pic" {face}>{inner}</a>
-          <div class="tx">{label(d)}{inset}<h3>{esc(d["name"])}</h3><p class="copy">{esc(d["text"], quote=False)}</p>
+    # a picture that bleeds off three sides of the words' page
+    band = f'<div class="band" aria-hidden="true">{img(d["band"])}</div>' if d.get("band") else ""
+    return sp(kind, f'''<div class="pic" aria-hidden="true">{inner}</div>
+          <div class="tx">{band}{label(d)}{inset}<h3>{esc(d["name"])}</h3><p class="copy">{esc(d["text"], quote=False)}</p>
             <div class="gos"><a class="go" href="{href}"{away(href)} aria-label="{go}: {esc(d["name"])}">{go}</a></div></div>''', style, group=d["name"])
 
 
@@ -120,7 +121,7 @@ BOARDS = DESIGN["boards"]
 
 def board(key, show="d", cls="", phone=None):
     b = BOARDS[key]
-    return (f'<a class="pic{" " + cls if cls else ""}" href="{b["full"]}" data-box="img" data-cursor="View" aria-label="View: {esc(b["name"])}">'
+    return (f'<a class="pic{" " + cls if cls else ""}" href="{b["full"]}" data-box="img" aria-label="View: {esc(b["name"])}">'
             + img(f"{show}-{key}", b["name"], phone or f"d-{key}-m") + "</a>")
 
 
@@ -156,7 +157,7 @@ FILM = json.loads((ROOT / "content" / "film.json").read_text(encoding="utf-8"))
 def film_spread(d):
     href, go = d["href"], d.get("go", "Open")
     pos = f'--pos:{d["pos"]}' if d.get("pos") else ""
-    return sp("film is-dark", f'''<a class="pic" href="{href}"{away(href)} data-cursor="{go}" tabindex="-1" aria-hidden="true">{img(f"f-{d['key']}-b", cls="blur")}{img(f"f-{d['key']}", cls="still")}<video muted loop playsinline preload="auto" data-loop="{d["key"]}"></video></a>
+    return sp("film is-dark", f'''<div class="pic" aria-hidden="true">{img(f"f-{d['key']}-b", cls="blur")}{img(f"f-{d['key']}", cls="still")}<video muted loop playsinline preload="auto" data-loop="{d["key"]}"></video></div>
           <div class="tx">{label({"label": d["tag"]})}<h3>{esc(d["name"])}</h3><div class="gos"><a class="go" href="{href}"{away(href)} aria-label="{go}: {esc(d["name"])}">{go}</a></div></div>''', pos, group=d["name"])
 
 
@@ -190,7 +191,7 @@ def piece_spread(p, flip):
     href = p["href"]
     rel = f'<a class="rel" href="{p["related"]["href"]}">{esc(p["related"]["label"])}</a>' if p.get("related") else ""
     meta = f'<p class="meta">{esc(p["published"])}</p>' if p.get("published") else ""
-    return sp("top" + (" flip" if flip else ""), f'''<a class="pic" href="{href}"{away(href)} data-cursor="Read" tabindex="-1" aria-hidden="true"><img src="{p["cover"]}" alt="" width="1200" height="675"></a>
+    return sp("top" + (" flip" if flip else ""), f'''<div class="pic" aria-hidden="true"><img src="{p["cover"]}" alt="" width="1200" height="675"></div>
           {said(p)}
           <div class="tx"><p class="lab"><span>{esc(p["format"])}</span><span class="by">{client_cell(p)}</span></p><h3>{esc(p["title"], quote=False)}</h3>{meta}<div class="gos">{outs(p)}</div>{rel}</div>''', ident=p["slug"], group=p.get("lead", ""))
 
@@ -286,6 +287,10 @@ PIECE = '''<!DOCTYPE html>
     <a href="https://www.linkedin.com/in/mikewhyle" target="_blank" rel="noopener">LinkedIn</a>
     <img src="../../assets/hero/mikey-mark.webp" alt="" width="621" height="320">
   </footer>
+  <script src="../../js/vendor/gsap.min.js?v=3"></script>
+  <script src="../../js/vendor/ScrollTrigger.min.js?v=3"></script>
+  <script src="../../js/vendor/lenis.min.js?v=3"></script>
+  <script src="../../js/pages.js?v={v}"></script>
 </body>
 </html>
 '''

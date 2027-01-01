@@ -568,11 +568,12 @@
   }
 
   if (motion) {
-    // the last thing on the page: he comes up out of the dark, then signs it
+    // the last thing on the page: a white moon rises, he comes up in front of it, then signs it
     const bye = $('#goodbye');
-    gsap.set('.goodbye-mike', { autoAlpha: 0, yPercent: 12, scale: 0.94 }); gsap.set('.goodbye-mark', { autoAlpha: 0, y: 24, rotation: -6 });
-    ready.then(() => ScrollTrigger.create({ trigger: bye, start: 'top 82%', once: true, onEnter: () => gsap.timeline()
-      .to('.goodbye-mike', { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1.6, ease: 'power3.out' })
+    gsap.set('.goodbye-glow', { autoAlpha: 0, scale: 0.55, yPercent: -50, y: 0 }); gsap.set('.goodbye-mike', { autoAlpha: 0, yPercent: 9, scale: 0.95, transformOrigin: '50% 100%' }); gsap.set('.goodbye-mark', { autoAlpha: 0, y: 24, rotation: -6 });
+    ready.then(() => ScrollTrigger.create({ trigger: bye, start: 'top 70%', once: true, onEnter: () => gsap.timeline()
+      .to('.goodbye-glow', { autoAlpha: 1, scale: 1, duration: 2, ease: 'power3.out' })
+      .to('.goodbye-mike', { autoAlpha: 1, yPercent: 0, scale: 1, duration: 1.6, ease: 'power3.out' }, 0.15)
       .to('.goodbye-mark', { autoAlpha: 1, y: 0, rotation: 0, duration: 0.9, ease: 'power3.out' }, 0.7) }));
     // the services arrive one after another
     ready.then(() => ScrollTrigger.create({ trigger: '#service-grid', start: 'top 80%', once: true, onEnter: () => gsap.from('.service summary', { y: 26, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05, clearProps: 'all' }) }));

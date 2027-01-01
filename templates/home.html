@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mike Whyle | Creative technologist, writer and filmmaker</title>
+  <title>Mike Whyle | Creative technologist, writer and AI filmmaker</title>
   <meta name="description" content="I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.">
-  <meta property="og:title" content="Mike Whyle | Creative technologist, writer and filmmaker">
+  <meta property="og:title" content="Mike Whyle | Creative technologist, writer and AI filmmaker">
   <meta property="og:description" content="I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio.mikewhyle.com/">
@@ -68,7 +68,7 @@
           <div class="hero-body">
             <h1 class="hero-name" id="hero-name"><span class="sr">I&rsquo;m Mike</span><span class="name-art">{{NAME}}</span></h1>
             <div class="hero-row">
-              <p class="hero-role">Creative technologist, writer and filmmaker</p>
+              <p class="hero-role">Creative technologist, writer and AI filmmaker</p>
               <div class="hero-actions">
                 <a class="btn btn-go" href="cv/Mike-Whyle-CV.pdf" download="Mike-Whyle-CV.pdf">Download my CV</a>
                 <a class="btn" href="mailto:mikewhyle@gmail.com">Email</a>
@@ -81,9 +81,9 @@
                 <p>I make AI transformation, adoption and fluency simple and accessible, using tools gleaned over fifteen years of writing and creative experience across technology, energy, healthcare and finance.</p>
                 <p>I&rsquo;ve led AI adoption for brands and agencies, from mentoring creative teams to presenting roadmaps to executives.</p>
               </div>
-              <a class="hero-box" id="hero-box" href="#code" data-cursor="See it">
+              <a class="hero-box" id="hero-box" href="#code">
                 <strong>For the past five years I&rsquo;ve gone all in on AI.</strong>
-                <span>I&rsquo;ve crafted films, designed brand systems and iterated on agents. I&rsquo;m as comfortable in ComfyUI, Unreal Engine and Claude Code as I am in industry-standard tools like Photoshop, Premiere Pro, MS Word and Google Slides.</span>
+                <span>I&rsquo;ve crafted films, designed brand systems and created agents that solve real business problems at enterprise scale. I&rsquo;m as comfortable in ComfyUI, Unreal Engine and Claude Code as I am in industry-standard tools like Photoshop, Premiere Pro, MS Word and Google Slides.</span>
               </a>
             </div>
           </div>
@@ -94,7 +94,7 @@
     <!-- three results, drawn up over the photo like a sheet -->
     <section class="results" id="results" aria-label="Results">
       <div class="wrap results-grid">
-        <a class="result" href="projects/help-centre-agent/" data-cursor="Read">
+        <a class="result" href="projects/help-centre-agent/">
           <span class="result-for">Help Centre agent, Pencil</span>
           <strong>3 days to 3 hours</strong>
           <span class="result-line">Turnaround on urgent fixes. 45 new articles and 75+ updates from June to December 2026.</span>
@@ -187,7 +187,7 @@
           <div class="cv"><h2 class="title" id="code-title">Creative tech</h2></div>
         </article>
         <article class="sp sp-page" data-name="Help Centre agent">
-          <a class="pic pg-flow" href="projects/help-centre-agent/" data-cursor="Read" tabindex="-1" aria-hidden="true"><span class="flow"><span class="flow-step"><b>1</b><span><strong>A request arrives</strong><i>&ldquo;The export button has moved.&rdquo;</i></span></span><span class="flow-step"><b>2</b><span><strong>Claude reads</strong><i>Slack, Linear, Notion, Google Drive and the live help centre</i></span></span><span class="flow-step"><b>3</b><span><strong>Claude plans</strong><i>New article or update, with exact before-and-after edits</i></span></span><span class="flow-step is-gate"><b>4</b><span><strong>A person approves</strong><i>Draft, live or no. Nothing changes until then.</i></span></span><span class="flow-step"><b>5</b><span><strong>Claude writes</strong><i>Only to Intercom. Only the lines in the plan.</i></span></span><span class="flow-step"><b>6</b><span><strong>Read back, logged</strong><i>Did the change land? Source and status are recorded.</i></span></span></span></a>
+          <div class="pic pg-flow" aria-hidden="true"><span class="flow"><span class="flow-step"><b>1</b><span><strong>A request arrives</strong><i>&ldquo;The export button has moved.&rdquo;</i></span></span><span class="flow-step"><b>2</b><span><strong>Claude reads</strong><i>Slack, Linear, Notion, Google Drive and the live help centre</i></span></span><span class="flow-step"><b>3</b><span><strong>Claude plans</strong><i>New article or update, with exact before-and-after edits</i></span></span><span class="flow-step is-gate"><b>4</b><span><strong>A person approves</strong><i>Draft, live or no. Nothing changes until then.</i></span></span><span class="flow-step"><b>5</b><span><strong>Claude writes</strong><i>Only to Intercom. Only the lines in the plan.</i></span></span><span class="flow-step"><b>6</b><span><strong>Read back, logged</strong><i>Did the change land? Source and status are recorded.</i></span></span></span></div>
           <div class="tx">
             <p class="lab"><span>Shipped product</span><img src="images/clients/pencil.webp" alt="Pencil" width="113" height="32"></p>
             <p class="kick">Help Centre agent</p>
@@ -337,7 +337,8 @@
       </div>
       <!-- the page opens with Mike looking out over the bay and closes with him looking at you -->
       <figure class="goodbye" id="goodbye">
-        <img class="goodbye-mike" src="images/about/mike.webp" alt="Mike Whyle, smiling" width="710" height="709">
+        <span class="goodbye-glow" aria-hidden="true"></span>
+        <picture><source media="(max-width: 899px)" srcset="images/about/mike-cut-m.webp"><img class="goodbye-mike" src="images/about/mike-cut.webp" alt="Mike Whyle, smiling" width="1500" height="1841"></picture>
         <img class="goodbye-mark" src="assets/hero/mikey-mark.webp" alt="Mikey" width="621" height="320">
       </figure>
     </section>

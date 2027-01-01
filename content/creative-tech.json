@@ -7,11 +7,13 @@
       "text": "A free sleep meditation and white noise machine.",
       "go": "Drift off",
       "href": "https://slumbr.mikewhyle.com/",
-      "layout": "set",
-      "ground": "slumbr-sky",
-      "thing": "slumbr-app",
-      "inset": "slumbr-dial",
-      "inset_kind": "disc"
+      "layout": "page",
+      "img": "slumbr-full",
+      "pos": "50% 0%",
+      "mpos": "50% 0%",
+      "band": "slumbr-dream",
+      "inset": "slumbr-elements",
+      "inset_kind": "row"
     },
     {
       "name": "Afrikan Tarot",
@@ -22,7 +24,9 @@
       "layout": "set",
       "flip": true,
       "ground": "tarot-mat",
-      "thing": "tarot-cards"
+      "thing": "tarot-cards",
+      "inset": "tarot-deck",
+      "inset_kind": "deck"
     },
     {
       "name": "Seven Serpents",

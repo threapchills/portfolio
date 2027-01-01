@@ -124,7 +124,10 @@
       return leaf;
     }
     copy(page, from, w, leaf) {
-      const c = page.el.cloneNode(true);
+      // a copied film starts loading at once, and a sheet is a dozen copies: that held the screen still for up to two
+      // seconds on the first turn. So a film's page is copied with an empty film in it
+      const film = $$('video', page.el).length, c = page.el.cloneNode(!film);
+      if (film) c.innerHTML = page.el.innerHTML.replace(/<video[^>]*>/g, '<video>');
       c.classList.remove('is-on', 'is-l', 'is-r'); c.removeAttribute('id');
       if (page.half) c.dataset.part = page.part;
       c.style.width = `${this.w}px`; c.style.height = `${this.h}px`; c.style.left = `${-from}px`;
@@ -221,11 +224,23 @@
       const el = this.pages[s].el;
       if (!el.classList.contains('is-woken')) $$(`[data-p="${el.dataset.p}"]`, this.book).forEach((n) => n.classList.add('is-woken'));
       for (const v of this.videos) {
-        if (this.open && el.contains(v)) { if (v.paused && v.src) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
-        else if (!v.paused) v.pause();
+        if (!(this.open && el.contains(v)) && !v.paused) v.pause();
       }
+      this.roll();
     }
-    hush() { for (const v of this.videos) if (!v.paused) v.pause(); }
+    /* a film starts once its page lies flat: starting one can hold the whole screen still, which shows if paper is moving */
+    roll() {
+      clearTimeout(this.rolling);
+      if (!this.videos.length) return;
+      this.rolling = setTimeout(() => {
+        if (!this.near || !this.open) return;
+        const s = Math.round(this.pos);
+        if (this.jump || Math.abs(this.pos - s) > 0.02) { this.roll(); return; }
+        const el = this.pages[s].el;
+        for (const v of this.videos) if (el.contains(v) && v.paused && v.src) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      }, 140);
+    }
+    hush() { clearTimeout(this.rolling); for (const v of this.videos) if (!v.paused) v.pause(); }
 
     /* ---- turning by time: a button, a name, a key, a swipe ---- */
     turn(dest, from) {

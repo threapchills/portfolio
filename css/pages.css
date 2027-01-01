@@ -159,3 +159,26 @@ html:has(.room) { background: #00284d; scrollbar-color: #80a8cf #00284d; }
 .room .prompt-block { font-family: var(--head); font-size: 1rem; border-color: var(--border); background: rgba(128, 168, 207, 0.1); opacity: 1; }
 .room .disclaimer { border-left: 3px solid var(--accent); opacity: 1; }
 .room .pg-foot { border-top: 1px solid var(--border); }
+
+/* ============================================================
+   motion (js/pages.js). The first screen waits for the script,
+   so nothing flashes; if it never comes, the words show anyway
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.moves, .moves-not) :is(.page h1, .page .back, .page .lead, .page .credit, .page .cells, .lost .go, .project-hero-content) { animation: pg-wait 1.5s step-end both; }
+}
+@keyframes pg-wait { from { visibility: hidden; } to { visibility: visible; } }
+/* the script does the smoothing; the browser's own would hold the page still against it */
+html.moves { scroll-behavior: auto; }
+.pg-line { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+/* each word rises from behind its own edge; the room below is for the tails of letters */
+.wd { display: inline-block; overflow: clip; overflow-clip-margin: 0.02em; padding: 0.08em 0.04em 0.2em; margin: -0.08em -0.04em -0.2em; vertical-align: top; }
+.wd > span { display: inline-block; }
+.moves .cells.is-drawn { border-color: transparent; background: linear-gradient(var(--soft), var(--soft)) 0 0 / calc(var(--rule) * 100%) 1px no-repeat, linear-gradient(var(--soft), var(--soft)) 0 100% / calc(var(--rule) * 100%) 1px no-repeat; }
+.moves .hl { background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 1.3s cubic-bezier(0.65, 0, 0.35, 1); }
+.moves .hl.is-in { background-size: 100% 100%; }
+.moves .project-hero-content > *, .moves .project-hero-bg { animation: none; }
+.moves .room .project-hero { position: sticky; top: 0; z-index: 0; }
+.moves .room .project-body { position: relative; z-index: 1; margin-top: -2.4rem; background: #00284d; border-radius: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) 0 0; box-shadow: 0 -18px 50px rgba(0, 16, 34, 0.5); }
+.moves .room .project-hero-content { padding-bottom: 5.6rem; }
+.moves .room .pg-foot { position: relative; z-index: 1; }
