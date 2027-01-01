@@ -667,6 +667,7 @@ main > .contact { padding-bottom: 0; }
   .name-im { width: 59.68%; }
   .name-mike { width: 100%; }
   .hero-actions { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .contact .actions { display: grid; grid-template-columns: 1fr 1fr; max-width: 21rem; margin-inline: auto; }
   .hero-actions .btn { padding-inline: 0.4rem; }
   .hero-actions .btn-go { grid-column: 1 / -1; }
   .mag-index { justify-content: flex-start; gap: 1.4rem; }
