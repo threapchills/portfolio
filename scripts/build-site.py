@@ -225,7 +225,7 @@ home = (ROOT / "templates" / "home.html").read_text(encoding="utf-8")
 for key, value in {
     "{{V}}": V,
     "{{NAME}}": (ROOT / "templates" / "name.html").read_text(encoding="utf-8").strip(),
-    "{{CT_COVER}}": img("creative-tech-cover"),
+    "{{CT_COVER}}": img("cover-sunburst"),
     "{{CT}}": "\n".join(ct_spread(d) for d in CT),
     "{{DESIGN}}": "\n".join(design_spread(d) for d in DESIGN["spreads"]),
     "{{FILM}}": "\n".join(film),
