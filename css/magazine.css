@@ -131,6 +131,13 @@ main > .mz { padding: 0; background: #001f3d; }
 .sp-stones { --g: #050606; grid-template-columns: min(calc(var(--H) * 1.2414), calc(var(--W) * 0.64)) minmax(0, 1fr); }
 .sp-stones .copy, .sp-facing .copy { font-size: max(1.2rem, calc(clamp(1.4rem, min(calc(var(--W) * 0.0235), calc(var(--H) * 0.05)), 3rem) * var(--k))); line-height: 1.22; text-wrap: balance; }
 .sp-facing { grid-template-columns: var(--mid) minmax(0, 1fr); }
+/* two tall pictures, whole, meeting at the fold; the outer edge of each melts into its own colours */
+.sp-pair { grid-template-columns: var(--mid) minmax(0, 1fr); }
+.sp-pair .hf { background: var(--e); }
+.sp-pair .pic { display: flex; align-items: center; justify-content: flex-end; height: var(--H); }
+.sp-pair .hf + .hf .pic { justify-content: flex-start; }
+.sp-pair .pic img { position: static; width: auto; height: auto; max-width: 100%; max-height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 7%); mask: linear-gradient(90deg, transparent, #000 7%); }
+.sp-pair .hf + .hf img { -webkit-mask-image: linear-gradient(270deg, transparent, #000 2%); mask-image: linear-gradient(270deg, transparent, #000 2%); }
 .sp-facing .hf { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; min-width: 0; }
 .sp-facing .hf:first-child .pic { aspect-ratio: 1920 / 1076; max-height: calc(var(--H) - 9rem); }
 .sp-facing .hf:first-child .tx { justify-content: center; }
@@ -367,6 +374,9 @@ main > .mz { padding: 0; background: #001f3d; }
   .sp-range .copy { font-size: max(1.15rem, calc(clamp(1.35rem, 5.4vw, 2.2rem) * var(--k))); }
   .has-mz .sp-range[data-part="0"] .tx { display: none; }
   html:not(.has-mz) .sp-range .hf:first-child .pic { aspect-ratio: 1485 / 2640; }
+  .sp-pair .hf { flex: 1 1 0; }
+  .sp-pair .pic img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; -webkit-mask: none !important; mask: none !important; }
+  .sp-pair .hf + .hf .pic img { object-position: 50% 46%; }
   .sp-facing .hf { display: flex; flex-direction: column; flex: none; }
   .sp-facing .hf:first-child { flex: 1 1 0; }
   .sp-facing .hf:first-child .tx { flex: 1; }
@@ -437,3 +447,4 @@ main > .mz { padding: 0; background: #001f3d; }
   .sp-page .lab, .sp-wide .lab, .sp-client .lab { margin-bottom: auto; }
   .sp-page .has-cap { font-size: max(1rem, calc(1.28rem * var(--k))); }
 }
+@media (max-width: 899px) and (orientation: landscape) { .sp-pair .pic img { object-fit: contain; } }

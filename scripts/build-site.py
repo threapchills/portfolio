@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "content" / "writing"
-V = "20270104a"          # bump when anything in css/ or js/ changes
+V = "20270104b"          # bump when anything in css/ or js/ changes
 
 data = json.loads((SRC / "index.json").read_text(encoding="utf-8"))
 GROUPS, PIECES, LOGOS = data["groups"], data["pieces"], data["logos"]
@@ -154,6 +154,10 @@ def design_spread(d):
         return sp("facing", f'<div class="hf">{board(bs[0])}<div class="tx">{words(d)}</div></div><div class="hf">{board(bs[1], cls="is-whole")}</div>', **more)
     if k == "range":
         return sp("range can-split", f'<div class="hf">{board(bs[0])}</div><div class="hf">{"".join(board(x) for x in bs[1:])}</div><div class="tx">{words(d)}</div>', f'--g:{d["ground"]}', **more)
+    if k == "pair":
+        # where a picture has a taller copy for phones (v-), its own sky and ground run on above and below it
+        half = lambda key, edge: f'<div class="hf" style="--e:linear-gradient({edge})">{board(key, phone=f"v-{key}" if (MAG / f"v-{key}.webp").exists() else None)}</div>'
+        return sp("pair can-split", half(bs[0], d["edges"][0]) + half(bs[1], d["edges"][1]), **more)
     if k == "mono":
         return sp("mono", f'<div class="pic mark" aria-hidden="true">{img("mikey-monogram")}</div><div class="tx">{words(d)}</div>{board(bs[0], cls="book is-whole")}', **more)
     # garment, stones: one board the height of the page, the other whole beside it

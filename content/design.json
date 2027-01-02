@@ -1,5 +1,5 @@
 {
-  "_note": "Magazine 2. 'boards' are the boards ('full' opens in the viewer; the magazine shows images/mag/d-<key>.webp). 'spreads' are the pages, in order; a 'board' spread shows one board whole, with its own background carried on to the left in images/mag/x-<key>.webp, and its caption standing on that ('r' is the board's width over its height, 'ground' the colour round it on a phone). Paid work comes first. 'client' is a picture page facing the story, with the client's logo ('mark') and a button to the live site; 'wall' is a page of designs, 'across' to a row, each of the given 'shape' (width over height). 'range' is a tall poster beside a wide picture and a pair. 'group' puts a name in the strip along the bottom. The id mythopoeic is linked to from the Product and Packshot Fidelity Playbook: keep it. Run python3 scripts/build-site.py after editing.",
+  "_note": "Magazine 2. 'boards' are the boards ('full' opens in the viewer; the magazine shows images/mag/d-<key>.webp). 'spreads' are the pages, in order; a 'board' spread shows one board whole, with its own background carried on to the left in images/mag/x-<key>.webp, and its caption standing on that ('r' is the board's width over its height, 'ground' the colour round it on a phone). Paid work comes first. 'client' is a picture page facing the story, with the client's logo ('mark') and a button to the live site; 'wall' is a page of designs, 'across' to a row, each of the given 'shape' (width over height). 'range' is a tall poster beside a wide picture and a pair. 'pair' is two tall pictures, whole, meeting at the fold; 'edges' are the colours down each one's outer side, which fill the margin. 'group' puts a name in the strip along the bottom. The id mythopoeic is linked to from the Product and Packshot Fidelity Playbook: keep it. Run python3 scripts/build-site.py after editing.",
   "boards": {
     "withcar": {
       "name": "Desert Swag",
@@ -208,6 +208,14 @@
     "tm-mug": {
       "name": "TravelMedz · mug",
       "full": "images/design/full/tm-mug.webp"
+    },
+    "beige-space": {
+      "name": "Desert Swag",
+      "full": "images/design/full/beige-space.webp"
+    },
+    "all-tied-up-beige": {
+      "name": "Desert Swag",
+      "full": "images/design/full/all-tied-up-beige.webp"
     }
   },
   "spreads": [
@@ -448,6 +456,17 @@
       "boards": [
         "hill-grmen-beige",
         "rearview-beige"
+      ]
+    },
+    {
+      "kind": "pair",
+      "boards": [
+        "beige-space",
+        "all-tied-up-beige"
+      ],
+      "edges": [
+        "#e3c096,#d8b388,#c49c74,#aa8264,#87695d,#725d58,#5f5352,#544d4d,#4c494a,#4f4b4d,#645655,#6f5c5a,#675a5b,#967362,#9f7a64",
+        "#574640,#715d52,#917b65,#ac9278,#bfa385,#b49679,#d5b892,#d7ba93,#cfb28d,#ba9d7e,#9f826a,#7f6759,#57403a,#2f1c15,#22130c"
       ]
     },
     {
