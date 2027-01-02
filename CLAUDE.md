@@ -73,7 +73,7 @@ loading once the screen lifts and sit on their stills until they play.
 `projects/help-centre-agent/` (Mike's text word for word, results first) and
 `404.html`. Dark "rooms": the films and games in `projects/`, which load
 `style.css` and `cohesion.css` first; most are drawn from `js/data.js` by
-`js/project-page.js`. Add a News Drop edition at the top of its list. Editions 1 to 12 show their titles until their publish dates are confirmed. Ice Tea,
+`js/project-page.js`. Add a News Drop edition at the top of its list. Ice Tea,
 Tale of Twins, `film/`, `design/`, `projects/writing/` and the Africa Health
 piece are redirects. `css/writer.css`, `js/writer.js`, `css/subpage.css`,
 `css/overhaul.css` are no longer used.
