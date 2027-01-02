@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "content" / "writing"
-V = "20270103a"          # bump when anything in css/ or js/ changes
+V = "20270103b"          # bump when anything in css/ or js/ changes
 
 data = json.loads((SRC / "index.json").read_text(encoding="utf-8"))
 GROUPS, PIECES, LOGOS = data["groups"], data["pieces"], data["logos"]
@@ -152,8 +152,8 @@ def design_spread(d):
         return sp("wall" + (" can-split" if n < len(bs) else " is-tall"), halves + f'<div class="tx">{words(d)}</div>', f'--g:{d["ground"]};--c:{d["across"]};--a:{d["shape"]};--rows:{-(-len(bs) // d["across"])}', **more)
     if k == "facing":
         return sp("facing", f'<div class="hf">{board(bs[0])}<div class="tx">{words(d)}</div></div><div class="hf">{board(bs[1], cls="is-whole")}</div>', **more)
-    if k == "twins":
-        return sp("twins can-split", f'<div class="hf">{board(bs[0])}</div><div class="hf">{board(bs[1])}</div><div class="tx">{words(d)}</div>', **more)
+    if k == "range":
+        return sp("range can-split", f'<div class="hf">{board(bs[0])}</div><div class="hf">{"".join(board(x) for x in bs[1:])}</div><div class="tx">{words(d)}</div>', f'--g:{d["ground"]}', **more)
     if k == "mono":
         return sp("mono", f'<div class="pic mark" aria-hidden="true">{img("mikey-monogram")}</div><div class="tx">{words(d)}</div>{board(bs[0], cls="book is-whole")}', **more)
     # garment, stones: one board the height of the page, the other whole beside it

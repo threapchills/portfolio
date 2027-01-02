@@ -140,16 +140,18 @@ I tried to craft something symbolic and layered: a philosophical allegory that l
   {
     id: "healthtech",
     index: "05",
-    title: "EduTalkz · Twintech · TravelMedz",
+    title: "EduTalkz · Twintech · TravelMedz · MedTalkz Translations",
     category: "Graphic Design",
     type: "Client",
     skills: ["Brand Building", "Graphic Design", "Visual Storytelling", "Copywriting"],
-    tagline: "Logos, lookbooks, websites and words for three startups.",
+    tagline: "Logos, lookbooks, websites and words for four brands.",
     description: `EduTalkz is an online learning platform for South Africa’s teachers. They needed a logo, a lookbook and website copy. The logo, the designs and most of the words are live today.
 
 Twintech makes digital twins for shops, hospitals and other complex buildings. They needed everything: I made the brand, the logos, the entire website, the pitch decks and the explainers.
 
-TravelMedz offered medical kits and doctors on call, for travellers. They needed a look of their own: I made a lookbook, a mood board and a set of design assets.`,
+TravelMedz offered medical kits and doctors on call, for travellers. They needed a look of their own: I made a lookbook, a mood board and a set of design assets.
+
+MedTalkz Translations carries medical knowledge across languages. They needed a brand for it: I made the logos, the posters and the pitch deck.`,
     heroImage: "../../images/healthtech-design0B.webp",
     gallery: [
       "../../images/design/full/edu-desk.webp",
@@ -171,7 +173,23 @@ TravelMedz offered medical kits and doctors on call, for travellers. They needed
       "../../images/design/full/tm-peace.webp",
       "../../images/design/full/tm-kit.webp",
       "../../images/design/full/tm-need.webp",
+      "../../images/design/full/tm-airport.webp",
+      "../../images/design/full/tm-order.webp",
+      "../../images/design/full/tm-kits.webp",
+      "../../images/design/full/tm-merch.webp",
+      "../../images/design/full/tm-mug.webp",
+      "../../images/design/full/mt-world.webp",
+      "../../images/design/full/mt-script.webp",
+      "../../images/design/full/mt-globe.webp",
+      "../../images/design/full/mt-qr.webp",
       "../../images/design/full/medtalkz-qr.webp",
+      "../../images/design/full/mt-scripts.webp",
+      "../../images/design/full/mt-slide1.webp",
+      "../../images/design/full/mt-slide2.webp",
+      "../../images/design/full/mt-slide4.webp",
+      "../../images/design/full/mt-slide5.webp",
+      "../../images/design/full/mt-slide6.webp",
+      "../../images/design/full/mt-slide7.webp",
       "../../images/design/full/healthtech-design3.webp"
     ],
     links: [

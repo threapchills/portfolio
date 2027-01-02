@@ -1,5 +1,5 @@
 {
-  "_note": "Magazine 2. 'boards' are the boards ('full' opens in the viewer; the magazine shows images/mag/d-<key>.webp). 'spreads' are the pages, in order; a 'board' spread shows one board whole, with its own background carried on to the left in images/mag/x-<key>.webp, and its caption standing on that ('r' is the board's width over its height, 'ground' the colour round it on a phone). Paid work comes first. 'client' is a picture page facing the story, with the client's logo ('mark') and a button to the live site; 'wall' is a page of designs, 'across' to a row, each of the given 'shape' (width over height). 'group' puts a name in the strip along the bottom. The id mythopoeic is linked to from the Product and Packshot Fidelity Playbook: keep it. Run python3 scripts/build-site.py after editing.",
+  "_note": "Magazine 2. 'boards' are the boards ('full' opens in the viewer; the magazine shows images/mag/d-<key>.webp). 'spreads' are the pages, in order; a 'board' spread shows one board whole, with its own background carried on to the left in images/mag/x-<key>.webp, and its caption standing on that ('r' is the board's width over its height, 'ground' the colour round it on a phone). Paid work comes first. 'client' is a picture page facing the story, with the client's logo ('mark') and a button to the live site; 'wall' is a page of designs, 'across' to a row, each of the given 'shape' (width over height). 'range' is a tall poster beside a wide picture and a pair. 'group' puts a name in the strip along the bottom. The id mythopoeic is linked to from the Product and Packshot Fidelity Playbook: keep it. Run python3 scripts/build-site.py after editing.",
   "boards": {
     "withcar": {
       "name": "Desert Swag",
@@ -50,7 +50,7 @@
       "full": "images/design/full/healthtech-design0b.webp"
     },
     "healthtech-design3": {
-      "name": "MedTalkz · translations poster",
+      "name": "MedTalkz Translations · world poster",
       "full": "images/design/full/healthtech-design3.webp"
     },
     "lookbookv2": {
@@ -142,8 +142,72 @@
       "full": "images/design/full/tm-need.webp"
     },
     "medtalkz-qr": {
-      "name": "MedTalkz · translations poster",
+      "name": "MedTalkz Translations · poster with logo lockups",
       "full": "images/design/full/medtalkz-qr.webp"
+    },
+    "mt-world": {
+      "name": "MedTalkz Translations · the world",
+      "full": "images/design/full/mt-world.webp"
+    },
+    "mt-script": {
+      "name": "MedTalkz Translations · logo in three scripts",
+      "full": "images/design/full/mt-script.webp"
+    },
+    "mt-globe": {
+      "name": "MedTalkz Translations · globe logo",
+      "full": "images/design/full/mt-globe.webp"
+    },
+    "mt-qr": {
+      "name": "MedTalkz Translations · QR poster",
+      "full": "images/design/full/mt-qr.webp"
+    },
+    "mt-scripts": {
+      "name": "MedTalkz Translations · poster in three scripts",
+      "full": "images/design/full/mt-scripts.webp"
+    },
+    "mt-slide1": {
+      "name": "MedTalkz Translations · knowledge has no borders",
+      "full": "images/design/full/mt-slide1.webp"
+    },
+    "mt-slide2": {
+      "name": "MedTalkz Translations · the universal barrier",
+      "full": "images/design/full/mt-slide2.webp"
+    },
+    "mt-slide4": {
+      "name": "MedTalkz Translations · breaking the next: language",
+      "full": "images/design/full/mt-slide4.webp"
+    },
+    "mt-slide5": {
+      "name": "MedTalkz Translations · empowered clinicians",
+      "full": "images/design/full/mt-slide5.webp"
+    },
+    "mt-slide6": {
+      "name": "MedTalkz Translations · a global health community",
+      "full": "images/design/full/mt-slide6.webp"
+    },
+    "mt-slide7": {
+      "name": "MedTalkz Translations · the future of medical education",
+      "full": "images/design/full/mt-slide7.webp"
+    },
+    "tm-airport": {
+      "name": "TravelMedz · got your back",
+      "full": "images/design/full/tm-airport.webp"
+    },
+    "tm-order": {
+      "name": "TravelMedz · order poster",
+      "full": "images/design/full/tm-order.webp"
+    },
+    "tm-kits": {
+      "name": "TravelMedz · the medical kits",
+      "full": "images/design/full/tm-kits.webp"
+    },
+    "tm-merch": {
+      "name": "TravelMedz · merchandise",
+      "full": "images/design/full/tm-merch.webp"
+    },
+    "tm-mug": {
+      "name": "TravelMedz · mug",
+      "full": "images/design/full/tm-mug.webp"
     }
   },
   "spreads": [
@@ -238,7 +302,7 @@
         "tm-globe",
         "tm-care",
         "tm-peace",
-        "tm-kit",
+        "tm-airport",
         "tm-need"
       ],
       "across": 3,
@@ -246,15 +310,57 @@
       "ground": "#e6edf1"
     },
     {
-      "kind": "twins",
-      "group": "MedTalkz",
-      "name": "MedTalkz",
-      "label": "Client work",
-      "text": "Posters for a medical translation service. Complex science, kept approachable.",
+      "kind": "range",
+      "text": "Mockups: the order poster, the medical kits and the merchandise.",
       "boards": [
-        "medtalkz-qr",
-        "healthtech-design3"
+        "tm-order",
+        "tm-kits",
+        "tm-merch",
+        "tm-mug"
+      ],
+      "ground": "#dfe5e9"
+    },
+    {
+      "kind": "client",
+      "flip": true,
+      "group": "MedTalkz Translations",
+      "name": "MedTalkz Translations",
+      "label": "Client work",
+      "text": "Medical knowledge, carried across languages. They needed a brand for it: I made the logos, the posters and the pitch deck. Complex science, kept approachable.",
+      "mark": "medtalkz-mark",
+      "boards": [
+        "mt-world",
+        "mt-script",
+        "mt-globe"
       ]
+    },
+    {
+      "kind": "wall",
+      "text": "Poster mockups: medical knowledge that transcends translation.",
+      "boards": [
+        "mt-qr",
+        "medtalkz-qr",
+        "healthtech-design3",
+        "mt-scripts"
+      ],
+      "across": 4,
+      "shape": 0.6667,
+      "ground": "#d3e6e2"
+    },
+    {
+      "kind": "wall",
+      "text": "From the pitch deck: knowledge has no borders.",
+      "boards": [
+        "mt-slide1",
+        "mt-slide2",
+        "mt-slide4",
+        "mt-slide5",
+        "mt-slide6",
+        "mt-slide7"
+      ],
+      "across": 3,
+      "shape": 1.4063,
+      "ground": "#dcebf0"
     },
     {
       "kind": "board",
