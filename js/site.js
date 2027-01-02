@@ -73,7 +73,7 @@
     const mag = mags.find((m) => m.section === target || m.section.contains(target));
     const page = mag && mag.section !== target ? mag.page(target) : 0;
     const y = () => (mag ? mag.where(page) : target.getBoundingClientRect().top + scrollY - (target.matches('.hero, .contact') ? 0 : 56));
-    const land = (quick) => { scrollToY(y(), { now: quick }); if (mag && !mag.pinned && page !== Math.round(mag.pos)) { mag.touched = true; if (quick) { mag.pos = page; mag.draw(); } else mag.to(page); } };
+    const land = (quick) => { scrollToY(y(), { now: quick }); if (mag && !mag.pinned && (mag.jump || page !== Math.round(mag.pos))) { mag.touched = true; if (quick) mag.place(page); else mag.to(page); } };
     if (now || !motion || !veil) { land(now || !motion); return; }
     if (mag && mag.pinned && mag.held()) { mag.to(page); return; }
     if (Math.abs(y() - scrollY) < innerHeight * 2.5) { land(false); return; }

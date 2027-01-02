@@ -79,9 +79,12 @@
     fit() {
       for (const p of this.pages) {
         if (p.half) p.el.dataset.part = p.part;
-        const boxes = $$('.tx', p.half || p.el).filter((t) => t.offsetParent !== null || t.getClientRects().length);
+        const root = p.half || p.el;
+        const boxes = [...$$('.tx', root), ...$$(':scope > .say', root)].filter((t) => t.offsetParent !== null || t.getClientRects().length);
         for (const t of boxes) t.style.removeProperty('--k');
-        const over = () => boxes.some((t) => t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1);
+        // a box can hold its words and still be pushed off the foot of a short phone, buttons and all
+        const foot = () => p.el.getBoundingClientRect().bottom + 1;
+        const over = () => boxes.some((t) => t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1 || t.getBoundingClientRect().bottom > foot());
         for (let k = 0.95; k >= 0.55 && over(); k -= 0.05) for (const t of boxes) t.style.setProperty('--k', k.toFixed(2));
       }
     }
@@ -268,6 +271,12 @@
       this.want = s;
       // asked again while a page is still in the air: hurry it down, then take the next
       if (this.jump) { if (this.jump.tween) this.jump.tween.timeScale(2.6); } else this.turn(s);
+    }
+    /* straight to a page with no turning; a page already in the air (the cover opening by itself) must not land on top of it */
+    place(s) {
+      if (this.jump && this.jump.tween) this.jump.tween.kill();
+      this.jump = null; this.want = null; this.touched = true;
+      this.pos = clamp(s, 0, this.last); this.draw(); this.sync();
     }
     go(d) { this.to((this.want !== null ? this.want : this.jump ? this.jump.dest : Math.round(this.pos)) + d); }
     held() { const r = this.section.getBoundingClientRect(); return r.top <= 1 && r.bottom >= this.view - 1; }

@@ -438,13 +438,5 @@ const RACK_EXTRAS = [
     poster: "images/mythopoeic/hero1.webp",
     loop: "video/loops/mythopoeic.mp4",
     href: "projects/mythopoeic/"
-  },
-  {
-    title: "Vast Island",
-    tag: "Trailer",
-    poster: "images/vast-island/Exquisite_modern_disney_2k_202602152353-2.webp",
-    loop: "video/loops/vast-island.mp4",
-    href: "https://www.youtube.com/watch?v=JgBicFpTIDM",
-    external: true
   }
 ];

@@ -73,7 +73,7 @@ loading once the screen lifts and sit on their stills until they play.
 `projects/help-centre-agent/` (Mike's text word for word, results first) and
 `404.html`. Dark "rooms": the films and games in `projects/`, which load
 `style.css` and `cohesion.css` first; most are drawn from `js/data.js` by
-`js/project-page.js`. Add a News Drop edition at the top of its list. Ice Tea,
+`js/project-page.js`. Add a News Drop edition at the top of its list. Editions 1 to 12 show their titles until their publish dates are confirmed. Ice Tea,
 Tale of Twins, `film/`, `design/`, `projects/writing/` and the Africa Health
 piece are redirects. `css/writer.css`, `js/writer.js`, `css/subpage.css`,
 `css/overhaul.css` are no longer used.
@@ -109,3 +109,6 @@ colleagues, reviews) never go into this repo: it is public.
 - `HANDOVER.md`: an earlier task brief for the journey (July 2026).
 - The December 2026 brief (new order, Pencil cards, News Drop, help centre
   agent, CV) is summarised above.
+- Check phones at the height people really see, with the browser's own bars
+  showing (390x664, 360x640, 375x553, and on its side 844x390), not only the
+  full screen. Every button has to sit inside its page at those sizes.

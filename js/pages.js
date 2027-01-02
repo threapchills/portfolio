@@ -73,7 +73,7 @@
     arrive('.prose > :not(h2):not(ul):not(ol), .case > p, .end > *');
     arrive('.prose li, .case > ul:not(.pairs) > li', { x: -26 });
     arrive('.case > .pairs > li', { y: 46 }, { stagger: (i) => i * 0.12 });
-    arrive('.editions li', { x: -36 }, { stagger: (i) => i * 0.05, duration: 0.8 });
+    arrive('.editions li', { x: -36 }, { stagger: (i) => Math.min(i, 8) * 0.04, duration: 0.6 });
     $$('.case tr').forEach((r) => gsap.fromTo(r.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: r, start: 'top 93%', once: true }, clearProps: 'opacity,transform' }));
     // the marked words are underlined by hand, as you come to them
     $$('.hl').forEach((m) => ScrollTrigger.create({ trigger: m, start: 'top 78%', once: true, onEnter: () => m.classList.add('is-in') }));
