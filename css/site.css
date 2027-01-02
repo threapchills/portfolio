@@ -457,3 +457,32 @@ main > .results { box-shadow: 0 -14px 44px rgba(0, 30, 62, 0.28); }
 .cur.is-play .cur-disc { left: -3.5rem; top: -3.5rem; }
 /* over a magazine the header takes the page's own margin */
 @media (min-width: 900px) { .top { transition: background 0.45s ease, color 0.35s ease, opacity 0.5s ease, padding 0.6s var(--ease); } .top.is-mz { padding-inline: clamp(1.5rem, 4.2vw, 5rem); } }
+
+/* ---- the four eyes: an accordion between the kind words and the magazines ----
+   --h is the height of an open panel. The pictures are sized from it, never from the
+   panel, so nothing rescales while the panels open and close. */
+main > .eyes { --h: 38vw; padding: 0 0 10px; background: var(--navy); }
+.eyes-row { display: flex; gap: 10px; height: min(var(--h), calc(100svh - 5rem)); }
+.eye { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; contain: strict; color: #fff; text-decoration: none; transition: flex-grow 1s var(--ease); }
+.eye.is-open { flex-grow: 3.67; }
+.eye picture { display: contents; }
+.eye img { position: absolute; left: 50%; top: 43%; width: auto; height: calc(var(--z) * var(--h)); max-width: none; aspect-ratio: 3 / 2; transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)); transform-origin: calc(var(--x) * 100%) calc(var(--y) * 100%); transition: left 1s var(--ease), top 1s var(--ease), transform 1s var(--ease); }
+.eye.is-open img { left: var(--o); top: var(--t, 43%); transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)) scale(var(--s, 1)); }
+.eye::before, .eye::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.eye::before { background: var(--navy); opacity: 0.3; transition: opacity 0.7s ease; }
+.eye.is-open::before { opacity: 0; }
+.eye::after { background: radial-gradient(32rem 15rem at 0 100%, rgba(0, 40, 77, 0.92), rgba(0, 40, 77, 0.6) 45%, transparent); }
+.eye-name { position: absolute; left: clamp(0.9rem, 1.5vw, 1.8rem); bottom: clamp(0.9rem, 1.5vw, 1.7rem); z-index: 2; font: 500 clamp(1.15rem, 2vw, 2.3rem)/1.05 var(--head); letter-spacing: -0.015em; white-space: nowrap; }
+.eye-name::after { content: '\2192'; display: inline-block; margin-left: 0.4em; opacity: 0; transform: translateX(-0.5em); transition: opacity 0.4s ease, transform 0.6s var(--ease); }
+.eye.is-open .eye-name::after { opacity: 1; transform: none; }
+.eye:focus-visible { outline: 3px solid var(--lime); outline-offset: -6px; }
+@media (max-width: 899px) and (orientation: portrait) {
+  main > .eyes { --h: 77vw; }
+  .eyes-row { flex-direction: column; gap: 6px; height: min(146vw, calc(100svh - 5rem)); }
+  .eye img { top: 50%; }
+  .eye::before { opacity: 0.12; }
+  .eye::after { background: radial-gradient(52vw 15vw at 0 100%, rgba(0, 40, 77, 0.9), rgba(0, 40, 77, 0.55) 50%, transparent); }
+  .eye.is-open img { top: var(--t, 43%); }
+  .eye-name { left: 1.3rem; bottom: 1rem; font-size: clamp(1.4rem, 5.4vw, 2.4rem); }
+}
+@media (prefers-reduced-motion: reduce) { .eye, .eye *, .eye::before, .eye-name::after { transition: none !important; } }

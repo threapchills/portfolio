@@ -300,6 +300,22 @@
     window.__mags = mags;
   }
 
+  /* ---- the four eyes ----
+     A mouse or the keyboard opens the panel it is on. A finger has no hover, so there they
+     open one after another as the section goes by, and a tap always goes to the magazine. */
+  const eyes = $$('.eye');
+  if (eyes.length) {
+    const row = $('.eyes-row'), open = (el) => { for (const e of eyes) e.classList.toggle('is-open', e === el); };
+    for (const el of eyes) { if (fine) el.addEventListener('pointerenter', () => open(el)); el.addEventListener('focus', () => { if (el.matches(':focus-visible')) open(el); }); }
+    if (!fine) addEventListener('scroll', () => {
+      const r = row.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const t = clamp((innerHeight * 0.72 - (r.top + r.height / 2)) / (innerHeight * 0.5), 0, 0.999);
+      open(eyes[Math.floor(t * eyes.length)]);
+    }, { passive: true });
+    if (motion) ready.then(() => gsap.fromTo(eyes, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power4.inOut', stagger: 0.1, clearProps: 'clipPath', scrollTrigger: { trigger: row, start: 'top 82%', once: true } }));
+  }
+
   /* ---- marquees: the publications and the clients run with the scroll ---- */
   const marquees = $$('[data-marquee]').map((track) => {
     if (calm) { track.style.flexWrap = 'wrap'; track.style.width = 'auto'; track.style.rowGap = '0.6rem'; return null; }

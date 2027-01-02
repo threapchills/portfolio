@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "content" / "writing"
-V = "20270104b"          # bump when anything in css/ or js/ changes
+V = "20270104c"          # bump when anything in css/ or js/ changes
 
 data = json.loads((SRC / "index.json").read_text(encoding="utf-8"))
 GROUPS, PIECES, LOGOS = data["groups"], data["pieces"], data["logos"]
@@ -164,6 +164,19 @@ def design_spread(d):
     return sp(k + dark, board(bs[0]) + f'<div class="side"><div class="tx">{words(d)}</div>{board(bs[1])}</div>', **more)
 
 
+# ---- the four eyes: an accordion that picks a magazine ----
+# x, y: where the eye sits in its picture. Every eye is hung from that point, so all four share one
+# line and the gaze holds still while the panels move. z: how close. o: where it stands in the open panel.
+# The detective alone pulls back as he opens (the last value), to show the whole picture, gun and all.
+EYES = [("code", "Creative tech", .472, .398, 1.1, 50), ("design", "Design", .586, .486, 1.25, 50),
+        ("film", "AI filmmaking", .540, .460, 1.1, 50), ("writing", "Writing", .485, .290, 1.5, "49%;--s:.6934;--t:29.5")]
+
+
+def eyes():
+    return "\n".join(f'        <a class="eye{" is-open" if i == 0 else ""}" href="#{k}" style="--x:{x};--y:{y};--z:{z};--o:{o}%">{img(f"e-{k}")}<span class="eye-name">{n}</span></a>'
+                     for i, (k, n, x, y, z, o) in enumerate(EYES))
+
+
 # ---- magazine 3: film ----
 FILM = json.loads((ROOT / "content" / "film.json").read_text(encoding="utf-8"))
 
@@ -245,6 +258,7 @@ for key, value in {
     "{{DESIGN}}": "\n".join(design_spread(d) for d in DESIGN["spreads"]),
     "{{FILM}}": "\n".join(film),
     "{{WRITING}}": "\n".join(writing),
+    "{{EYES}}": eyes(),
     "{{LOADER}}": (ROOT / "templates" / "loader.js").read_text(encoding="utf-8").strip(),
 }.items():
     home = home.replace(key, value)

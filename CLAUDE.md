@@ -23,7 +23,9 @@ home page and `projects/help-centre-agent/`.
 the output. Bump `V` in that script when anything in `css/` or `js/` changes
 (the hand-built pages carry the same number on `css/pages.css`).
 
-Order: hero with results, kind words and clients, then four full-screen
+Order: hero with results, kind words and clients, the four eyes (an accordion
+that picks a magazine; `EYES` in `build-site.py`, pictures `images/mag/e-*` cut
+from `../../New Porti/Four eyes/processed/`; not in the nav), then four full-screen
 magazines (creative tech, graphic design, AI filmmaking, writing), showreel,
 services, contact with the portrait. Scrolling past the end wraps round to the
 top (`#again`, `turnOver` in `js/site.js`).
